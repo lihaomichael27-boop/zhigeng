@@ -1,0 +1,14 @@
+{
+  "name": "zhigeng-liukanshan-assistant",
+  "version": "0.46.0",
+  "private": true,
+  "description": "知更 · 刘看山收藏助手：把知乎收藏整理成可回查的问题卡与可靠结论（知乎黑客松 S3 · AI × 知识与探索）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "20.x"
+  },
+  "license": "UNLICENSED"
+}

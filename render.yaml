@@ -1,0 +1,32 @@
+# 知更 · 刘看山收藏助手 —— Render 部署蓝图
+# 免费实例（512 MB），新加坡机房；15 分钟没人访问会休眠，再次打开需要约 1 分钟唤醒。
+# LLM_API_KEY、ZHIHU_ACCESS_SECRET 标为 sync: false：第一次创建时在 Render 页面上粘贴，不写进仓库。
+services:
+  - type: web
+    name: zhigeng
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: LLM_API_KEY
+        sync: false
+      - key: ZHIHU_ACCESS_SECRET
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.deepseek.com
+      - key: LLM_MODEL
+        value: deepseek-flash
+      - key: LLM_PROVIDER_NAME
+        value: DeepSeek
+      - key: LLM_THINKING
+        value: disabled
+      - key: ZHIHU_PARAM_STYLE
+        value: pascal
+      - key: DAILY_MODEL_LIMIT
+        value: "300"
+      - key: DAILY_ZHIHU_LIMIT
+        value: "600"
