@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>知更 · 刘看山收藏助手（v46 · 知乎开放平台接入版）</title>
+<title>知更 · 刘看山收藏助手</title>
 <!-- 前端与 server.js 分开部署时，在这里填写服务器地址，例如 https://zhigeng.example.com -->
 <meta name="zhigeng-api-base" content="">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLor7vkuabnmoTnmb3oibLljJfmnoHni5AiPgogIDxyZWN0IHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcng9IjE1IiBmaWxsPSIjZThlZmZmIi8+CiAgPGcgc3Ryb2tlPSIjMjAzMjRjIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPHBhdGggZD0iTTE5IDIwYzAtNCAxLTkgMy0xMyAyIDMgNCA2IDUgMTAgMi01IDQtOSA4LTEzbC0xIDE1YzQgNCA2IDEwIDQgMTVsMiAyLTQgMWMtNCA0LTEzIDUtMjAgMC0zLTItNC01LTYtNi0zLTEtNS0yLTUtNSA2LTEgOS0zIDE0LTZaIiBmaWxsPSIjZmZmZWZhIiBzdHJva2Utd2lkdGg9IjEuNyIvPgogICAgPHBhdGggZD0ibTIxIDE4IDEtNyAzIDZtNC0xIDQtNy0xIDgiIGZpbGw9IiNkNGUxZjkiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0ibTYgMjYgNS0xYzAgMi0xIDMtMyA0WiIgZmlsbD0iIzIwMzI0YyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8ZWxsaXBzZSBjeD0iMTkuNCIgY3k9IjI1LjIiIHJ4PSIxLjUiIHJ5PSIyIiBmaWxsPSIjMjAzMjRjIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Im0xNy44IDIxLjcgMy4xLS43bS05IDEwLjMgMy42LS41IiBzdHJva2Utd2lkdGg9IjEuMSIvPgogICAgPHBhdGggZD0iTTIxIDM4YzQgMSA5IDAgMTMtMmwxIDMtMTIgNFoiIGZpbGw9IiMzMjYzZTYiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8cGF0aCBkPSJtMjYgNDEgMiA1IDMtNiIgZmlsbD0iIzMyNjNlNiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8L2c+Cjwvc3ZnPgo=">
@@ -263,6 +263,10 @@
 .zg-card-maturity .zg-node-pills{margin-top:0;align-items:center}
 .zg-strip-label{font-size:12px;font-weight:700;color:var(--zg-muted);letter-spacing:.02em}
 .zg-annotation.inline{margin-top:6px}
+.zg-review-group{margin-top:6px}
+.zg-review-group>summary{cursor:pointer;width:fit-content;max-width:100%;font-size:13px;color:var(--zg-muted);padding:4px 0}
+.zg-review-group[open]>summary{margin-bottom:4px}
+.zg-review-group>.zg-inline-review{margin-left:14px}
 .zg-coverage.zg-notices{margin-top:20px;border-top:1px solid var(--zg-line);padding:6px 0 0;font-size:13px}
 .zg-coverage.zg-notices>summary{cursor:pointer;padding:8px 0;color:var(--zg-muted)}
 .zg-coverage.zg-notices p{margin:6px 0;line-height:1.7}
@@ -1109,7 +1113,8 @@ const knowledgeData = [
   // A directory is available before factual/semantic review. Restrict this
   // output to group membership and passages independently located in the input.
   function questionLabel(topic){
-    return text(topic?.question).trim() || text(topic?.title).trim() || '待整理的问题';
+    const label = text(topic?.question).trim() || text(topic?.title).trim();
+    return label ? (label.replace(/\s*[-–—_|｜]\s*(?:知乎专栏|知乎日报|知乎)\s*(?=[？?]?$)/u, '').trim() || label) : '待整理的问题';
   }
   function cardOrigins(topic,materials){
     const cited=new Set([...arr(topic.items),...arr(topic.sections).flatMap(section=>arr(section.paragraphs).flatMap(p=>arr(p.citations)))].map(r=>r.materialId));
@@ -4063,7 +4068,9 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
   function adviceTitle(note,s,fallback){
     const topic=C.arr(note.live?.topics).find(t=>t.id===s.topicId);
     const title=C.text(s.title).trim();
-    return title&&!['按原文回答','这次问题的答案','核查后的答案'].includes(title)&&title!==C.text(topic?C.questionLabel(topic):'').trim()?title:fallback;
+    const norm=value=>C.text(value).replace(/[\s，。,.!！?？:：;；“”"'‘’（）()、\-–—|｜_]/gu,'').toLowerCase();
+    const same=[topic?C.questionLabel(topic):'',note.title].some(other=>norm(other)&&norm(other)===norm(title));
+    return title&&!['按原文回答','这次问题的答案','核查后的答案'].includes(title)&&!same?title:fallback;
   }
   function cardVerdictData(note,t,checks,mine,historical){
     if(historical)return {tone:'skip',head:'历史结果',body:'这是旧版本的整理，结论需要按当前材料重新核查。'};
@@ -4079,10 +4086,11 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
     const partial=plans.some(s=>C.partialKnowledge(s,t)&&s.status==='supported');
     const answerOk=plans.some(s=>s.status==='supported'&&!C.partialKnowledge(s,t));
     const rest=skipped+weak,tail=rest?`；另有 ${rest} 处说法还没有核实`:'';
+    const explain=t.expectedFormat==='explanation',unit=explain?'个要点':'个步骤';
     if(bad)return {tone:'bad',head:'有说法与资料不符',body:`${bad} 处说法和资料对不上，下方标出了依据和更正，照做前先看。`};
-    if(steps.length&&stepOk===steps.length)return {tone:'ok',head:'可以照做',body:`${steps.length===1?'这个步骤有资料支持':steps.length+' 个步骤都有资料支持'}${tail}。`};
-    if(steps.length&&stepOk)return {tone:'warn',head:'部分可以照做',body:`${steps.length} 个步骤中 ${stepOk} 个有资料支持，其余步骤照做前先自己确认。`};
-    if(steps.length)return {tone:'warn',head:'先别直接照做',body:'步骤还没有找到资料支持，先当作参考，照做前自己确认。'};
+    if(steps.length&&stepOk===steps.length)return {tone:'ok',head:explain?'有资料支持':'可以照做',body:`${steps.length===1?(explain?'这一点有资料支持':'这个步骤有资料支持'):steps.length+' '+unit+'都有资料支持'}${tail}。`};
+    if(steps.length&&stepOk)return {tone:'warn',head:explain?'部分有资料支持':'部分可以照做',body:`${steps.length} ${unit}中 ${stepOk} 个有资料支持，${explain?'其余内容先当作参考':'其余步骤照做前先自己确认'}。`};
+    if(steps.length)return {tone:'warn',head:explain?'暂无资料支持':'先别直接照做',body:explain?'这些要点还没有找到资料支持，先当作参考。':'步骤还没有找到资料支持，先当作参考，照做前自己确认。'};
     if(answerOk||ok&&!rest)return {tone:'ok',head:'有资料支持',body:answerOk?(ok?`答案有资料支持，核对了 ${ok} 处关键说法${tail}。`:'答案有资料支持。'):ok===1?'关键说法有资料支持。':`${ok} 处关键说法都有资料支持。`};
     if(partial||ok)return {tone:'warn',head:'部分有资料支持',body:ok?`${ok} 处说法有资料支持，另有 ${rest} 处还没有资料支持或没有核查。`:'答案只有一部分找到资料支持，其余内容先当作参考。'};
     if(skipped&&!weak)return {tone:'skip',head:'本轮未核查',body:`${skipped} 处关键说法还没有核查，内容按收藏原文整理${ZhigengTransport.info().online?'':'（离线演示不联网核查）'}。`};
@@ -4221,18 +4229,18 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
     const body=supported
       ?`<p class="zg-lesson-prose" id="paragraph-${safe(p.id)}">${markOriginal(text,issues)}</p>`
       :`<div class="zg-source-reading" id="paragraph-${safe(p.id)}">${readableQuotes}<details><summary>查看尚需核对的归纳</summary><p>${safe(text)}</p>${p.grounding?.reason?`<p class="zg-muted">${safe(p.grounding.reason)}</p>`:''}</details></div>`;
-    const remarks=unseen.map(c=>{
-      const full=checkView(note,c,preview,!checkedOriginal(c,historical));
-      if(checkedOriginal(c,historical))return full;
-      return `<details class="zg-inline-review"><summary><span class="zg-badge ${statusTone(c)}">${safe(statusLabel(c))}</span>${safe(c.claim||c.quote)}</summary>${full}</details>`;
-    }).join('');
+    const flagged=unseen.filter(c=>checkedOriginal(c,historical)).map(c=>checkView(note,c,preview));
+    const quiet=unseen.filter(c=>!checkedOriginal(c,historical));
+    const rows=quiet.map(c=>`<details class="zg-inline-review"><summary><span class="zg-badge ${statusTone(c)}">${safe(statusLabel(c))}</span>${safe(c.claim||c.quote)}</summary>${checkView(note,c,preview,true)}</details>`);
+    const tally=Object.entries(quiet.reduce((m,c)=>{const k=statusLabel(c);m[k]=(m[k]||0)+1;return m;},{})).map(([k,n])=>`${n} 处${k}`).join('、');
+    const remarks=flagged.join('')+(rows.length>1?`<details class="zg-review-group"><summary>本段核查了 ${rows.length} 处说法：${safe(tally)}</summary>${rows.join('')}</details>`:rows.join(''));
     return `<div class="zg-lesson-paragraph">${issueLabel}${body}${citations?`<div class="zg-citations">原文出处 ${citations}</div>`:''}${remarks}</div>`;
   }
-  function currentStep(note,step,registry,conditions){
+  function currentStep(note,step,registry,conditions,explain=false){
     const supported=step.status==='supported';
     const references=solutionReferences(step,registry);
-    const body=`<h4>${safe(step.title||'操作步骤')}</h4><p class="zg-step-instruction">${safe(displayParagraph(step.instruction,note.materials))}</p>${solutionStepCondition(step,conditions)}${step.expectedResult?`<p class="zg-step-expected"><strong>完成时应看到</strong> ${safe(step.expectedResult)}</p>`:''}`;
-    if(supported)return `<li id="solution-step-${safe(step.id)}">${body}<div class="zg-solution-meta"><span class="zg-solution-supported">本步有资料支持</span>${references}</div>${solutionHasExecution(note,step)?`<p class="zg-step-execution">${safe(solutionExecution(note,step,false))}</p>`:''}</li>`;
+    const body=`<h4>${safe(step.title||'操作步骤')}</h4><p class="zg-step-instruction">${safe(displayParagraph(step.instruction,note.materials))}</p>${solutionStepCondition(step,conditions)}${step.expectedResult?`<p class="zg-step-expected"><strong>${explain?'读完应明白':'完成时应看到'}</strong> ${safe(step.expectedResult)}</p>`:''}`;
+    if(supported)return `<li id="solution-step-${safe(step.id)}">${body}<div class="zg-solution-meta"><span class="zg-solution-supported">${explain?'有资料支持':'本步有资料支持'}</span>${references}</div>${solutionHasExecution(note,step)?`<p class="zg-step-execution">${safe(solutionExecution(note,step,false))}</p>`:''}</li>`;
     const excerpts=C.auditedStepExcerpts(step);
     const reason=step.bindingCoverage?.reason;
     return `<li id="solution-step-${safe(step.id)}" class="zg-step-unsupported">${body}<div class="zg-solution-meta"><span class="zg-badge none">${excerpts.length?'部分有资料支持':'暂无资料支持'}</span>${references}</div>${excerpts.length||reason?`<details class="zg-step-why"><summary>${excerpts.length?'查看资料里能确认的部分':'为什么暂无资料支持'}</summary>${excerpts.map(e=>`<figure class="zg-original-line"><blockquote>${safe(e.quote)}</blockquote><figcaption>${link(e.title,e.url)}</figcaption></figure>`).join('')}${reason?`<p class="zg-muted">${safe(reason)}</p>`:''}</details>`:''}</li>`;
@@ -4272,7 +4280,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
       const complete=s.pathCompleteness?.status==='complete'&&steps.every(step=>step.status==='supported');
       const showSummary=supported&&(!steps.length||complete);
       const onlyOpenChecks=practice&&steps.length&&steps.every(step=>step.status!=='supported'&&!C.auditedStepExcerpts(step).length);
-      return `<aside class="zg-topic-advice" id="solution-${safe(s.id)}"><h3>${safe(adviceTitle(note,s,steps.length||practice?'操作步骤':'答案'))}</h3>${practiceView(practice)}${showSummary?`<p class="zg-solution-answer">${safe(displayParagraph(s.answer,note.materials))}</p><div class="zg-solution-meta">回答有资料支持 ${solutionReferences(s,registry)}</div>`:''}${conditions.length&&supported?`<p class="zg-solution-condition"><strong>适用条件</strong> ${safe(conditions.join('；'))}</p>`:''}${steps.length?`${onlyOpenChecks?'<details><summary>查看其他未核完的步骤</summary>':''}<p class="zg-muted">${complete||steps.every(step=>step.status==='supported')?(steps.length>1?'依次操作，再核对完成结果。':'照这一步操作，再核对完成结果。'):'按原文顺序列出步骤。标「暂无资料支持」的步骤，照做前先自己确认。'}</p><ol class="zg-solution-steps">${steps.map(step=>currentStep(note,step,registry,conditions)).join('')}</ol><p class="zg-muted">${steps.some(step=>solutionHasExecution(note,step))?'实测记录只对应标明的代码和输入。':'本流程尚未实测。'}</p>${onlyOpenChecks?'</details>':''}`:''}</aside>`;
+      return `<aside class="zg-topic-advice" id="solution-${safe(s.id)}"><h3>${safe(adviceTitle(note,s,steps.length||practice?(topic?.expectedFormat==='explanation'?'要点':'操作步骤'):'答案'))}</h3>${practiceView(practice)}${showSummary?`<p class="zg-solution-answer">${safe(displayParagraph(s.answer,note.materials))}</p><div class="zg-solution-meta">回答有资料支持 ${solutionReferences(s,registry)}</div>`:''}${conditions.length&&supported?`<p class="zg-solution-condition"><strong>适用条件</strong> ${safe(conditions.join('；'))}</p>`:''}${steps.length?`${onlyOpenChecks?'<details><summary>查看其他未核完的步骤</summary>':''}<p class="zg-muted">${topic?.expectedFormat==='explanation'?(steps.every(step=>step.status==='supported')?'按顺序读下面几点。':'按原文顺序列出要点。标「暂无资料支持」的要点先当作参考。'):complete||steps.every(step=>step.status==='supported')?(steps.length>1?'依次操作，再核对完成结果。':'照这一步操作，再核对完成结果。'):'按原文顺序列出步骤。标「暂无资料支持」的步骤，照做前先自己确认。'}</p><ol class="zg-solution-steps">${steps.map(step=>currentStep(note,step,registry,conditions,topic?.expectedFormat==='explanation')).join('')}</ol><p class="zg-muted">${steps.some(step=>solutionHasExecution(note,step))?'实测记录只对应标明的代码和输入。':topic?.expectedFormat==='explanation'?'':'本流程尚未实测。'}</p>${onlyOpenChecks?'</details>':''}`:''}</aside>`;
     }).join('');
   }
   function cardSources(groups,topic,registry){
@@ -4308,6 +4316,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
     const checks=C.arr(result.checks).map(c=>({...c,evidence:C.arr(c.evidence),alternativeEvidence:C.arr(c.alternativeEvidence)}));
     const solutions=C.arr(result.solutions);
     const multi=topics.length>1;
+    const bare=value=>C.text(value).replace(/[？?\s]+$/u,'').replace(/\s*[-–—_|｜]\s*(?:知乎专栏|知乎日报|知乎)\s*$/u,'').replace(/[？?\s]+$/u,'').trim();
     const topicViews=topics.map((t,index)=>{
       const hasGrounded=C.arr(t.sections).some(section=>C.arr(section.paragraphs).some(p=>p.grounding?.status==='supported'));
       const sections=C.arr(t.sections).map(section=>`<section class="zg-section"><h3>${safe(section.heading)}</h3>${C.arr(section.paragraphs).map(p=>lessonParagraph(p,note,registry,checks,rendered,preview,historical,hasGrounded)).join('')}</section>`).join('');
@@ -4328,8 +4337,10 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
       const paraCount=C.arr(t.sections).reduce((n,section)=>n+C.arr(section.paragraphs).length,0);
       const main=(sourceFirst||hasExcerpt||answered)&&!relatedIssues&&more?`<details class="zg-card-extra"><summary>原文要点${paraCount?`（${paraCount} 段）`:''}和逐句核查</summary>${more}</details>`:more;
       const verdict=cardVerdictData(note,t,checks,mine,historical);
-      const solo=!preview&&!multi&&C.text(C.questionLabel(t)).trim()===C.text(note.title).trim();
-      return `<details class="zg-topic zg-question-card${solo?' solo':''}" id="topic-${index}"${index===0?' open':''}><summary><h2>${safe(C.questionLabel(t))}</h2><span class="zg-card-status ${verdict.tone}">${safe(verdict.head)}</span><span class="zg-card-count">${sourceCount} 篇收藏${groups.some(g=>g.shared)?' · 含同源材料':''}</span></summary><div class="zg-card-body"><div class="zg-topic-heading">${verdictView(verdict)}${!preview&&!note.demo?button('调整主题','topic-edit',`data-index="${index}"`,'text'):''}</div>${leadView}${historical?'':rest}${sourceFirst}${checkedParts}${main}${historical?rest:''}${cardSources(groups,t,registry)}${!preview?topicNodeStrip(note,t,index):''}<div data-card-chat></div></div></details>`;
+      const fromTitle=!multi&&C.text(note.title).trim()&&note.materials.some(m=>bare(m.title)&&bare(m.title)===bare(C.questionLabel(t)));
+      const label=fromTitle?C.text(note.title).trim():C.questionLabel(t);
+      const solo=!preview&&!multi&&label===C.text(note.title).trim();
+      return `<details class="zg-topic zg-question-card${solo?' solo':''}" id="topic-${index}"${index===0?' open':''}><summary><h2>${safe(label)}</h2><span class="zg-card-status ${verdict.tone}">${safe(verdict.head)}</span><span class="zg-card-count">${sourceCount} 篇收藏${groups.some(g=>g.shared)?' · 含同源材料':''}</span></summary><div class="zg-card-body"><div class="zg-topic-heading">${verdictView(verdict)}${!preview&&!note.demo?button('调整主题','topic-edit',`data-index="${index}"`,'text'):''}</div>${leadView}${historical?'':rest}${sourceFirst}${checkedParts}${main}${historical?rest:''}${cardSources(groups,t,registry)}${!preview?topicNodeStrip(note,t,index):''}<div data-card-chat></div></div></details>`;
     }).join('');
     const other=checks.filter(c=>!rendered.has(c.id));
     const leftovers=[...solutions.filter(s=>!topics.some(t=>t.id===s.topicId)),...(!solutions.length?legacySolutions(note):[])];
