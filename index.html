@@ -233,6 +233,8 @@
 .zg-step-why{margin-top:6px;font-size:13px}
 .zg-step-why>summary{cursor:pointer;color:var(--zg-muted);width:fit-content}
 .zg-confirm-reading[hidden],.zg-reading-notice[hidden]{display:none!important}
+.zg-status-chip.pending .dot{background:#d9a43a;animation:zgPulse 1.1s ease-in-out infinite}
+@keyframes zgPulse{0%,100%{opacity:1}50%{opacity:.25}}
 .zg-service-note>span{vertical-align:middle}
 .zg-service-more{margin-top:2px}
 .zg-service-more>summary{cursor:pointer;width:fit-content;color:var(--zg-muted);font-size:12.5px}
@@ -3461,27 +3463,53 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
   // ------------------------------------------------------------------
   // 传输层
   // ------------------------------------------------------------------
-  let mode = 'offline', serverStatus = null, probePromise = null;
+  let mode = 'offline', serverStatus = null, probePromise = null, connecting = false;
   const apiUrl = path => (API_BASE || '') + path;
-  function probe() {
-    if (probePromise) return probePromise;
+  const canReachServer = () => API_BASE ? /^https?:/i.test(API_BASE) : typeof location !== 'undefined' && /^https?:$/.test(location.protocol);
+  // 一次探测：'ok' 连上知更服务器；'absent' 确认这里没有知更服务器；'retry' 超时、断网或服务器还在启动，值得再试。
+  async function probeOnce(ms) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ms);
+    try {
+      const r = await fetch(apiUrl('/api/status'), { cache: 'no-store', headers: { Accept: 'application/json' }, signal: controller.signal, credentials: API_BASE ? 'include' : 'same-origin' });
+      if (r.ok && (r.headers.get('content-type') || '').includes('json')) {
+        const json = await r.json();
+        if (json && json.server === 'zhigeng') { serverStatus = json; return 'ok'; }
+        return 'absent';
+      }
+      return r.status >= 500 || r.status === 408 || r.status === 429 ? 'retry' : 'absent';
+    } catch { return 'retry'; }
+    finally { clearTimeout(timer); }
+  }
+  function probe(force) {
+    if (probePromise && !force) return probePromise;
+    if (!canReachServer()) { probePromise = Promise.resolve(mode); return probePromise; }
+    connecting = true;
     probePromise = (async () => {
-      const canReach = API_BASE ? /^https?:/i.test(API_BASE) : /^https?:$/.test(location.protocol);
-      if (!canReach) return mode;
       try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 4000);
-        const r = await fetch(apiUrl('/api/status'), { cache: 'no-store', headers: { Accept: 'application/json' }, signal: controller.signal, credentials: API_BASE ? 'include' : 'same-origin' });
-        clearTimeout(timer);
-        if (r.ok && (r.headers.get('content-type') || '').includes('json')) {
-          const json = await r.json();
-          if (json && json.server === 'zhigeng') { serverStatus = json; mode = 'server'; }
+        const waits = [8000, 15000, 20000, 25000];
+        for (let i = 0; i < waits.length; i++) {
+          const result = await probeOnce(waits[i]);
+          if (result === 'ok') { mode = 'server'; break; }
+          if (result === 'absent') break;
+          if (i < waits.length - 1) await new Promise(resolve => setTimeout(resolve, 1500));
         }
-      } catch { /* 没有服务器 */ }
+      } finally { connecting = false; }
       return mode;
     })();
     return probePromise;
   }
+  // 之前没连上：回到这个页面或网络恢复时再连一次，并通知界面更新状态。
+  function reconnect() {
+    if (mode === 'server' || connecting || !canReachServer()) return Promise.resolve(mode);
+    const pending = probe(true);
+    try { root.dispatchEvent(new Event('zhigeng:transport')); } catch { /* 非浏览器环境 */ }
+    return pending;
+  }
+  try {
+    root.addEventListener('online', () => { reconnect(); });
+    root.document.addEventListener('visibilitychange', () => { if (root.document.visibilityState === 'visible') reconnect(); });
+  } catch { /* 非浏览器环境 */ }
   function offlineStatus() {
     return {
       server: 'local', transport: 'offline', pipelineRevision: OFFLINE_REVISION, modelConfigured: false, zhihuConfigured: false,
@@ -3667,10 +3695,10 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
     const s = status();
     const online = mode === 'server';
     return {
-      mode, online, status: s,
+      mode, online, connecting: !online && connecting, status: s,
       modelReady: online && Boolean(s.modelConfigured),
       zhihuReady: online && Boolean(s.zhihuConfigured),
-      label: !online ? '离线演示模式' : s.modelConfigured && s.zhihuConfigured ? '已连接 · 模型与知乎开放平台' : s.modelConfigured ? '已连接 · 模型（未配知乎开放平台）' : s.zhihuConfigured ? '已连接 · 知乎开放平台（未配模型）' : '已连接 · 未配置密钥'
+      label: !online ? (connecting ? '正在连接服务器…' : '离线演示模式') : s.modelConfigured && s.zhihuConfigured ? '已连接 · 模型与知乎开放平台' : s.modelConfigured ? '已连接 · 模型（未配知乎开放平台）' : s.zhihuConfigured ? '已连接 · 知乎开放平台（未配模型）' : '已连接 · 未配置密钥'
     };
   }
   function followupNotice() {
@@ -3689,7 +3717,8 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
     return status();
   }
 
-  root.ZhigengTransport = { call, probe, status, refreshStatus, info, followupNotice, OFFLINE_REVISION };
+  if (canReachServer()) probe();
+  root.ZhigengTransport = { call, probe, reconnect, status, refreshStatus, info, followupNotice, OFFLINE_REVISION };
   root.ZhigengOffline = { analyze: analyzeOffline, followup: followupOffline, splitSentences, sentenceSpans, clusterMaterials, sharedPassage, detectConditions, grams, jaccard, runSandboxed };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -4437,9 +4466,10 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
 
   // === v46：服务状态、知乎开放平台检索、热榜发现与收藏夹导入 ===
   let hotList=null,hotLoading=false,folderImport=null;
-  function statusChip(){const i=ZhigengTransport.info();return `<button type="button" class="zg-status-chip ${i.online&&i.modelReady?'online':''}" data-zg="service-info" title="查看服务状态与能力"><span class="dot" aria-hidden="true"></span>${safe(i.label)}</button>`;}
+  function statusChip(){const i=ZhigengTransport.info();return `<button type="button" class="zg-status-chip ${i.online&&i.modelReady?'online':i.connecting?'pending':''}" data-zg="service-info" title="查看服务状态与能力"><span class="dot" aria-hidden="true"></span>${safe(i.label)}</button>`;}
   function serviceNote(){
     const i=ZhigengTransport.info();
+    if(i.connecting)return `${statusChip()}<span>正在连接知更服务器。服务器空闲一段时间后会休眠，第一次打开可能要等十几秒到一分钟。</span>`;
     if(!i.online)return `${statusChip()}<span>离线演示：只在这个浏览器里按原文整理、定位原句，不调用模型，也不联网核查。</span><details class="zg-service-more"><summary>怎么开启完整功能</summary><p>部署 server.js 并配置密钥后，可以使用完整的 AI 整理与联网核查。</p></details>`;
     if(!i.modelReady)return `${statusChip()}<span>已连接知更服务器，但还没有配置模型密钥：本轮改用离线整理，不调用模型、不联网核查。</span>`;
     return `${statusChip()}<span>由 ${safe(i.status.modelProvider||'服务器接入的模型')} 整理${i.zhihuReady?'，并用知乎开放平台检索资料、核对关键说法':'；服务器未配置知乎开放平台，本轮不联网核查'}。</span><details class="zg-service-more"><summary>数据怎么处理</summary><p>所选正文、目标和环境会发送到知更服务器${i.zhihuReady?`，每轮最多深入核查 ${safe(String(i.status.budget?.maxChecksPerRound||6))} 项`:''}。为了中断后能恢复，结果在服务器内存暂存 24 小时。密钥只在服务器，不进入浏览器。</p></details>`;
@@ -5496,8 +5526,10 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
   window.addEventListener('hashchange',()=>{if(!job)render();});
   window.addEventListener('storage',e=>{if(e.key===STORE){try{state=readStore();storageError='';if(!editor&&!modal.open&&!job)render();else notify('另一页更新了笔记；当前输入和待确认结果保留，保存前会检查版本。');}catch{notify('另一页写入的数据暂时无法读取，当前草稿仍保留。');}}});
   window.addEventListener('beforeunload',e=>{persistDraft();if(job){e.preventDefault();e.returnValue='';}});
+  let transportBooted=false;
+  window.addEventListener('zhigeng:transport',()=>{if(!transportBooted)return;const chips=()=>document.querySelectorAll('.zg-status-chip').forEach(el=>{el.outerHTML=statusChip();});chips();api('/api/status').then(status=>{statusInfo=status;const typing=document.activeElement?.matches?.('input,textarea,select');if(!job&&!modal.open&&!typing)render();else chips();}).catch(()=>{});});
   render();
-  api('/api/status').then(status=>{statusInfo=status;const typing=document.activeElement?.matches?.('input,textarea,select');if(!job&&!modal.open&&!typing)render();if(location.hash==='#zhihu-folder'&&status?.capabilities?.zhihuCollectionSync&&window.ZhigengNativeFolder&&!modal.open)window.ZhigengNativeFolder.open({onImport:acceptNativeFolder});}).catch(()=>{});
+  api('/api/status').then(status=>{transportBooted=true;statusInfo=status;const typing=document.activeElement?.matches?.('input,textarea,select');if(!job&&!modal.open&&!typing)render();if(location.hash==='#zhihu-folder'&&status?.capabilities?.zhihuCollectionSync&&window.ZhigengNativeFolder&&!modal.open)window.ZhigengNativeFolder.open({onImport:acceptNativeFolder});}).catch(()=>{});
 })();
 
 </script>
