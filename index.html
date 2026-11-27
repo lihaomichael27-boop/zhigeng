@@ -290,6 +290,179 @@
   .zg-eval-body{position:static;box-shadow:none;margin-top:4px}
 }
 </style>
+
+<style id="zg-v48">
+/* ===== v48 批注本：配色与字体 ===== */
+:root{
+  --zg-ink:#1D2939;--zg-text:#344054;--zg-muted:#5D6B7E;--zg-line:#DCE2EA;
+  --zg-blue:#1D5BD6;--zg-blue-dark:#1747AE;--zg-blue-bg:#EDF2FD;
+  --zg-paper:#FFFFFF;--zg-canvas:#F2F4F7;
+  --zg-danger:#B8322A;--zg-danger-bg:#FCE8E5;--zg-warning:#8A5B00;--zg-warning-bg:#FDF3D6;--zg-green:#23744A;--zg-green-bg:#E3F5EA;
+  --zg-mark-ok:#CDEFD8;--zg-mark-bad:#F9D9D4;--zg-mark-none:#FBEAB6;--zg-mark-skip:#E6EBF1;
+  --zg-sans:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --zg-serif:"Songti SC","Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Source Han Serif CN","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --zg-sheet:0 1px 0 #DCE2EA,0 14px 34px -28px rgba(29,41,57,.4);
+  font-family:var(--zg-sans);
+}
+h1,h2{letter-spacing:0}
+::selection{background:#CFE0FB}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--zg-blue);outline-offset:2px}
+blockquote{border-left:2px solid #C8D3E1;background:none;padding:2px 0 2px 16px;font-family:var(--zg-serif);font-size:16px;line-height:1.85;color:var(--zg-text)}
+
+/* ===== 顶栏与按钮 ===== */
+.zg-top{background:transparent;border-bottom:0}
+.zg-brand strong{letter-spacing:.04em;font-weight:700}
+.zg-brand span{border-left-color:var(--zg-line)}
+.zg-top nav .zg-btn.text{color:var(--zg-ink);font-weight:500}
+.zg-top nav .zg-btn.text:hover{background:none;color:var(--zg-blue)}
+.zg-btn.secondary{background:#fff;box-shadow:inset 0 0 0 1px #C9D3DF}
+.zg-btn.secondary:hover{background:#F6F8FB}
+.zg-btn.text:hover{background:none;text-decoration:underline;text-underline-offset:4px}
+.zg-status-chip,.zg-status-chip.online{border:0;background:none;padding:0;color:var(--zg-muted);font-weight:500}
+.zg-status-chip .dot{background:#9AA6B6}
+.zg-status-chip.online .dot{background:var(--zg-green)}
+.zg-status-chip.pending .dot{background:#D9A43A}
+.zg-footer{border-top:1px solid var(--zg-line)}
+
+/* ===== 首页：批注样张 ===== */
+.zg-intro.zg-intro-v48{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:64px;align-items:center;min-height:0;padding:44px 0 64px}
+.zg-intro-v48 h1{font-family:var(--zg-serif);font-size:46px;line-height:1.28;font-weight:700;letter-spacing:.01em;margin:0 0 20px}
+.zg-intro-v48 .zg-intro-copy>p{font-size:17px;line-height:1.8;color:var(--zg-muted);max-width:30em;margin:0 0 28px}
+.zg-intro-v48 .zg-actions{gap:4px}
+.zg-intro-v48 .zg-hero-status{margin-top:24px}
+.zg-slip{position:relative;margin:0;background:#fff;border-radius:4px;padding:30px 32px 24px;box-shadow:var(--zg-sheet)}
+.zg-slip figcaption{font-size:13px;color:var(--zg-muted);margin:0 0 14px;padding-right:96px}
+.zg-intro .zg-slip .zg-slip-text{font-family:var(--zg-serif);font-size:19px;line-height:2.1;color:var(--zg-ink);margin:0;max-width:none}
+.zg-mk{padding:0 1px;border-radius:2px;text-decoration:none;background:none;color:inherit}
+mark.zg-mk.ok{background:linear-gradient(transparent 55%,var(--zg-mark-ok) 55%)}
+del.zg-mk.bad{text-decoration:line-through;text-decoration-color:var(--zg-danger);text-decoration-thickness:2px;color:var(--zg-muted)}
+.zg-mk-fix{text-decoration:none;color:var(--zg-danger);margin:0 4px 0 6px;font-size:.85em}
+.zg-mk.none{text-decoration:underline dotted var(--zg-warning);text-decoration-thickness:2px;text-underline-offset:6px}
+.zg-slip-notes{margin:18px 0 0;padding:16px 0 0;border-top:1px dashed var(--zg-line);display:grid;gap:8px;font-size:13.5px;line-height:1.6}
+.zg-slip-notes div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:baseline}
+.zg-slip-notes dt{font-weight:600;font-size:12.5px}
+.zg-slip-notes dt.ok{color:var(--zg-green)}
+.zg-slip-notes dt.bad{color:var(--zg-danger)}
+.zg-slip-notes dt.none{color:var(--zg-warning)}
+.zg-slip-notes dd{margin:0;color:var(--zg-muted)}
+.zg-slip-fox{position:absolute;right:22px;top:-46px;width:104px;height:auto;max-height:none;pointer-events:none}
+
+/* 三步流程：一条线上的三格 */
+.zg-how{margin:0 0 52px}
+.zg-steps{gap:0;border-top:1px solid var(--zg-line);border-bottom:1px solid var(--zg-line)}
+.zg-steps li{background:none;box-shadow:none;border-radius:0;padding:22px 24px 22px 54px}
+.zg-steps li+li{border-left:1px solid var(--zg-line)}
+.zg-steps li::before{display:block;background:none;width:auto;height:auto;border-radius:0;left:24px;top:19px;font:700 22px/1.2 var(--zg-serif);color:var(--zg-blue)}
+.zg-steps strong{font-size:16px}
+
+/* 示例：分类在左、问题在右的清单 */
+.zg-examples{margin-top:8px}
+.zg-examples .zg-section-title{margin:0 0 6px}
+.zg-example-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.zg-example{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:16px;row-gap:2px;align-content:start;background:none;box-shadow:none;border-radius:0;border-top:1px solid var(--zg-line);padding:16px 0 18px}
+.zg-example:hover{box-shadow:none}
+.zg-example:hover strong{color:var(--zg-blue)}
+.zg-example>.zg-kicker{grid-column:1;grid-row:1/span 3;font-weight:500;font-size:13px;padding-top:3px}
+.zg-example>strong,.zg-example>span:not(.zg-kicker),.zg-example>small{grid-column:2}
+.zg-example strong{font-size:16px;font-weight:600;line-height:1.55}
+.zg-example>span:not(.zg-kicker){font-size:14px;color:var(--zg-muted)}
+.zg-example small{font-size:13px}
+
+/* 我的整理、草稿、结论库进度、热榜：纸张样式 */
+.zg-library{background:#fff;border-radius:6px;box-shadow:var(--zg-sheet);padding:6px 32px 18px}
+.zg-note-row h3 button{font-family:var(--zg-serif);font-size:18px}
+.zg-drafts{background:#fff;border-radius:6px;box-shadow:var(--zg-sheet);border-left:3px solid var(--zg-blue)}
+.zg-node-banner{border:0;border-left:3px solid var(--zg-blue);border-radius:6px;box-shadow:var(--zg-sheet)}
+.zg-hot{border:0;border-radius:6px;box-shadow:var(--zg-sheet)}
+
+/* ===== 结果页与预览页 ===== */
+.zg-reader{max-width:920px;margin:0 auto;border-radius:6px;box-shadow:var(--zg-sheet);padding:22px 64px 56px}
+.zg-reader-top{border-bottom:0;padding-bottom:0}
+.zg-reader-heading{max-width:none;padding:28px 0 24px;margin-bottom:24px;border-bottom:1px solid var(--zg-line)}
+.zg-reader-heading h1{font-family:var(--zg-serif);font-size:34px;line-height:1.35;font-weight:700;margin:6px 0 10px}
+.zg-reader-heading>p:not(.zg-kicker){font-size:13.5px;color:var(--zg-muted)}
+.zg-reader .zg-reading-layout{background:none;padding:0;border-radius:0;box-shadow:none}
+.zg-preview{max-width:920px}
+.zg-preview .zg-reading-layout{background:#fff;border-radius:6px;box-shadow:var(--zg-sheet);padding:30px 64px 40px}
+.zg-page-heading h1,.zg-guide h1,.zg-guide h2,.zg-nodes-page h1{font-family:var(--zg-serif);font-weight:700}
+.zg-lesson-heading h2{font-family:var(--zg-serif)}
+.zg-question-card{border:0;border-top:1px solid var(--zg-line);border-radius:0;margin:0}
+.zg-question-card.solo{border-top:0}
+.zg-question-card>summary{padding:20px 0}
+.zg-question-card>summary h2{font-family:var(--zg-serif);font-size:21px;font-weight:700}
+.zg-card-body{padding:0 0 30px}
+.zg-question-card.solo>.zg-card-body{padding-top:0}
+.zg-card-body .zg-topic-heading{margin:0 0 26px;padding:0 0 18px;border-bottom:1px solid var(--zg-line)}
+.zg-card-verdict,.zg-card-verdict.ok,.zg-card-verdict.bad,.zg-card-verdict.warn,.zg-card-verdict.skip{background:none;border-left:0;border-radius:0;padding:0;font-size:15px;gap:4px 12px}
+.zg-card-verdict strong{display:inline-flex;align-items:center;gap:8px;font-size:16px}
+.zg-card-verdict strong::before{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:700;line-height:1}
+.zg-card-verdict.ok strong::before{content:"✓";background:var(--zg-mark-ok);color:var(--zg-green)}
+.zg-card-verdict.bad strong::before{content:"✕";background:var(--zg-mark-bad);color:var(--zg-danger)}
+.zg-card-verdict.warn strong::before{content:"!";background:var(--zg-mark-none);color:var(--zg-warning)}
+.zg-card-verdict.skip strong::before{content:"–";background:var(--zg-mark-skip);color:var(--zg-muted)}
+.zg-topic-advice,.zg-lesson-answer{background:none;border:0;border-radius:0;padding:0;margin:0 0 30px}
+.zg-card-body>.zg-topic-advice,.zg-card-body>.zg-lesson-answer{margin:0 0 30px}
+.zg-topic-advice>h3,.zg-lesson-answer>h3{font-size:19px;font-weight:700;margin:0 0 8px}
+.zg-lesson-answer>p,.zg-solution-answer{font-family:var(--zg-serif);font-size:17.5px;line-height:1.9;color:var(--zg-ink)}
+.zg-solution-steps>li{padding:0 0 24px 46px}
+.zg-solution-steps>li:before{display:block;border:0;background:none;width:auto;height:auto;border-radius:0;top:-1px;font:700 24px/1 var(--zg-serif);color:var(--zg-blue)}
+.zg-solution-steps h4{font-size:16px;font-weight:700;margin:0 0 4px}
+.zg-step-instruction{font-family:var(--zg-serif);font-size:17px;line-height:1.9;color:var(--zg-ink)}
+.zg-solution-supported{color:var(--zg-green);font-weight:700}
+.zg-solution-supported::before{content:"✓ "}
+.zg-badge,.zg-badge.ok,.zg-badge.bad,.zg-badge.none,.zg-badge.skip,.zg-badge.author{background:none;padding:0;border-radius:0;font-size:12.5px;font-weight:700;margin-right:10px}
+.zg-badge.ok::before{content:"✓ "}
+.zg-badge.bad::before{content:"✕ "}
+.zg-badge.none::before{content:"? "}
+.zg-badge.skip::before{content:"– "}
+.zg-lesson-prose{font-family:var(--zg-serif);font-size:16.5px;line-height:1.9;color:var(--zg-ink)}
+.zg-annotation,.zg-annotation.supported,.zg-annotation.danger,.zg-annotation.warning,.zg-annotation.neutral{background:none;border:0;border-left:2px solid #C8D3E1;border-radius:0;box-shadow:none;padding:4px 0 4px 16px}
+.zg-annotation.supported{border-left-color:var(--zg-green)}
+.zg-annotation.danger{border-left-color:var(--zg-danger)}
+.zg-annotation.warning{border-left-color:#D9A43A}
+.zg-pill{border-radius:4px}
+.zg-card-maturity{border-top-color:var(--zg-line)}
+
+/* ===== 添加材料、结论库、教程、弹窗 ===== */
+.zg-material{border-radius:6px;box-shadow:var(--zg-sheet)}
+.zg-field input,.zg-field textarea,.zg-field select{background:#fff;border-color:#CBD5E1;border-radius:6px}
+.zg-field input:focus,.zg-field textarea:focus{border-color:var(--zg-blue);box-shadow:0 0 0 3px rgba(29,91,214,.14);outline:none}
+.zg-node-card{border:0;border-radius:6px;box-shadow:var(--zg-sheet)}
+.zg-node-card.l3{box-shadow:inset 3px 0 0 var(--zg-green),var(--zg-sheet)}
+.zg-node-card.quasi{box-shadow:inset 3px 0 0 var(--zg-blue),var(--zg-sheet)}
+.zg-guide{border-radius:6px;box-shadow:var(--zg-sheet)}
+dialog{border-radius:10px}
+.zg-node-search>span{white-space:nowrap;flex:none;font-size:13px;color:var(--zg-muted)}
+.zg-follow{background:#F6F8FA;border:1px solid var(--zg-line);border-top:1px solid var(--zg-line);border-radius:6px}
+.zg-follow-heading h2{font-family:var(--zg-serif)}
+
+@media (max-width:760px){
+  .zg-intro.zg-intro-v48{grid-template-columns:1fr;gap:56px;padding:20px 0 40px}
+  .zg-intro-v48 h1{font-size:32px}
+  .zg-intro-v48 .zg-intro-copy>p{font-size:15.5px;margin-bottom:22px}
+  .zg-slip{padding:24px 20px 20px}
+  .zg-intro .zg-slip .zg-slip-text{font-size:17px;line-height:2}
+  .zg-slip-fox{width:78px;top:-42px;right:14px}
+  .zg-slip-notes div{grid-template-columns:86px minmax(0,1fr)}
+  .zg-steps li{padding:16px 0 16px 34px}
+  .zg-steps li::before{left:2px;top:14px}
+  .zg-steps li+li{border-left:0;border-top:1px solid var(--zg-line)}
+  .zg-example-grid{grid-template-columns:1fr}
+  .zg-example{grid-template-columns:72px minmax(0,1fr)}
+  .zg-library{padding:4px 18px 14px}
+  .zg-reader{padding:12px 18px 32px;margin:0 -4px}
+  .zg-reader-heading{padding:20px 0 18px}
+  .zg-reader-heading h1{font-size:26px}
+  .zg-preview .zg-reading-layout{padding:18px 16px 26px}
+  .zg-card-body{padding:0 0 24px}
+  .zg-question-card>summary h2{font-size:18px}
+  .zg-topic-advice,.zg-lesson-answer{padding:0}
+  .zg-solution-steps>li{padding-left:36px}
+  .zg-step-instruction{font-size:16px}
+  .zg-lesson-answer>p,.zg-solution-answer{font-size:16.5px}
+}
+@media (prefers-reduced-motion:reduce){.zg-status-chip.pending .dot{animation:none}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -3891,13 +4064,13 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
     const drafts=listDrafts();
     const fresh=!trashMode&&!state.notes.length&&!search&&!folder;
     const alerts=location.hash==='#zhihu-folder'?'<p class="zg-alert" role="status">已返回知更，请选择知乎公开收藏夹继续。</p>':location.hash==='#zhihu-folder-auth-failed'?'<p class="zg-alert" role="status">知乎授权未完成，可以重新连接或手动添加。</p>':'';
-    const hero=`<section class="zg-intro"><div><p class="zg-kicker">知乎收藏整理助手</p><h1>把收藏的长文，<br>整理成能放心用的答案。</h1><p>粘贴一篇收藏的文章或回答，知更按问题整理出答案和步骤，并逐句核对资料：</p><p class="zg-tone-row"><span class="zg-tone ok">有资料支持</span><span class="zg-tone bad">与资料不符</span><span class="zg-tone none">暂无资料支持</span></p><div class="zg-actions">${button('整理一篇收藏','new','','primary')}${button('先看示例（30 秒）','example','data-key="iphone"','secondary')}${nativeFolderEntry()}</div><div class="zg-hero-status">${statusChip()}</div></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNzAiIGhlaWdodD0iMjI1IiB2aWV3Qm94PSIwIDAgMzcwIDIyNSIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLnmb3oibLljJfmnoHni5DmraPlnZDlnKjkuIDmkZ7nqL/nurjkuIror7vok53oibLmiYvlhowiPgogIDxkZWZzPgogICAgPHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8Y2lyY2xlIGN4PSIxIiBjeT0iMSIgcj0iLjU1IiBmaWxsPSIjNjQ4OWMzIi8+CiAgICA8L3BhdHRlcm4+CiAgICA8cGF0dGVybiBpZD0iaGF0Y2giIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSgyOCkiPgogICAgICA8cGF0aCBkPSJNMCAwdjQiIHN0cm9rZT0iIzE3MmI0ZSIgc3Ryb2tlLXdpZHRoPSIuOSIvPgogICAgPC9wYXR0ZXJuPgogIDwvZGVmcz4KCiAgPCEtLSBPcGVuIHBhcGVyIGxhbmRzY2FwZSBhbmQgdGhlIGxvbmcsIGxheWVyZWQgZWRnZSBvZiB0aGUgZGVzay4gLS0+CiAgPHBhdGggZD0iTTE4IDE2NGMxOS0zMiA1MS0xNiA2NC00NCAyMC00MiA0NC00OCA3My00MSAyNyA3IDM0LTM2IDc2LTI4IDQ0IDkgMzggNDQgNzYgNDggMzUgMyAzNyAzMCA0OCA0N2wtMjYgMjctMjg2IDE3WiIgZmlsbD0iI2UzZWRmZiIvPgogIDxwYXRoIGQ9Ik00NiAxNDZjMTAtNyAyMS0xMSAzMi0xMC00IDQtNyA4LTggMTNsLTI0IDZaIiBmaWxsPSJ1cmwoI2RvdHMpIi8+CiAgPGVsbGlwc2UgY3g9IjE4OCIgY3k9IjE5OSIgcng9IjEzMSIgcnk9IjkiIGZpbGw9IiMxNzMwNTUiIG9wYWNpdHk9Ii4wNjUiLz4KICA8ZyBzdHJva2U9IiMxZTMwNDkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJtNTIgMTc3IDIwNC0xNyA2NiAxNS04IDEyLTIwOCAxNi01NC0xN1oiIGZpbGw9IiMzNTY5ZTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+CiAgICA8cGF0aCBkPSJtNTMgMTc1IDE5OS0yMSA3NCAxNi0xIDExLTIxNiAxNy01Ni0xNVoiIGZpbGw9IiNmY2ZiZjYiIHN0cm9rZS13aWR0aD0iMS42Ii8+CiAgICA8cGF0aCBkPSJtNTQgMTc1IDU2IDE0IDIxNC0xOW0tMjE1IDE5djhtNy00IDIwMC0xNiIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIuNzUiLz4KICAgIDxwYXRoIGQ9Im01OCAxNzAgMTk1LTE5IDY1IDEzLTIwNSAyMFoiIGZpbGw9IiNmZGZjZjgiIHN0cm9rZS13aWR0aD0iMS42Ii8+CiAgICA8cGF0aCBkPSJtODAgMTY5IDE2NC0xNW0tMTM4IDE5IDMyLTMiIHN0cm9rZS13aWR0aD0iLjkiIG9wYWNpdHk9Ii4zNCIvPgogICAgPHBhdGggZD0ibTI1MCAxNzkgMTQtMS0yIDE1LTYtMy03IDRaIiBmaWxsPSIjODNhN2ZmIiBzdHJva2Utd2lkdGg9IjEuNCIvPgogIDwvZz4KCiAgPCEtLSBBIHNlYXRlZCBhcmN0aWMgZm94IGluIHByb2ZpbGUuIC0tPgogIDxnIHN0cm9rZT0iIzFlMzA0OSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDwhLS0gVGFpbCBpcyB0dWNrZWQgYXJvdW5kIHRoZSBoaXAsIHRoZSB0aXAgcG9pbnRpbmcgYmFjayB0b3dhcmQgdGhlIHJlYWRlci4gLS0+CiAgICA8cGF0aCBkPSJNMjM5IDE0OGMxMyAwIDIxLTYgMjktMTMgMTctMTYgMzYtMjIgNTctMTgtOCAzLTEzIDktMTcgMTYgOC00IDE1LTMgMjAtMS0xMyA2LTE4IDE2LTI5IDIzIDctMSAxMS0xIDE1IDAtMjIgMTgtNTAgMjMtODEgMTItOS00LTktMTQgNi0xOVoiIGZpbGw9IiNmZmZlZmEiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0iTTI3NyAxNDFjMTAtOSAxOS0xNSAzMS0xN20tMzAgMjZjOS03IDE3LTEwIDIyLTEybS01MiAyNmMxNiAzIDMwIDIgNDMtNCIgc3Ryb2tlPSIjYWNjMWRiIiBzdHJva2Utd2lkdGg9IjEuMjUiLz4KICAgIDwhLS0gQm9keSBhbmQgcmVhciBmb290LiAtLT4KICAgIDxwYXRoIGQ9Ik0yMTAgOTRjMTMgNSAyNCAxNiAyOSAzMCAzIDggNyAxNiAxMCAyNSA0IDkgMSAxNi02IDIwLTEyIDgtNDEgOS01NyAzLTYtMi04LTctNy0xMmw1LTEwYy0xMi05LTE0LTI0LTgtMzcgNi0xMSAxOC0xNyAzNC0xOVoiIGZpbGw9IiNmZmZlZmEiIHN0cm9rZS13aWR0aD0iMi4xIi8+CiAgICA8cGF0aCBkPSJNMjM0IDE0M2MyIDggMCAxNi01IDIwIDYtMSAxMyAwIDE3IDMtMiA0LTEwIDYtMTkgNmgtMTRjLTggMC0xMC01LTYtOSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Ik0yMzYgMTY4YzEtMiAzLTMgNS0zbS0xMSA1YzEtMiAyLTMgNS00IiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDxwYXRoIGQ9Ik0yMTcgMTUwYzQtNSA5LTYgMTQtNW0tMjAgMTMgMy00IiBzdHJva2U9IiNhM2I4ZDIiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgICA8IS0tIEhlYWQsIGVhcnMsIGJsYWNrIG5vc2UgYW5kIHRob3VnaHRmdWwgZXllLiAtLT4KICAgIDxwYXRoIGQ9Ik0xODUgNTRjMC0xMSA0LTIzIDktMzQgNSA3IDEwIDE2IDE0IDI2IDQtMTEgMTEtMjMgMjAtMzItMSAxMi0xIDI2LTQgNDAgMTEgMTAgMTYgMjUgMTMgMzlsNSA2LTggMSAzIDVjLTEwIDQtMTcgNC0yMyAyLTggNi0xOSA4LTI5IDUtMTItNC0xOC0xMC0yNC0xN2wtMTctNWMtNS0yLTYtNS02LTkgMTAtMyAxOS00IDI2LTkgNy04IDE0LTE1IDIxLTE4WiIgZmlsbD0iI2ZmZmVmYSIgc3Ryb2tlLXdpZHRoPSIyLjMiLz4KICAgIDxwYXRoIGQ9Im0xOTAgNTMgNS0yMCA3IDE1bTEyIDEgMTAtMjMtNCAyNyIgZmlsbD0iI2Q5ZTdmYSIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMTM5IDgxYzQtMiA4LTIgMTEtMiAwIDQtMyA3LTggOC0zLTItNC00LTMtNloiIGZpbGw9IiMxZTMwNDkiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgICA8cGF0aCBkPSJNMTc1IDcyYzItMiA1LTIgOCAwIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgPGVsbGlwc2UgY3g9IjE3NS41IiBjeT0iNzgiIHJ4PSIyLjU1IiByeT0iMy4zNSIgZmlsbD0iIzFlMzA0OSIgc3Ryb2tlPSJub25lIiB0cmFuc2Zvcm09InJvdGF0ZSg4IDE3NSA3OCkiLz4KICAgIDxwYXRoIGQ9Ik0xNTIgOTFjNiAxIDEyIDAgMTUtMyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDxwYXRoIGQ9Im0xODYgODkgNS0ybS00IDYgNi0ybTMxIDggNC0xIiBzdHJva2U9IiM5YmIxY2YiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgICA8IS0tIENvYmFsdCBuZWNrZXJjaGllZi4gLS0+CiAgICA8cGF0aCBkPSJNMTkyIDEwOGMxMCAzIDIyIDIgMzItM2wzIDZjLTcgNS0xOCA4LTI5IDlaIiBmaWxsPSIjMzE1ZWUwIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgPHBhdGggZD0iTTIxMiAxMTZjNiA5IDYgMTUgMyAyM2wtNy03LTUgMmMyLTkgMi0xMyA0LTE3WiIgZmlsbD0iIzM1NjllOCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Im0yMTAgMTE4IDEgMTAiIHN0cm9rZT0iI2E2YzRmZiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8IS0tIE9wZW4gYm9va2xldCBhbmQgdGhlIHNtYWxsIHNsZWV2ZS9wYXcgaG9sZGluZyBpdCBhdCBib3RoIGVkZ2VzLiAtLT4KICAgIDxwYXRoIGQ9Ik0xMDcgMTA1YzE2LTIgMzIgMSA0OCAxMGw0MS03LTE4IDQ1LTI2IDktMzctMThaIiBmaWxsPSIjZmNmYmY2IiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgPHBhdGggZD0ibTEwMyAxMDggMTIgMzkgMzYgMTggMzAtMTAgMTktNDQtNDIgN1oiIGZpbGw9IiMzMjYzZTYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0ibTE1MSAxNjUgNi00M2MtMS0yLTItMy00LTRtOCA0IDMwLTciIHN0cm9rZT0iI2Q1ZTRmZiIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KICAgIDxwYXRoIGQ9Im0xMTMgMTE2IDMxIDhtLTI4LTEgMTkgNSIgc3Ryb2tlPSIjYzRkYWZmIiBzdHJva2Utd2lkdGg9IjEuNyIvPgogICAgPHBhdGggZD0ibTExOCAxMzYgOSAzIDEgNC04LTRaIiBmaWxsPSIjYTljN2ZmIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xOTAgMTIxYy02LTEtMTAgMi0xMyA2LTIgMi0xIDUgMiA1LTIgMyAxIDUgNCA0IDAgMyAzIDMgNiAxbDgtNiIgZmlsbD0iI2ZmZmVmYSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgIDxwYXRoIGQ9Im0xODEgMTMyIDQtM20tMiA2IDQtMyIgc3Ryb2tlLXdpZHRoPSIuOSIvPgogICAgPHBhdGggZD0iTTExMSAxMjZjLTMtMS02IDAtNiAzIDAgMiAyIDMgNCA0LTMgMC0yIDQgMSA1bDYgMi0zLTEwWiIgZmlsbD0iI2ZmZmVmYSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Im0xNjIgMTU0IDE0IDdjMyAyIDUgNSA0IDlsLTExIDQtMTEtMiAyLTUtNS0zIiBmaWxsPSIjZmZmZWZhIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDwvZz4KICA8IS0tIFNtYWxsIGluayBtYXJrcyBzdWdnZXN0IGEgcGFnZSB0dXJuaW5nLiAtLT4KICA8ZyBzdHJva2U9IiMzMjYzZGYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPHBhdGggZD0ibTExMSA4Ny00LThtMTEgNiAxLTdtLTE0IDE0LTctMyIvPgogICAgPHBhdGggZD0iTTI2MyA3N2g4bS00LTR2OCIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSI4NSIgY3k9IjExOCIgcj0iMiIgZmlsbD0iIzgyYTdlYiIvPgogIDxwYXRoIGQ9Im01OCAxODYtMTMtMm0yNTkgNCAxMC0xIiBzdHJva2U9IiM4NjliYjkiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" alt="小狐狸在收藏夹旁阅读" class="zg-hero-art"></section>`;
+    const hero=`<section class="zg-intro zg-intro-v48"><div class="zg-intro-copy"><h1>收藏的长文，<br>逐句核对后再用。</h1><p>粘贴一篇知乎收藏，知更按问题整理出答案和步骤，再把每个说法和资料对一遍，标出哪句能照做。</p><div class="zg-actions">${button('整理一篇收藏','new','','primary')}${button('先看示例','example','data-key="iphone"','text')}${nativeFolderEntry()}</div><div class="zg-hero-status">${statusChip()}</div></div><figure class="zg-slip" aria-label="核查批注示例"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNzAiIGhlaWdodD0iMjI1IiB2aWV3Qm94PSIwIDAgMzcwIDIyNSIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLnmb3oibLljJfmnoHni5DmraPlnZDlnKjkuIDmkZ7nqL/nurjkuIror7vok53oibLmiYvlhowiPgogIDxkZWZzPgogICAgPHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8Y2lyY2xlIGN4PSIxIiBjeT0iMSIgcj0iLjU1IiBmaWxsPSIjNjQ4OWMzIi8+CiAgICA8L3BhdHRlcm4+CiAgICA8cGF0dGVybiBpZD0iaGF0Y2giIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSgyOCkiPgogICAgICA8cGF0aCBkPSJNMCAwdjQiIHN0cm9rZT0iIzE3MmI0ZSIgc3Ryb2tlLXdpZHRoPSIuOSIvPgogICAgPC9wYXR0ZXJuPgogIDwvZGVmcz4KCiAgPCEtLSBPcGVuIHBhcGVyIGxhbmRzY2FwZSBhbmQgdGhlIGxvbmcsIGxheWVyZWQgZWRnZSBvZiB0aGUgZGVzay4gLS0+CiAgPHBhdGggZD0iTTE4IDE2NGMxOS0zMiA1MS0xNiA2NC00NCAyMC00MiA0NC00OCA3My00MSAyNyA3IDM0LTM2IDc2LTI4IDQ0IDkgMzggNDQgNzYgNDggMzUgMyAzNyAzMCA0OCA0N2wtMjYgMjctMjg2IDE3WiIgZmlsbD0iI2UzZWRmZiIvPgogIDxwYXRoIGQ9Ik00NiAxNDZjMTAtNyAyMS0xMSAzMi0xMC00IDQtNyA4LTggMTNsLTI0IDZaIiBmaWxsPSJ1cmwoI2RvdHMpIi8+CiAgPGVsbGlwc2UgY3g9IjE4OCIgY3k9IjE5OSIgcng9IjEzMSIgcnk9IjkiIGZpbGw9IiMxNzMwNTUiIG9wYWNpdHk9Ii4wNjUiLz4KICA8ZyBzdHJva2U9IiMxZTMwNDkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJtNTIgMTc3IDIwNC0xNyA2NiAxNS04IDEyLTIwOCAxNi01NC0xN1oiIGZpbGw9IiMzNTY5ZTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+CiAgICA8cGF0aCBkPSJtNTMgMTc1IDE5OS0yMSA3NCAxNi0xIDExLTIxNiAxNy01Ni0xNVoiIGZpbGw9IiNmY2ZiZjYiIHN0cm9rZS13aWR0aD0iMS42Ii8+CiAgICA8cGF0aCBkPSJtNTQgMTc1IDU2IDE0IDIxNC0xOW0tMjE1IDE5djhtNy00IDIwMC0xNiIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIuNzUiLz4KICAgIDxwYXRoIGQ9Im01OCAxNzAgMTk1LTE5IDY1IDEzLTIwNSAyMFoiIGZpbGw9IiNmZGZjZjgiIHN0cm9rZS13aWR0aD0iMS42Ii8+CiAgICA8cGF0aCBkPSJtODAgMTY5IDE2NC0xNW0tMTM4IDE5IDMyLTMiIHN0cm9rZS13aWR0aD0iLjkiIG9wYWNpdHk9Ii4zNCIvPgogICAgPHBhdGggZD0ibTI1MCAxNzkgMTQtMS0yIDE1LTYtMy03IDRaIiBmaWxsPSIjODNhN2ZmIiBzdHJva2Utd2lkdGg9IjEuNCIvPgogIDwvZz4KCiAgPCEtLSBBIHNlYXRlZCBhcmN0aWMgZm94IGluIHByb2ZpbGUuIC0tPgogIDxnIHN0cm9rZT0iIzFlMzA0OSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDwhLS0gVGFpbCBpcyB0dWNrZWQgYXJvdW5kIHRoZSBoaXAsIHRoZSB0aXAgcG9pbnRpbmcgYmFjayB0b3dhcmQgdGhlIHJlYWRlci4gLS0+CiAgICA8cGF0aCBkPSJNMjM5IDE0OGMxMyAwIDIxLTYgMjktMTMgMTctMTYgMzYtMjIgNTctMTgtOCAzLTEzIDktMTcgMTYgOC00IDE1LTMgMjAtMS0xMyA2LTE4IDE2LTI5IDIzIDctMSAxMS0xIDE1IDAtMjIgMTgtNTAgMjMtODEgMTItOS00LTktMTQgNi0xOVoiIGZpbGw9IiNmZmZlZmEiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0iTTI3NyAxNDFjMTAtOSAxOS0xNSAzMS0xN20tMzAgMjZjOS03IDE3LTEwIDIyLTEybS01MiAyNmMxNiAzIDMwIDIgNDMtNCIgc3Ryb2tlPSIjYWNjMWRiIiBzdHJva2Utd2lkdGg9IjEuMjUiLz4KICAgIDwhLS0gQm9keSBhbmQgcmVhciBmb290LiAtLT4KICAgIDxwYXRoIGQ9Ik0yMTAgOTRjMTMgNSAyNCAxNiAyOSAzMCAzIDggNyAxNiAxMCAyNSA0IDkgMSAxNi02IDIwLTEyIDgtNDEgOS01NyAzLTYtMi04LTctNy0xMmw1LTEwYy0xMi05LTE0LTI0LTgtMzcgNi0xMSAxOC0xNyAzNC0xOVoiIGZpbGw9IiNmZmZlZmEiIHN0cm9rZS13aWR0aD0iMi4xIi8+CiAgICA8cGF0aCBkPSJNMjM0IDE0M2MyIDggMCAxNi01IDIwIDYtMSAxMyAwIDE3IDMtMiA0LTEwIDYtMTkgNmgtMTRjLTggMC0xMC01LTYtOSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Ik0yMzYgMTY4YzEtMiAzLTMgNS0zbS0xMSA1YzEtMiAyLTMgNS00IiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDxwYXRoIGQ9Ik0yMTcgMTUwYzQtNSA5LTYgMTQtNW0tMjAgMTMgMy00IiBzdHJva2U9IiNhM2I4ZDIiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgICA8IS0tIEhlYWQsIGVhcnMsIGJsYWNrIG5vc2UgYW5kIHRob3VnaHRmdWwgZXllLiAtLT4KICAgIDxwYXRoIGQ9Ik0xODUgNTRjMC0xMSA0LTIzIDktMzQgNSA3IDEwIDE2IDE0IDI2IDQtMTEgMTEtMjMgMjAtMzItMSAxMi0xIDI2LTQgNDAgMTEgMTAgMTYgMjUgMTMgMzlsNSA2LTggMSAzIDVjLTEwIDQtMTcgNC0yMyAyLTggNi0xOSA4LTI5IDUtMTItNC0xOC0xMC0yNC0xN2wtMTctNWMtNS0yLTYtNS02LTkgMTAtMyAxOS00IDI2LTkgNy04IDE0LTE1IDIxLTE4WiIgZmlsbD0iI2ZmZmVmYSIgc3Ryb2tlLXdpZHRoPSIyLjMiLz4KICAgIDxwYXRoIGQ9Im0xOTAgNTMgNS0yMCA3IDE1bTEyIDEgMTAtMjMtNCAyNyIgZmlsbD0iI2Q5ZTdmYSIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMTM5IDgxYzQtMiA4LTIgMTEtMiAwIDQtMyA3LTggOC0zLTItNC00LTMtNloiIGZpbGw9IiMxZTMwNDkiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgICA8cGF0aCBkPSJNMTc1IDcyYzItMiA1LTIgOCAwIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgPGVsbGlwc2UgY3g9IjE3NS41IiBjeT0iNzgiIHJ4PSIyLjU1IiByeT0iMy4zNSIgZmlsbD0iIzFlMzA0OSIgc3Ryb2tlPSJub25lIiB0cmFuc2Zvcm09InJvdGF0ZSg4IDE3NSA3OCkiLz4KICAgIDxwYXRoIGQ9Ik0xNTIgOTFjNiAxIDEyIDAgMTUtMyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDxwYXRoIGQ9Im0xODYgODkgNS0ybS00IDYgNi0ybTMxIDggNC0xIiBzdHJva2U9IiM5YmIxY2YiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgICA8IS0tIENvYmFsdCBuZWNrZXJjaGllZi4gLS0+CiAgICA8cGF0aCBkPSJNMTkyIDEwOGMxMCAzIDIyIDIgMzItM2wzIDZjLTcgNS0xOCA4LTI5IDlaIiBmaWxsPSIjMzE1ZWUwIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgPHBhdGggZD0iTTIxMiAxMTZjNiA5IDYgMTUgMyAyM2wtNy03LTUgMmMyLTkgMi0xMyA0LTE3WiIgZmlsbD0iIzM1NjllOCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Im0yMTAgMTE4IDEgMTAiIHN0cm9rZT0iI2E2YzRmZiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8IS0tIE9wZW4gYm9va2xldCBhbmQgdGhlIHNtYWxsIHNsZWV2ZS9wYXcgaG9sZGluZyBpdCBhdCBib3RoIGVkZ2VzLiAtLT4KICAgIDxwYXRoIGQ9Ik0xMDcgMTA1YzE2LTIgMzIgMSA0OCAxMGw0MS03LTE4IDQ1LTI2IDktMzctMThaIiBmaWxsPSIjZmNmYmY2IiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgPHBhdGggZD0ibTEwMyAxMDggMTIgMzkgMzYgMTggMzAtMTAgMTktNDQtNDIgN1oiIGZpbGw9IiMzMjYzZTYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0ibTE1MSAxNjUgNi00M2MtMS0yLTItMy00LTRtOCA0IDMwLTciIHN0cm9rZT0iI2Q1ZTRmZiIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KICAgIDxwYXRoIGQ9Im0xMTMgMTE2IDMxIDhtLTI4LTEgMTkgNSIgc3Ryb2tlPSIjYzRkYWZmIiBzdHJva2Utd2lkdGg9IjEuNyIvPgogICAgPHBhdGggZD0ibTExOCAxMzYgOSAzIDEgNC04LTRaIiBmaWxsPSIjYTljN2ZmIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xOTAgMTIxYy02LTEtMTAgMi0xMyA2LTIgMi0xIDUgMiA1LTIgMyAxIDUgNCA0IDAgMyAzIDMgNiAxbDgtNiIgZmlsbD0iI2ZmZmVmYSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgIDxwYXRoIGQ9Im0xODEgMTMyIDQtM20tMiA2IDQtMyIgc3Ryb2tlLXdpZHRoPSIuOSIvPgogICAgPHBhdGggZD0iTTExMSAxMjZjLTMtMS02IDAtNiAzIDAgMiAyIDMgNCA0LTMgMC0yIDQgMSA1bDYgMi0zLTEwWiIgZmlsbD0iI2ZmZmVmYSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Im0xNjIgMTU0IDE0IDdjMyAyIDUgNSA0IDlsLTExIDQtMTEtMiAyLTUtNS0zIiBmaWxsPSIjZmZmZWZhIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDwvZz4KICA8IS0tIFNtYWxsIGluayBtYXJrcyBzdWdnZXN0IGEgcGFnZSB0dXJuaW5nLiAtLT4KICA8ZyBzdHJva2U9IiMzMjYzZGYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPHBhdGggZD0ibTExMSA4Ny00LThtMTEgNiAxLTdtLTE0IDE0LTctMyIvPgogICAgPHBhdGggZD0iTTI2MyA3N2g4bS00LTR2OCIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSI4NSIgY3k9IjExOCIgcj0iMiIgZmlsbD0iIzgyYTdlYiIvPgogIDxwYXRoIGQ9Im01OCAxODYtMTMtMm0yNTkgNCAxMC0xIiBzdHJva2U9IiM4NjliYjkiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" alt="" class="zg-slip-fox"><figcaption>示例：一段旧教程的核查批注</figcaption><p class="zg-slip-text">用<del class="zg-mk bad">Lightning 至 USB 线</del><ins class="zg-mk-fix">USB-C 线</ins>把 iPhone 接到 Mac，<mark class="zg-mk ok">在访达边栏选中你的 iPhone</mark>，再点「立即备份」。<span class="zg-mk none">整个过程大约十分钟</span>。</p><dl class="zg-slip-notes"><div><dt class="bad">与资料不符</dt><dd>iPhone 15 起改用 USB-C 接口，旧线插不上。</dd></div><div><dt class="ok">有资料支持</dt><dd>Apple 支持文档写明了这一步。</dd></div><div><dt class="none">暂无资料支持</dt><dd>没找到能核对的资料，先当参考。</dd></div></dl></figure></section>`;
     const draftsView=drafts.length?`<section class="zg-drafts"><strong>继续上次的整理</strong>${drafts.map(d=>`<div>${button(safe(d.editor.title||d.editor.folder||'未命名草稿')+(d.pending?' · 结果待确认':d.editor.requestId?' · 可找回处理进度':' · 输入草稿'),'resume',dataId(d.editor.id),'text')}${button('删除草稿','delete-draft',dataId(d.editor.id),'text')}</div>`).join('')}</section>`:'';
     const steps=`<section class="zg-how" aria-label="怎么用"><ol class="zg-steps"><li><strong>粘贴收藏</strong><span>知乎文章、回答或其他长文；讲同一件事的几篇可以放在一起。</span></li><li><strong>按问题整理</strong><span>每张问题卡先给答案和步骤，原句出处附在后面。</span></li><li><strong>逐句核对</strong><span>关键说法逐条查资料，标出有没有资料支持。</span></li></ol></section>`;
     const list=notes.length?`<div class="zg-note-list">${notes.map(n=>`<article class="zg-note-row"><div><span class="zg-kicker">${safe(n.folder)}</span><h3>${trashMode?safe(n.title):`<button data-zg="note" ${dataId(n.id)}>${safe(n.title)}</button>`}</h3><p>${n.materials.length} 篇材料 · v${n.version} · ${n.live?'已整理':'待整理'}${n.needsRecheck&&n.live?' · 内容有变化，待复核':''}</p></div>${trashMode?button('恢复','restore-note',dataId(n.id)):button('打开笔记','note',dataId(n.id),'text')}</article>`).join('')}</div>`:`<div class="zg-empty"><h3>${search||folder?'没有匹配的笔记':trashMode?'最近删除为空':'还没有笔记'}</h3><p>${search||folder?'试试其他关键词或收藏夹。':trashMode?'删除的笔记会暂存在这里供恢复。':'整理一篇收藏后会出现在这里。'}</p></div>`;
-    const library=`<section class="zg-library${fresh?' compact':''}"><div class="zg-section-title"><div><p class="zg-kicker">保存在这个浏览器</p><h2>${trashMode?'最近删除':'我的整理'} <span class="zg-count">${all.length}</span></h2></div><div class="zg-actions">${!fresh&&!trashMode?button('按收藏夹整理','choose-folder','','text'):''}${!fresh?button('备份','backup','','text'):''}${button('恢复备份','import-backup','','text')}${!fresh||state.trash.length?button(trashMode?'返回笔记':'最近删除','toggle-trash','','text'):''}</div></div>${fresh?'<p class="zg-muted zg-library-empty">还没有整理过的收藏。整理结果只保存在这个浏览器里，可以随时备份或恢复。</p>':`<div class="zg-filters"><label class="zg-search"><span>搜索</span><input data-input="search" aria-label="搜索我的整理" value="${safe(search)}" placeholder="笔记名称、收藏夹或材料标题"></label><label class="zg-select-label"><span>收藏夹</span><select data-input="folder" aria-label="筛选收藏夹"><option value="">全部收藏夹</option>${folders.map(f=>`<option ${folder===f?'selected':''} value="${safe(f)}">${safe(f)}</option>`).join('')}</select></label>${button('新建收藏夹','new-folder','','text')}${folder&&!trashMode?button('学习这个收藏夹','learn-filtered-folder','','secondary'):''}</div>${list}`}</section>`;
+    const library=`<section class="zg-library${fresh?' compact':''}"><div class="zg-section-title"><div><h2>${trashMode?'最近删除':'我的整理'} <span class="zg-count">${all.length}</span></h2></div><div class="zg-actions">${!fresh&&!trashMode?button('按收藏夹整理','choose-folder','','text'):''}${!fresh?button('备份','backup','','text'):''}${button('恢复备份','import-backup','','text')}${!fresh||state.trash.length?button(trashMode?'返回笔记':'最近删除','toggle-trash','','text'):''}</div></div>${fresh?'<p class="zg-muted zg-library-empty">还没有整理过的收藏。整理结果只保存在这个浏览器里，可以随时备份或恢复。</p>':`<div class="zg-filters"><label class="zg-search"><span>搜索</span><input data-input="search" aria-label="搜索我的整理" value="${safe(search)}" placeholder="笔记名称、收藏夹或材料标题"></label><label class="zg-select-label"><span>收藏夹</span><select data-input="folder" aria-label="筛选收藏夹"><option value="">全部收藏夹</option>${folders.map(f=>`<option ${folder===f?'selected':''} value="${safe(f)}">${safe(f)}</option>`).join('')}</select></label>${button('新建收藏夹','new-folder','','text')}${folder&&!trashMode?button('学习这个收藏夹','learn-filtered-folder','','secondary'):''}</div>${list}`}</section>`;
     const exampleList=examples().slice().sort((a,b)=>Number(Boolean(b.live?.solutionExample))-Number(Boolean(a.live?.solutionExample)));
-    const examplesView=`<section id="zg-examples" class="zg-examples"><div class="zg-section-title"><div><p class="zg-kicker">示例</p><h2>看看整理好的样子</h2></div><span class="zg-muted">预置的知乎真实材料</span></div><div class="zg-example-grid">${exampleList.map(e=>`<button class="zg-example" data-zg="example" data-key="${safe(e.key)}"><span class="zg-kicker">${safe(e.category)}</span><strong>${safe(e.title)}</strong><span>${safe(e.teaser)}</span><small${e.live?.solutionExample?' class="zg-example-full"':''}>${e.live?.solutionExample?'含完整步骤与核查结果 →':'查看原句整理 →'}</small></button>`).join('')}</div></section>`;
+    const examplesView=`<section id="zg-examples" class="zg-examples"><div class="zg-section-title"><div><h2>看看整理好的样子</h2></div><span class="zg-muted">预置的知乎真实材料</span></div><div class="zg-example-grid">${exampleList.map(e=>`<button class="zg-example" data-zg="example" data-key="${safe(e.key)}"><span class="zg-kicker">${safe(e.category)}</span><strong>${safe(e.title)}</strong><span>${safe(e.teaser)}</span>${e.live?.solutionExample?'<small class="zg-example-full">含完整步骤与核查结果</small>':''}</button>`).join('')}</div></section>`;
     return fresh?`${alerts}${hero}${draftsView}${steps}${examplesView}${hotPanel()}${library}`:`${alerts}${hero}${draftsView}${library}${homeNodeBanner()}${hotPanel()}${examplesView}`;
   }
   function inputField(label,name,value,placeholder='',extra=''){return `<label class="zg-field"><span>${label}</span><input data-editor="${name}" value="${safe(value)}" placeholder="${safe(placeholder)}" ${extra}></label>`;}
