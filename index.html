@@ -181,15 +181,26 @@
 .zg-zhihu-result h4{font-size:15px;margin:0 0 4px;line-height:1.5}
 .zg-zhihu-result p{font-size:13px;color:var(--zg-text);line-height:1.65}
 .zg-zhihu-meta{font-size:12px!important;color:var(--zg-muted)!important;margin-top:4px}
-.zg-hot{background:#fff;border:1px solid var(--zg-line);border-radius:12px;padding:18px 22px;margin:0 0 28px}
-.zg-hot ol{margin:12px 0 8px;padding-left:22px;columns:2;column-gap:28px}
-.zg-hot li{break-inside:avoid;padding:3px 0}
-.zg-hot li button{text-align:left;color:var(--zg-ink);font-size:14px;line-height:1.6;padding:2px 0}
-.zg-hot li button:hover{color:var(--zg-blue)}
+.zg-hot{background:#fff;border:1px solid var(--zg-line);border-radius:12px;padding:20px 24px 16px;margin:0 0 28px}
+.zg-hot-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 14px}
+.zg-hot-head h2{font-size:20px;line-height:1.4;margin:0}
+.zg-hot-head .zg-btn{flex:none}
+.zg-hot-sub{margin:4px 0 0;font-size:14px;line-height:1.6;color:var(--zg-muted)}
+/* 热榜：编号一列、标题一列；两栏按列排（左 1–10、右 11–20），左右共用行高，每行对齐 */
+.zg-hot-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--zg-hot-rows,10),auto);grid-auto-flow:column;column-gap:48px}
+.zg-hot-list li{min-width:0;border-top:1px solid var(--zg-line)}
+.zg-hot-item{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;align-items:baseline;width:100%;height:100%;padding:10px 0;text-align:left;font-size:15px;font-weight:400;line-height:1.6;color:var(--zg-ink)}
+.zg-hot-rank{text-align:right;font-size:17px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--zg-muted)}
+.zg-hot-rank.top{color:var(--zg-blue)}
+.zg-hot-title{min-width:0;overflow-wrap:anywhere}
+.zg-hot-item:hover .zg-hot-title{color:var(--zg-blue)}
+.zg-hot-item:focus-visible{outline:2px solid var(--zg-blue);outline-offset:-2px;border-radius:4px}
+.zg-hot-foot{margin:0;padding-top:12px;border-top:1px solid var(--zg-line);font-size:12.5px;line-height:1.6;color:var(--zg-muted)}
 .zg-cap-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
 .zg-cap{padding:8px 12px;border-radius:8px;background:#f5f7fa;font-size:13px;color:var(--zg-muted)}
 .zg-cap.on{background:var(--zg-green-bg);color:var(--zg-green)}
-@media(max-width:720px){.zg-hot ol{columns:1}.zg-cap-list{grid-template-columns:1fr}.zg-footer .zg-status-chip{white-space:normal}}
+@media(max-width:900px){.zg-hot-list{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
+@media(max-width:720px){.zg-hot{padding:16px 16px 12px}.zg-hot-head{flex-direction:column;align-items:flex-start;gap:12px}.zg-hot-head h2{font-size:18px}.zg-hot-item{grid-template-columns:24px minmax(0,1fr);column-gap:10px;padding:9px 0;line-height:1.55}.zg-cap-list{grid-template-columns:1fr}.zg-footer .zg-status-chip{white-space:normal}}
 
 </style>
 
@@ -373,7 +384,8 @@ del.zg-mk.bad{text-decoration:line-through;text-decoration-color:var(--zg-danger
 .zg-note-row h3 button{font-family:var(--zg-serif);font-size:18px}
 .zg-drafts{background:#fff;border-radius:6px;box-shadow:var(--zg-sheet);border-left:3px solid var(--zg-blue)}
 .zg-node-banner{border:0;border-left:3px solid var(--zg-blue);border-radius:6px;box-shadow:var(--zg-sheet)}
-.zg-hot{border:0;border-radius:6px;box-shadow:var(--zg-sheet)}
+.zg-hot{border:0;border-radius:6px;box-shadow:var(--zg-sheet);padding:24px 32px 18px}
+.zg-hot-rank{font-family:var(--zg-serif);font-size:18px}
 
 /* ===== 结果页与预览页 ===== */
 .zg-reader{max-width:920px;margin:0 auto;border-radius:6px;box-shadow:var(--zg-sheet);padding:22px 64px 56px}
@@ -447,6 +459,7 @@ dialog{border-radius:10px}
   .zg-steps li{padding:16px 0 16px 34px}
   .zg-steps li::before{left:2px;top:14px}
   .zg-steps li+li{border-left:0;border-top:1px solid var(--zg-line)}
+  .zg-hot{padding:18px 18px 12px}
   .zg-example-grid{grid-template-columns:1fr}
   .zg-example{grid-template-columns:72px minmax(0,1fr)}
   .zg-library{padding:4px 18px 14px}
@@ -4663,8 +4676,13 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
   async function loadQuota(){const box=modal.querySelector('#zg-quota');if(!box)return;box.innerHTML='<p class="zg-muted" role="status">正在查询额度…</p>';try{const r=await api('/api/zhihu/quota');const rows=Array.isArray(r.data)?r.data:Array.isArray(r.data?.Items)?r.data.Items:null;const cell='style="padding:4px 8px;border-bottom:1px solid #e8e8e8;text-align:left"';box.innerHTML=`<p class="zg-muted">读取于 ${safe(date(r.retrievedAt))}（知乎开放平台账号额度）</p>`+(rows&&rows.length?`<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th ${cell}>接口</th><th ${cell}>剩余</th><th ${cell}>已用 / 总量</th></tr></thead><tbody>${rows.map(q=>`<tr><td ${cell}>${safe(String(q.APIName??q.apiName??q.APIID??q.apiId??''))}</td><td ${cell}>${safe(String(q.RemainingQuota??q.remainingQuota??q.Remaining??''))}</td><td ${cell}>${safe(String(q.TotalUsed??q.totalUsed??''))} / ${safe(String(q.TotalQuota??q.totalQuota??q.Limit??''))}</td></tr>`).join('')}</tbody></table>`:`<pre>${safe(JSON.stringify(r.data,null,2).slice(0,4000))}</pre>`);}catch(e){box.innerHTML=`<p class="zg-error">${safe(e.message)}</p>`;}}
   function hotPanel(){
     const i=ZhigengTransport.info();if(!i.zhihuReady)return '';
-    const body=hotLoading?'<p class="zg-muted" role="status">正在读取知乎热榜…</p>':hotList?.error?`<p class="zg-error">${safe(hotList.error)}</p>`:hotList?`<ol>${hotList.items.map((h,idx)=>`<li><button type="button" data-zg="zhihu-hot-pick" data-index="${idx}">${safe(h.title)}</button></li>`).join('')}</ol><p class="zg-muted">点一个问题，会用知乎搜索找同题回答；勾选后作为材料整理与核查。读取于 ${safe(date(hotList.retrievedAt))}${hotList.cached?'（命中缓存，没有重复消耗额度）':''}。</p>`:'<p class="zg-muted">点击后才调用知乎开放平台，避免浪费额度。</p>';
-    return `<section class="zg-hot" aria-label="知乎热榜"><div class="zg-section-title" style="margin:0"><div><p class="zg-kicker">知识发现 · 知乎开放平台</p><h2 style="font-size:20px">从今天的知乎热榜挑一个问题开始整理</h2></div>${button(hotList&&!hotList.error?'刷新热榜':'加载今日热榜','zhihu-hot-load','','secondary')}</div>${body}</section>`;
+    const ok=Boolean(hotList&&!hotList.error),items=ok?C.arr(hotList.items):[];
+    // 说明放在标题下面（点之前就能看到），来源和读取时间放在列表末尾
+    const sub=hotLoading?'<p class="zg-hot-sub" role="status">正在读取知乎热榜…</p>':ok?(items.length?'<p class="zg-hot-sub">点一个问题，知更会用知乎搜索找同题回答，勾选后作为材料整理和核查。</p>':''):'<p class="zg-hot-sub">点「加载今日热榜」后才会调用知乎开放平台，避免浪费额度。</p>';
+    // 编号单独一列、和标题第一行对齐；两栏共用行（--zg-hot-rows），左栏 1–10、右栏 11–20
+    const list=items.length?`<ol class="zg-hot-list" role="list" style="--zg-hot-rows:${Math.ceil(items.length/2)}">${items.map((h,idx)=>`<li><button type="button" class="zg-hot-item" data-zg="zhihu-hot-pick" data-index="${idx}"><span class="zg-hot-rank${idx<3?' top':''}" aria-hidden="true">${idx+1}</span><span class="zg-hot-title">${safe(h.title)}</span></button></li>`).join('')}</ol>`:'<p class="zg-muted">这次热榜没有返回问题，稍后点「刷新热榜」再试。</p>';
+    const body=hotLoading?'':hotList?.error?`<p class="zg-error">${safe(hotList.error)}</p>`:ok?`${list}<p class="zg-hot-foot">热榜来自知乎开放平台，读取于 ${safe(date(hotList.retrievedAt))}${hotList.cached?'（命中缓存，没有重复消耗额度）':''}。</p>`:'';
+    return `<section class="zg-hot" aria-label="知乎热榜"><div class="zg-hot-head"><div><h2>从今天的知乎热榜挑一个问题开始整理</h2>${sub}</div>${button(ok?'刷新热榜':'加载今日热榜','zhihu-hot-load','','secondary')}</div>${body}</section>`;
   }
   async function loadHot(){if(hotLoading)return;hotLoading=true;render();try{const r=await api('/api/zhihu/hot?limit=20');hotList={items:C.arr(r.items).slice(0,20),retrievedAt:r.retrievedAt,cached:r.cached};}catch(e){hotList={items:[],error:e.message};}finally{hotLoading=false;if(!location.hash||location.hash==='#')render();}}
   function zhihuQuestionIds(note){return [...new Set(C.arr(note?.materials).map(m=>String(m.url||'').match(/zhihu\.com\/(?:question|qus)\/(\d+)/)?.[1]).filter(Boolean))];}
