@@ -336,6 +336,8 @@ async def main():
             zl_checked = await page.evaluate("[...document.querySelectorAll('dialog[open] [data-zs-pick]')].map(el => el.checked)")
             check('知乎回答链接读取时改用开放平台：自动列出同一问题下的回答', zl_scope == 'question' and '不能直接抓取' in zl_note and len(zl_checked) == 2, f'{zl_scope} {zl_checked} {zl_note}')
             check('只勾选链接里的那一条回答', zl_checked == [False, True], str(zl_checked))
+            zl_box = await page.locator('dialog[open] .zg-zhihu-result >> nth=1').inner_text()
+            check('回答没有标题时用摘要开头代替，不显示成网址', zl_box.startswith('回答：不同版本的做法不一样') and 'www.zhihu.com' not in zl_box.split('\n')[0], zl_box[:60])
             await page.click('dialog[open] [data-zg="zhihu-search-add"]')
             await page.wait_for_timeout(300)
             zl_mats = await page.evaluate("[...document.querySelectorAll('[data-material-field=\"url\"]')].map(el => el.value)")

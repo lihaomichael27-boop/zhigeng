@@ -120,7 +120,8 @@ const server = http.createServer((req, res) => {
     if (url.pathname === '/api/v1/content/question_answers') {
       // 与真实开放平台一致：必须传 QuestionUrl=完整问题链接
       if (!/^https:\/\/www\.zhihu\.com\/question\/\d+$/.test(url.searchParams.get('QuestionUrl') || '')) return json(200, { Code: 40001, Message: 'QuestionUrl must be a valid Zhihu question URL' });
-      return json(200, { Code: 0, Data: { Items: searchItems('同一问题') } });
+      // 真实接口的回答条目不带标题
+      return json(200, { Code: 0, Data: { Items: searchItems('同一问题').map(({ Title, ...rest }) => rest) } });
     }
     // 与真实开放平台返回的结构一致（2026-11 实测）：Data 是各接口额度的数组
     if (url.pathname === '/api/v1/quota') return json(200, { Code: 0, Data: [{ APIID: 'global_search', APIName: '全网搜索', TotalQuota: 5000, TotalUsed: 15, RemainingQuota: 4985 }, { APIID: 'zhihu_search', APIName: '知乎搜索', TotalQuota: 5000, TotalUsed: 10, RemainingQuota: 4990 }, { APIID: 'hot_list', APIName: '热榜', TotalQuota: 100, TotalUsed: 1, RemainingQuota: 99 }] });
