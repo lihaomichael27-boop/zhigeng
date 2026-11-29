@@ -476,6 +476,13 @@ dialog{border-radius:10px}
 }
 @media (prefers-reduced-motion:reduce){.zg-status-chip.pending .dot{animation:none}}
 </style>
+<style id="zg-v49">
+.zg-backflow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--zg-muted)}
+.zg-backflow .zg-btn,.zg-backflow-line .zg-btn{padding:0;min-height:0;font-size:14px}
+.zg-backflow-line{margin:10px 0 0}
+.zg-backflow-field textarea{width:100%;min-height:220px;font:inherit;font-size:14px;line-height:1.7;resize:vertical}
+a.zg-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -4399,7 +4406,51 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
       ])].filter(Boolean).join('\n');
     return [...C.arr(changes.added).map(s=>`<p class="zg-diff-add zg-preserve"><strong>新增答案／操作方案</strong> ${safe(snippet(s,newMaterials))}</p>`),...C.arr(changes.removed).map(s=>`<p class="zg-diff-remove zg-preserve"><strong>移除旧答案／操作方案</strong> ${safe(snippet(s,oldMaterials))}</p>`),...C.arr(changes.changed).map(c=>`<p class="zg-diff-remove zg-preserve"><strong>原答案／操作方案</strong> ${safe(snippet(c.before,oldMaterials))}</p><p class="zg-diff-add zg-preserve"><strong>新答案／操作方案</strong> ${safe(snippet(c.after,newMaterials))}</p>`)].join('');
   }
-  function checkView(note,c,preview,inline=false){const record=note.executions.slice().reverse().find(r=>r.checkId===c.id&&r.type!=='user-reported'),userRecord=note.executions.slice().reverse().find(r=>r.checkId===c.id&&r.type==='user-reported'),stale=record&&record.contextFingerprint!==C.analysisFingerprint(note);const adopted=note.adoptions.some(a=>a.checkId===c.id&&a.alternative===c.alternative);const historical=Boolean(note.analysisRuleNotice)||!preview&&Boolean(note.needsRecheck||note.importedAt);const invalid=checkedOriginal(c,historical);const cls=historical||c.reviewable===false?'neutral':invalid?'danger':c.status==='supported'?'supported':'warning';const lines=[c.applicability&&c.applicability!=='not_relevant'?`<span>适用性 · ${safe(applicabilityLabel(c))}</span>`:'',c.type==='tutorial'&&record?`<span>最近一次代码实测 · ${safe(stale?'条件已变，需重新实测':executionLabel(record))}${record.imported?'（导入记录）':''}</span><span>仅对应记录中的代码与输入，不代表原步骤已通过。</span>`:'',c.type==='tutorial'&&userRecord?`<span>用户记录 · 未由系统验证${userRecord.contextFingerprint!==C.analysisFingerprint(note)?' · 条件已变，仅作历史参考':''}</span>`:'',c.alternative?`<span>采纳 · ${adopted?'已确认补充':'尚未采纳替代'}</span>`:''].join('');const original=C.text(c.quote).trim()&&C.text(c.claim).trim()&&C.text(c.claim).trim()!==C.text(c.quote).trim();return `<aside class="zg-annotation ${cls}${inline?' inline':''}" id="check-${safe(c.id)}"><div class="zg-annotation-heading"><span>${c.type==='knowledge'?'知识核查':'教程检查'}</span><strong>${historical?'历史记录 · ':''}${safe(statusLabel(c))}</strong></div>${!inline||invalid?`<blockquote>${invalid?'<mark class="zg-invalid-source">'+safe(c.quote)+'</mark>':safe(c.claim||c.quote)}</blockquote>`:''}<p>${safe(c.reason||'尚未形成可回查的判断。')}</p>${lines?`<div class="zg-status-lines">${lines}</div>`:''}${c.condition?`<p class="zg-condition"><strong>条件</strong> ${safe(c.condition)}</p>`:''}${conditionDetails(c)}<details><summary>核查依据（${c.evidence.length}）</summary>${original||!inline?`<p class="zg-muted">收藏原句</p><blockquote>${safe(c.quote)}</blockquote>`:''}${c.evidence.length?c.evidence.map(e=>`<div class="zg-evidence">${link(e.title,e.url)}${e.quote?`<blockquote>${safe(e.quote)}</blockquote>`:'<p>历史参考链接，本轮未取得原文。</p>'}<small>${e.retrievedAt?'读取于 '+safe(date(e.retrievedAt)):''}</small></div>`).join(''):'<p>尚未取得可引用的独立外部原文。</p>'}</details>${c.alternative&&(historical||invalid)?`${historical?'<details class="zg-historical-solutions"><summary>历史替代做法 · 需按当前条件重新核查</summary>':''}<div class="zg-alternative"><strong>${c.type==='knowledge'?'可考虑的更正表述':'可考虑的替代做法'}</strong><p>${safe(c.alternative)}</p>${c.alternativeEvidence.map(e=>`<details><summary>${safe(e.title)}</summary><blockquote>${safe(e.quote)}</blockquote>${link('打开依据',e.url)}</details>`).join('')}${!historical&&!preview&&!note.demo&&!adopted&&c.alternativeEvidence.length?button('预览采纳这项补充','adopt',dataId(c.id),'primary'):''}</div>${historical?'</details>':''}`:''}${!preview&&!note.demo?`<div class="zg-actions">${button(C.arr(c.missingConditions).length||c.applicability==='needs_context'?'补条件／重新核查':'重新核查','recheck',dataId(c.id),'text')}${button('查找补充依据','search-evidence',dataId(c.id),'text')}${c.type==='tutorial'?button('测试这段代码','execute',dataId(c.id),'text')+button('记录我的实测','manual-test',dataId(c.id),'text'):''}${button('反馈问题','feedback',dataId(c.id),'text')}</div>`:''}</aside>`;}
+  // v49：回到知乎——把「与资料不符」整理成一条带依据的评论草稿，由用户自己复制发到原文下面
+  function backflowChecks(note,materialId){
+    if(note.analysisRuleNotice)return [];
+    return C.arr(note.live?.checks).filter(c=>c.status==='adjust'&&c.reviewable!==false&&(!materialId||c.materialId===materialId)&&C.arr(c.evidence).concat(C.arr(c.alternativeEvidence)).some(e=>e&&e.url));
+  }
+  function backflowTarget(note,materialId){const m=C.arr(note.materials).find(x=>x.id===materialId);return m&&/^https:\/\/([a-z0-9-]+\.)*zhihu\.com\//i.test(m.url||'')?m:null;}
+  function backflowDraft(note,materialId){
+    const list=backflowChecks(note,materialId).slice(0,3);
+    const cut=(v,n)=>{const t=C.text(v).replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1)+'…':t;};
+    const items=list.map((c,i)=>{
+      const e=C.arr(c.alternativeEvidence).find(x=>x&&x.url)||C.arr(c.evidence).find(x=>x&&x.url);
+      const now=c.alternative||c.reason;
+      return `${list.length>1?(i+1)+'. ':''}原文：「${cut(c.quote||c.claim,60)}」\n现在：${cut(now,100)}${e?`\n依据：${cut(e.title,40)} ${e.url}`:''}`;
+    });
+    return `你好，谢谢分享！我按现在的资料核对了一下，有${list.length>1?' '+list.length+' ':'一'}处可能需要更新：\n\n${items.join('\n\n')}\n\n供参考，如果我理解有误，欢迎指正。`;
+  }
+  function backflowContext(id){
+    const cands=[];
+    try{const n=current();if(n)cands.push(n);}catch{}
+    try{if(typeof pending!=='undefined'&&pending)cands.push(previewNote());}catch{}
+    try{const h=location.hash;if(h.startsWith('#example/')){const ex=examples().find(e=>e.key===decode(h.slice(9)));if(ex)cands.push(C.normalizeNote({...ex,id:'example-'+ex.key,kind:'workspace',version:1,demo:true,exampleKey:ex.key}));}}catch{}
+    for(const note of cands){const check=C.arr(note.live?.checks).find(c=>c.id===id);if(check)return {note,check};}
+    return null;
+  }
+  function backflowButton(check){return button('写评论提醒原作者','author-note',dataId(check.id),'text');}
+  function openBackflow(id){
+    const ctx=backflowContext(id);if(!ctx)return notify('没有找到这条核查结果，请刷新页面后再试。');
+    const {note,check}=ctx,m=C.arr(note.materials).find(x=>x.id===check.materialId),target=backflowTarget(note,check.materialId),n=backflowChecks(note,check.materialId).length;
+    if(!n)return notify('这篇材料目前没有和资料不符、且带依据的说法。');
+    modalState={type:'backflow',materialId:check.materialId,url:target?.url||''};
+    openModal('写评论提醒原作者',`<p>知更在《${safe(m?.title||'这篇收藏')}》里核查出 ${n} 处和现有资料不符的说法${n>3?'，草稿里先列了前 3 处':''}。下面是一条评论草稿，改好后发到原文下面，提醒作者更新；知更不会替你发布。</p>${target?'':'<p class="zg-muted">这篇材料不是知乎链接，复制后可以发到原文所在的地方。</p>'}<label class="zg-field zg-backflow-field"><span>评论草稿</span><textarea id="zg-backflow-text" rows="11">${safe(backflowDraft(note,check.materialId))}</textarea></label>`,
+      button('只复制','backflow-copy','','secondary')+(target?`<a class="zg-btn primary" data-zg="backflow-copy-open" href="${safe(target.url)}" target="_blank" rel="noopener noreferrer">复制并打开原文</a>`:''));
+    setTimeout(()=>modal.querySelector('#zg-backflow-text')?.focus(),0);
+  }
+  function cardBackflow(note,t,checks,mine,historical){
+    if(historical)return '';
+    const paragraphs=C.arr(t.sections).flatMap(section=>C.arr(section.paragraphs));
+    const ids=new Set([...C.arr(t.checkIds),...mine.flatMap(s=>C.arr(s.checkIds))]);
+    const related=checks.filter(c=>ids.has(c.id)||paragraphs.some(p=>C.relatedChecks(p,[c]).length));
+    const bad=backflowChecks(note).filter(c=>related.some(r=>r.id===c.id));
+    if(!bad.length)return '';
+    return `<p class="zg-backflow"><span>原文有 ${bad.length} 处说法和资料不符，可以把依据整理成评论告诉作者。</span>${backflowButton(bad[0])}</p>`;
+  }
+
+  function checkView(note,c,preview,inline=false){const record=note.executions.slice().reverse().find(r=>r.checkId===c.id&&r.type!=='user-reported'),userRecord=note.executions.slice().reverse().find(r=>r.checkId===c.id&&r.type==='user-reported'),stale=record&&record.contextFingerprint!==C.analysisFingerprint(note);const adopted=note.adoptions.some(a=>a.checkId===c.id&&a.alternative===c.alternative);const historical=Boolean(note.analysisRuleNotice)||!preview&&Boolean(note.needsRecheck||note.importedAt);const invalid=checkedOriginal(c,historical);const cls=historical||c.reviewable===false?'neutral':invalid?'danger':c.status==='supported'?'supported':'warning';const lines=[c.applicability&&c.applicability!=='not_relevant'?`<span>适用性 · ${safe(applicabilityLabel(c))}</span>`:'',c.type==='tutorial'&&record?`<span>最近一次代码实测 · ${safe(stale?'条件已变，需重新实测':executionLabel(record))}${record.imported?'（导入记录）':''}</span><span>仅对应记录中的代码与输入，不代表原步骤已通过。</span>`:'',c.type==='tutorial'&&userRecord?`<span>用户记录 · 未由系统验证${userRecord.contextFingerprint!==C.analysisFingerprint(note)?' · 条件已变，仅作历史参考':''}</span>`:'',c.alternative?`<span>采纳 · ${adopted?'已确认补充':'尚未采纳替代'}</span>`:''].join('');const original=C.text(c.quote).trim()&&C.text(c.claim).trim()&&C.text(c.claim).trim()!==C.text(c.quote).trim();return `<aside class="zg-annotation ${cls}${inline?' inline':''}" id="check-${safe(c.id)}"><div class="zg-annotation-heading"><span>${c.type==='knowledge'?'知识核查':'教程检查'}</span><strong>${historical?'历史记录 · ':''}${safe(statusLabel(c))}</strong></div>${!inline||invalid?`<blockquote>${invalid?'<mark class="zg-invalid-source">'+safe(c.quote)+'</mark>':safe(c.claim||c.quote)}</blockquote>`:''}<p>${safe(c.reason||'尚未形成可回查的判断。')}</p>${lines?`<div class="zg-status-lines">${lines}</div>`:''}${c.condition?`<p class="zg-condition"><strong>条件</strong> ${safe(c.condition)}</p>`:''}${conditionDetails(c)}<details><summary>核查依据（${c.evidence.length}）</summary>${original||!inline?`<p class="zg-muted">收藏原句</p><blockquote>${safe(c.quote)}</blockquote>`:''}${c.evidence.length?c.evidence.map(e=>`<div class="zg-evidence">${link(e.title,e.url)}${e.quote?`<blockquote>${safe(e.quote)}</blockquote>`:'<p>历史参考链接，本轮未取得原文。</p>'}<small>${e.retrievedAt?'读取于 '+safe(date(e.retrievedAt)):''}</small></div>`).join(''):'<p>尚未取得可引用的独立外部原文。</p>'}</details>${c.alternative&&(historical||invalid)?`${historical?'<details class="zg-historical-solutions"><summary>历史替代做法 · 需按当前条件重新核查</summary>':''}<div class="zg-alternative"><strong>${c.type==='knowledge'?'可考虑的更正表述':'可考虑的替代做法'}</strong><p>${safe(c.alternative)}</p>${c.alternativeEvidence.map(e=>`<details><summary>${safe(e.title)}</summary><blockquote>${safe(e.quote)}</blockquote>${link('打开依据',e.url)}</details>`).join('')}${!historical&&!preview&&!note.demo&&!adopted&&c.alternativeEvidence.length?button('预览采纳这项补充','adopt',dataId(c.id),'primary'):''}</div>${historical?'</details>':''}`:''}${invalid&&!historical&&backflowChecks(note,c.materialId).some(x=>x.id===c.id)?`<p class="zg-backflow-line">${backflowButton(c)}</p>`:''}${!preview&&!note.demo?`<div class="zg-actions">${button(C.arr(c.missingConditions).length||c.applicability==='needs_context'?'补条件／重新核查':'重新核查','recheck',dataId(c.id),'text')}${button('查找补充依据','search-evidence',dataId(c.id),'text')}${c.type==='tutorial'?button('测试这段代码','execute',dataId(c.id),'text')+button('记录我的实测','manual-test',dataId(c.id),'text'):''}${button('反馈问题','feedback',dataId(c.id),'text')}</div>`:''}</aside>`;}
   function checkedOriginal(check,historical){
     return !historical&&check.status==='adjust'&&check.reviewable!==false&&check.evidence.some(e=>e.quote&&C.url(e.url))&&(check.type==='knowledge'||check.applicability==='not_applicable');
   }
@@ -4555,7 +4606,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
       const fromTitle=!multi&&C.text(note.title).trim()&&note.materials.some(m=>bare(m.title)&&bare(m.title)===bare(C.questionLabel(t)));
       const label=fromTitle?C.text(note.title).trim():C.questionLabel(t);
       const solo=!preview&&!multi&&label===C.text(note.title).trim();
-      return `<details class="zg-topic zg-question-card${solo?' solo':''}" id="topic-${index}"${index===0?' open':''}><summary><h2>${safe(label)}</h2><span class="zg-card-status ${verdict.tone}">${safe(verdict.head)}</span><span class="zg-card-count">${sourceCount} 篇收藏${groups.some(g=>g.shared)?' · 含同源材料':''}</span></summary><div class="zg-card-body"><div class="zg-topic-heading">${verdictView(verdict)}${!preview&&!note.demo?button('调整主题','topic-edit',`data-index="${index}"`,'text'):''}</div>${leadView}${historical?'':rest}${sourceFirst}${checkedParts}${main}${historical?rest:''}${cardSources(groups,t,registry)}${!preview?topicNodeStrip(note,t,index):''}<div data-card-chat></div></div></details>`;
+      return `<details class="zg-topic zg-question-card${solo?' solo':''}" id="topic-${index}"${index===0?' open':''}><summary><h2>${safe(label)}</h2><span class="zg-card-status ${verdict.tone}">${safe(verdict.head)}</span><span class="zg-card-count">${sourceCount} 篇收藏${groups.some(g=>g.shared)?' · 含同源材料':''}</span></summary><div class="zg-card-body"><div class="zg-topic-heading">${verdictView(verdict)}${cardBackflow(note,t,checks,mine,historical)}${!preview&&!note.demo?button('调整主题','topic-edit',`data-index="${index}"`,'text'):''}</div>${leadView}${historical?'':rest}${sourceFirst}${checkedParts}${main}${historical?rest:''}${cardSources(groups,t,registry)}${!preview?topicNodeStrip(note,t,index):''}<div data-card-chat></div></div></details>`;
     }).join('');
     const other=checks.filter(c=>!rendered.has(c.id));
     const leftovers=[...solutions.filter(s=>!topics.some(t=>t.id===s.topicId)),...(!solutions.length?legacySolutions(note):[])];
@@ -5710,6 +5761,8 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
       if(action==='source-search')return sourceSearch();
       if(action==='source-admit'){const ctx=modalState,s=ctx.results[Number(el.dataset.index)],n=current();if(!s?.quote)return;const m=C.material({id:C.id(),title:s.title,text:s.quote,url:s.url,origin:'candidate-evidence',reading:{status:'excerpt',complete:false,notices:['本次检索取得的原文片段，请核对上下文。']}});closeModal();openEditor(n,[m]);editor.selected=[...new Set([...editor.selected,m.id])];persistDraft();render();return;}
       if(action==='feedback')return feedback(id);
+      if(action==='author-note')return openBackflow(id);
+      if(action==='backflow-copy'||action==='backflow-copy-open'){const v=modal.querySelector('#zg-backflow-text')?.value.trim();if(v)copyText(v);return;}
       if(action==='feedback-save'){const n=current(),message=modal.querySelector('#zg-feedback').value.trim();if(!message)return modalError('请填写具体问题。');if(n.version!==modalState?.version)return modalError('笔记已有更新，请重新打开反馈。');if(updateNote(n.id,x=>{x.feedback=C.arr(x.feedback);x.feedback.push({id:C.id(),checkId:id,message,createdAt:C.now()});x.needsRecheck=true;},'记录待复核反馈')){closeModal();render();notify('反馈已保留在笔记中，待重新核查。');}return;}
     }catch(error){if(modal.open)modalError(error.message||'操作未完成。');else setError(error.message||'操作未完成。');}
   });

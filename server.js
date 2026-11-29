@@ -466,7 +466,41 @@ function extractJson(raw) {
   }
   const a = s.indexOf('{'), b = s.lastIndexOf('}');
   if (a >= 0 && b > a) { out = asObject(s.slice(a, b + 1)); if (out) return out; }
+  // 最后一步：修补模型常见的格式错误（字符串里未转义的英文引号、裸换行、多余逗号）后再解析
+  const body = a >= 0 && b > a ? s.slice(a, b + 1) : s;
+  out = asObject(repairJson(body));
+  if (out) return out;
   throw new ApiError(502, 'MODEL_BAD_JSON', '模型返回的内容不是有效 JSON。');
+}
+// 只做保守修补：不改动字符串内容的含义，修补后仍须通过 JSON.parse 和后续逐字引文校验
+function repairJson(src) {
+  const s = text(src);
+  let out = '', inStr = false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (!inStr) {
+      if (ch === '"') inStr = true;
+      // 去掉 } 或 ] 前多余的逗号（只在字符串外处理）
+      if (ch === '}' || ch === ']') out = out.replace(/,\s*$/, '');
+      out += ch;
+      continue;
+    }
+    if (ch === '\\') { out += ch + (s[i + 1] ?? ''); i++; continue; }
+    if (ch === '"') {
+      let j = i + 1;
+      while (j < s.length && /\s/.test(s[j])) j++;
+      const next = s[j];
+      // 真正的结束引号后面只会跟 , } ] : 或文本结尾；否则是正文里的英文引号，转义保留
+      if (next === undefined || next === ',' || next === '}' || next === ']' || next === ':') { inStr = false; out += ch; }
+      else out += '\\"';
+      continue;
+    }
+    if (ch === '\n') { out += '\\n'; continue; }
+    if (ch === '\r') { out += '\\r'; continue; }
+    if (ch === '\t') { out += '\\t'; continue; }
+    out += ch;
+  }
+  return out;
 }
 async function chatJson({ system, user, maxTokens = 6000, temperature = 0.2, signal }) {
   if (!llmConfigured()) throw new ApiError(503, 'MODEL_NOT_CONFIGURED', '服务器尚未配置模型密钥（LLM_API_KEY），无法生成 AI 整理。');
