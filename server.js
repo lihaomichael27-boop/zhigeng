@@ -68,7 +68,8 @@ const CONFIG = {
   zhihuBase: env('ZHIHU_API_BASE', 'https://developer.zhihu.com'),
   zhihuSecret: env('ZHIHU_ACCESS_SECRET') || readSecretFile(env('ZHIHU_ACCESS_SECRET_FILE')),
   zhihuParamStyle: env('ZHIHU_PARAM_STYLE', 'pascal'), // pascal: Query/Count；lower: query/count
-  zhihuQuestionAnswersParam: env('ZHIHU_QUESTION_ANSWERS_PARAM', 'QuestionId'),
+  // 真实开放平台要求 QuestionUrl=完整的知乎问题链接（2026-11-29 线上实测；传问题编号会报 QuestionUrl must be a valid Zhihu question URL）
+  zhihuQuestionAnswersParam: env('ZHIHU_QUESTION_ANSWERS_PARAM', 'QuestionUrl'),
   zhihuFavoritesListsPath: env('ZHIHU_FAVORITES_LISTS_PATH'),
   zhihuFavoritesItemsPath: env('ZHIHU_FAVORITES_ITEMS_PATH'),
   zhihuFavoritesRecentPath: env('ZHIHU_FAVORITES_RECENT_PATH'),
@@ -1350,7 +1351,9 @@ async function handleApi(req, res, url) {
     rateLimit(req, 'zhihu', 30);
     const qid = (url.searchParams.get('questionId') || '').replace(/\D/g, '').slice(0, 30);
     if (!qid) throw new ApiError(400, 'BAD_QUESTION', '缺少知乎问题编号。');
-    const r = await zhihuRequest('/api/v1/content/question_answers', { query: { [CONFIG.zhihuQuestionAnswersParam]: qid, [P('Count')]: 10 }, cacheKey: 'qa|' + qid });
+    const qParam = CONFIG.zhihuQuestionAnswersParam;
+    const qValue = /url$/i.test(qParam) ? 'https://www.zhihu.com/question/' + qid : qid;
+    const r = await zhihuRequest('/api/v1/content/question_answers', { query: { [qParam]: qValue, [P('Count')]: 10 }, cacheKey: 'qa|' + qid });
     return send(res, 200, { items: listFrom(r.data).map(it => normalizeSearchItem(it, 'question')), retrievedAt: r.retrievedAt, cached: r.cached, notice: '同一问题下的回答摘要（知乎开放平台），不是全文。' }, corsHeaders(req));
   }
   if (route.startsWith('/api/zhihu/favorites/') && method === 'GET') {
