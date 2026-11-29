@@ -471,14 +471,18 @@ function extractJson(raw) {
   if (a >= 0 && b > a) { out = asObject(s.slice(a, b + 1)); if (out) return out; }
   // 最后一步：修补模型常见的格式错误（字符串里未转义的英文引号、裸换行、多余逗号）后再解析
   const body = a >= 0 && b > a ? s.slice(a, b + 1) : s;
-  out = asObject(repairJson(body));
+  const fixed = repairJson(body);
+  out = asObject(fixed);
   if (out) return out;
-  throw new ApiError(502, 'MODEL_BAD_JSON', '模型返回的内容不是有效 JSON。');
+  let why = '';
+  try { JSON.parse(fixed); } catch (e) { const m = /position (\d+)/.exec(e.message || ''); const p = m ? Number(m[1]) : -1; why = clip(e.message, 160) + (p >= 0 ? '；附近：' + JSON.stringify(fixed.slice(Math.max(0, p - 60), p + 60)) : ''); }
+  throw new ApiError(502, 'MODEL_BAD_JSON', '模型返回的内容不是有效 JSON。', { why });
 }
 // 只做保守修补：不改动字符串内容的含义，修补后仍须通过 JSON.parse 和后续逐字引文校验
 function repairJson(src) {
   const s = text(src);
   let out = '', inStr = false;
+  const valueStart = c => c === '"' || c === '{' || c === '[' || c === '-' || (c >= '0' && c <= '9') || c === 't' || c === 'f' || c === 'n';
   for (let i = 0; i < s.length; i++) {
     const ch = s[i];
     if (!inStr) {
@@ -488,23 +492,39 @@ function repairJson(src) {
       out += ch;
       continue;
     }
-    if (ch === '\\') { out += ch + (s[i + 1] ?? ''); i++; continue; }
+    if (ch === '\\') {
+      const nx = s[i + 1] ?? '';
+      if (nx && '"\\/bfnrt'.includes(nx)) { out += ch + nx; i++; continue; }
+      if (nx === 'u' && /^[0-9a-fA-F]{4}$/.test(s.slice(i + 2, i + 6))) { out += s.slice(i, i + 6); i += 5; continue; }
+      // 非法转义（如正则里的 \d、公式里的 \(、路径 C:\Users）：把反斜杠本身转义，保留原文
+      out += '\\\\';
+      continue;
+    }
     if (ch === '"') {
       let j = i + 1;
       while (j < s.length && /\s/.test(s[j])) j++;
       const next = s[j];
-      // 真正的结束引号后面只会跟 , } ] : 或文本结尾；否则是正文里的英文引号，转义保留
-      if (next === undefined || next === ',' || next === '}' || next === ']' || next === ':') { inStr = false; out += ch; }
-      else out += '\\"';
+      // 真正的结束引号后面跟 } ] 或文本结尾；跟 , 或 : 时，再往后必须是下一个值或键的开头，否则是正文里的英文引号
+      let end = next === undefined || next === '}' || next === ']';
+      if (next === ',' || next === ':') {
+        let k = j + 1;
+        while (k < s.length && /\s/.test(s[k])) k++;
+        end = k >= s.length || valueStart(s[k]) || (next === ',' && (s[k] === '}' || s[k] === ']'));
+      }
+      if (end) { inStr = false; out += ch; } else out += '\\"';
       continue;
     }
     if (ch === '\n') { out += '\\n'; continue; }
     if (ch === '\r') { out += '\\r'; continue; }
     if (ch === '\t') { out += '\\t'; continue; }
+    const code = ch.charCodeAt(0);
+    if (code < 0x20) { out += '\\u' + code.toString(16).padStart(4, '0'); continue; }
     out += ch;
   }
   return out;
 }
+// 本地修补也救不回来时，请模型只修格式、不改内容（修好的结果同样要过逐字引文校验）
+const JSON_FIX_PROMPT = '你是 JSON 修复器。用户给你一段本应是 JSON 对象、但格式有错误的文本。只修复格式：补上缺少的逗号或括号、删除多余的逗号、转义字符串里的英文双引号和反斜杠、去掉 JSON 之外的文字。不要增删、改写、翻译或总结任何字段和内容。只输出修复后的 JSON 对象本身。';
 async function chatJson({ system, user, maxTokens = 6000, temperature = 0.2, signal }) {
   if (!llmConfigured()) throw new ApiError(503, 'MODEL_NOT_CONFIGURED', '服务器尚未配置模型密钥（LLM_API_KEY），无法生成 AI 整理。');
   const usingZhida = !CONFIG.llmApiKey && CONFIG.zhidaAsLlm;
@@ -524,12 +544,15 @@ async function chatJson({ system, user, maxTokens = 6000, temperature = 0.2, sig
     if (['enabled', 'disabled'].includes(CONFIG.llmThinking)) body.thinking = { type: CONFIG.llmThinking };
     if (CONFIG.llmThinking === 'enabled' && CONFIG.llmReasoningEffort) body.reasoning_effort = CONFIG.llmReasoningEffort;
   }
-  let lastError;
+  let lastError, badContent = '';
   for (let attempt = 0; attempt < 3; attempt++) {
     if (signal?.aborted) throw new ApiError(499, 'CANCELLED', '本次操作已取消。');
     spend('model');
+    // 上一次返回了格式错误的 JSON（不是被截断）：这一次只请模型修格式，比整段重新生成更快、更稳
+    const fixing = Boolean(badContent) && attempt === 1;
+    const reqBody = fixing ? { ...body, messages: [{ role: 'system', content: JSON_FIX_PROMPT }, { role: 'user', content: badContent }], temperature: 0, max_tokens: Math.min(16000, Math.max(body.max_tokens, badContent.length)) } : body;
     try {
-      const res = await fetchWithTimeout(url, { method: 'POST', headers, body: JSON.stringify(body), redirect: 'error' }, CONFIG.llmTimeoutMs, signal);
+      const res = await fetchWithTimeout(url, { method: 'POST', headers, body: JSON.stringify(reqBody), redirect: 'error' }, CONFIG.llmTimeoutMs, signal);
       const raw = await res.text();
       let json = null;
       try { json = JSON.parse(raw); } catch { /* ignore */ }
@@ -556,7 +579,8 @@ async function chatJson({ system, user, maxTokens = 6000, temperature = 0.2, sig
         // 输出被 max_tokens 截断（思考模式下推理过程也会占用额度）：下一次放宽上限再试
         const truncated = choice?.finish_reason === 'length';
         const finish = choice?.finish_reason || (json ? 'missing-choice' : 'non-json-response');
-        console.warn(`[model] 第 ${attempt + 1} 次返回无法解析为 JSON（finish_reason=${finish}，内容 ${text(content).length} 字，开头：${JSON.stringify(text(content).slice(0, 80))}）`);
+        console.warn(`[model] 第 ${attempt + 1} 次${fixing ? '（格式修复）' : ''}返回无法解析为 JSON（finish_reason=${finish}，内容 ${text(content).length} 字，开头：${JSON.stringify(text(content).slice(0, 80))}）${parseError?.why ? '；' + parseError.why : ''}`);
+        if (!truncated && !fixing && text(content).trim()) badContent = text(content).slice(0, 30000);
         if (truncated) body.max_tokens = Math.min(16000, Math.round(body.max_tokens * 1.6));
         if (truncated && attempt === 2) throw new ApiError(502, 'MODEL_OUTPUT_TRUNCATED', '模型输出超过长度上限被截断。可以减少本轮材料篇数或字数后重试。');
         throw new ApiError(502, 'MODEL_BAD_JSON', `模型返回的内容不是有效 JSON（finish_reason=${finish}，${text(content).length} 字）。`);

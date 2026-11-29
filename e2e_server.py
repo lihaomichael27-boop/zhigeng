@@ -134,6 +134,10 @@ async def main():
         check('整理结果漏掉论断时，服务端会单独再提取一次', st == 200 and nco['stats']['claimsRetried'] is True and len(nco['allClaims']) >= 1 and nco['selectedIds'], nco.get('stats') if st == 200 else nco)
         st, dbl = http('POST', '/api/analyze/organize', {'materials': mats, 'goal': '双重编码测试'})
         check('模型把 JSON 再包成字符串返回时也能正确解析', st == 200 and dbl['stage1']['topics'] and dbl['allClaims'], dbl if st != 200 else '')
+        before_fix = len(json.loads(urllib.request.urlopen(f'http://127.0.0.1:{MOCK_PORT}/__chatlog').read()))
+        st, bad = http('POST', '/api/analyze/organize', {'materials': mats, 'goal': '坏格式测试'}, headers={'X-Forwarded-For': '10.9.9.9'})  # 单独计入频率限制，不挤占后面浏览器里的分析
+        fix_calls = [c for c in json.loads(urllib.request.urlopen(f'http://127.0.0.1:{MOCK_PORT}/__chatlog').read())[before_fix:] if c.get('fixing')]
+        check('模型返回本地修不好的 JSON 时，第二次只请模型修格式，结果可用', st == 200 and bad['stage1']['topics'] and len(fix_calls) == 1, (st, fix_calls) if st != 200 or len(fix_calls) != 1 else '')
         st, ret = http('POST', '/api/analyze/retrieve', {'claims': sel, 'environment': 'pandas 2.2'})
         check('逐步分析第 2 步：返回知乎开放平台检索到的资料', st == 200 and ret['sources'] and ret['perClaim'], ret if st != 200 else '')
         review_body = {'materials': mats, 'goal': '逐步分析：pandas 升级后 append 报错怎么改写？', 'environment': 'pandas 2.2', 'stage1': org['stage1'], 'allClaims': org['allClaims'], 'selectedIds': org['selectedIds'], 'retrieval': ret, 'notices': org['notices'] + ret['notices'], 'truncatedIds': org['truncatedIds']}
