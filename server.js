@@ -399,10 +399,12 @@ function normalizeEditTime(v) {
 }
 function normalizeSearchItem(it, scope) {
   const url = safeUrl(pick(it, 'Url', 'url', 'Link', 'link'));
+  const q = pick(it, 'Question', 'question');
+  const au = pick(it, 'Author', 'author');
   return {
-    title: clip(stripTags(pick(it, 'Title', 'title', 'QuestionTitle') || ''), 200) || (url ? new URL(url).hostname : '未命名结果'),
+    title: clip(stripTags(pick(it, 'Title', 'title', 'QuestionTitle', 'questionTitle') || (q && typeof q === 'object' ? pick(q, 'Title', 'title') : '') || ''), 200) || (scope === 'question' ? '' : (url ? new URL(url).hostname : '未命名结果')),
     url,
-    author: clip(stripTags(pick(it, 'AuthorName', 'authorName', 'Author', 'author') || ''), 80),
+    author: clip(stripTags(pick(it, 'AuthorName', 'authorName') || (au && typeof au === 'object' ? pick(au, 'Name', 'name') : au) || ''), 80),
     summary: clip(stripTags(pick(it, 'ContentText', 'contentText', 'Summary', 'summary', 'Excerpt', 'excerpt', 'Content', 'content') || ''), 1500),
     contentType: clip(String(pick(it, 'ContentType', 'contentType', 'Type', 'type') || ''), 30),
     contentId: clip(String(pick(it, 'ContentID', 'ContentId', 'contentId', 'Id', 'id') || ''), 60),
@@ -1354,7 +1356,10 @@ async function handleApi(req, res, url) {
     const qParam = CONFIG.zhihuQuestionAnswersParam;
     const qValue = /url$/i.test(qParam) ? 'https://www.zhihu.com/question/' + qid : qid;
     const r = await zhihuRequest('/api/v1/content/question_answers', { query: { [qParam]: qValue, [P('Count')]: 10 }, cacheKey: 'qa|' + qid });
-    return send(res, 200, { items: listFrom(r.data).map(it => normalizeSearchItem(it, 'question')), retrievedAt: r.retrievedAt, cached: r.cached, notice: '同一问题下的回答摘要（知乎开放平台），不是全文。' }, corsHeaders(req));
+    const raw = listFrom(r.data);
+    // 真实接口的回答条目没有标题（2026-11-29 实测），用摘要开头当标题，避免整列都显示成 www.zhihu.com
+    const items = raw.map(it => normalizeSearchItem(it, 'question')).map(it => it.title ? it : { ...it, title: '回答：' + (it.summary ? clip(it.summary.replace(/\s+/g, ' '), 28) + (it.summary.length > 28 ? '…' : '') : (it.author || '同一问题下的回答')) });
+    return send(res, 200, { items, fieldNames: raw[0] && typeof raw[0] === 'object' ? Object.keys(raw[0]).slice(0, 30) : [], retrievedAt: r.retrievedAt, cached: r.cached, notice: '同一问题下的回答摘要（知乎开放平台），不是全文。' }, corsHeaders(req));
   }
   if (route.startsWith('/api/zhihu/favorites/') && method === 'GET') {
     rateLimit(req, 'zhihu', 30);
