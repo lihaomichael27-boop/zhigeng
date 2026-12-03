@@ -199,6 +199,7 @@ function groundingScore(paragraph, quotes) {
 function ensureQuestion(label) {
   let t = text(label).replace(/\s+/g, ' ').trim().slice(0, 120);
   if (!t) return '';
+  t = t.replace(/[？?](\s*[？?])+/g, '？'); // 先合并连着的问号，免得出现「是什么，？」
   t = t.replace(/[？?]+(?=.*[？?])/g, '，');
   return /[？?]$/.test(t) ? t : t + '？';
 }
