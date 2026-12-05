@@ -338,6 +338,7 @@ rep("api('/api/status').then(status=>{statusInfo=status;if(!job&&!modal.open&&((
     "api('/api/status').then(status=>{statusInfo=status;const typing=document.activeElement?.matches?.('input,textarea,select');if(!job&&!modal.open&&!typing)render();if(location.hash==='#zhihu-folder'&&status?.capabilities?.zhihuCollectionSync&&window.ZhigengNativeFolder&&!modal.open)window.ZhigengNativeFolder.open({onImport:acceptNativeFolder});}).catch(()=>{});")
 
 # v47：界面改版（一条主线、统一核查状态、先给答案、少确认）
+sys.dont_write_bytecode = True  # 运行时不在 build 里留下 __pycache__ 文件夹
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import v47_ui
 s = v47_ui.apply(s)
