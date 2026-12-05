@@ -91,6 +91,10 @@
 | v54 | 知乎官方 OAuth 2.0 登录（`app_id`/`app_key`、`X-OAuth-Token`、退出授权）与收藏夹／近期收藏导入 |
 | v55 | 浏览器标签页图标与顶部导航栏品牌 Logo 更新为浅蓝白小眼睛知更鸟矢量图标（保留「刘看山收藏助手」副标题） |
 
-## 待填凭证（代码已就绪）
+## 知乎登录（2026-12-05 已启用）
 
-- 知乎黑客松项目发布后，点「编辑项目」填写知乎登录回调地址 `https://zhigeng.onrender.com/auth/zhihu/callback`，查看分配的三方应用 `APP_ID` 和 `KEY`，填入 Render 环境变量（或本机 `.env`）的 `ZHIHU_OAUTH_APP_ID` 与 `ZHIHU_OAUTH_APP_KEY` 即可启用。
+- Render 环境变量已加 `ZHIHU_OAUTH_APP_ID`（黑客松平台分配的 1220）和 `ZHIHU_OAUTH_APP_KEY`（用户自己粘贴）；`ZHIHU_OAUTH_REDIRECT_URI` 原本就有。黑客松平台「编辑项目」里的回调地址是 `https://zhigeng.onrender.com/auth/zhihu/callback`，两边必须一字不差。
+- 实测：`/api/status` 的 `zhihuOAuth` 为 true，授权页显示「知乎 ⇄ 知更」，用户本人点「确认授权」后回到 `/#zhihu-folder`，已授权。收藏夹列表和近期收藏接口都返回 200，但测试账号是空列表（可能账号没有公开收藏夹，待确认）。
+- 登录状态存在服务器内存里：Render 休眠或重新部署后，用户要重新点一次知乎登录。
+- App Key 曾出现在聊天记录里：比赛测完在平台上换新的，再更新 Render 上的值。
+- 知乎官方 zhihu-hackathon Skill 和它生成的示例项目在桌面 `zhihu-hackathon/`（临时内容，清理方法见那里的 `清理说明.md`），和本仓库无关。
