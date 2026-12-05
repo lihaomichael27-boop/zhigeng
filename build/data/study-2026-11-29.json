@@ -1,0 +1,2296 @@
+{
+ "runAt": "2026-11-29T03:19:03.152Z",
+ "site": "https://zhigeng.onrender.com",
+ "method": "知乎开放平台知乎搜索取回的正文片段（300–1100 字），每篇单独提交 /api/analyze，环境与目标留空",
+ "items": [
+  {
+   "k": 0,
+   "query": "Mac 备份 iPhone 教程",
+   "title": "MacBook 备份 iPhone,3 分钟学会!再也不怕照片聊天记录丢失",
+   "url": "https://zhuanlan.zhihu.com/p/1985023922379458225",
+   "author": "犯困嫌疑人",
+   "type": "Article",
+   "votes": 0,
+   "editTime": "2025-12-18",
+   "excerptChars": 868,
+   "attempts": 1,
+   "result": {
+    "topics": 1,
+    "checks": [
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "在装有 macOS Catalina 或更高版本的 Mac 上，打开“访达”窗口。",
+      "reason": "资料明确区分：访达备份适用于 macOS Catalina 10.15 或更高版本，iTunes 备份适用于 macOS Mojave 或更低版本，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "Mac 运行 macOS Catalina 10.15 或更高版本时，可通过访达备份 iPhone，无需使用 iTunes。",
+      "ev": [
+       {
+        "t": "如何通过 Mac 备份 iPhone 或 iPad - 官方 Apple 支持 (中国)",
+        "u": "https://support.apple.com/zh-cn/108796",
+        "q": "通过“访达”进行备份(适用于 macOS Catalina 10.15 或更高版本)\n通过 iTunes 进行备份(适用于 macOS Mojave 或更低版本)"
+       },
+       {
+        "t": "如何使用 Mac 备份你的 iPhone、iPad 和 iPod touch - 官方 Apple 支持 (中国)",
+        "u": "https://support.apple.com/kb/HT211229",
+        "q": "在装有 macOS Catalina 或更高版本的 Mac 上,打开“访达”窗口。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "使用 USB 连接线将你的 iPhone 连接到电脑。",
+      "reason": "资料明确写出备份第一步是用连接线将设备连接到 Mac，与原句一致；资料还提到也可用 Wi-Fi 连接，但不影响核心结论。",
+      "alternative": "",
+      "condition": "用线缆（USB 或 USB-C）将 iPhone 连接到 Mac 后，在访达边栏选择设备进行备份。",
+      "ev": [
+       {
+        "t": "如何通过 Mac 备份 iPhone 或 iPad - 官方 Apple 支持 (中国)",
+        "u": "https://support.apple.com/zh-cn/108796",
+        "q": "使用 连接线将你的设备连接到 Mac。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "选中“加密本地备份”复选框，然后创建一个密码。如果没有这个密码，你无法恢复备份。",
+      "reason": "资料明确说明要保存健康与健身记录数据需加密备份，且没有密码无法恢复备份；加密备份包含健康数据。",
+      "alternative": "",
+      "condition": "需要备份健康与健身记录数据时，须勾选“加密本地备份”并设置密码，恢复加密备份时必须输入该密码。",
+      "ev": [
+       {
+        "t": "如何使用 Mac 备份你的 iPhone、iPad 和 iPod touch - 官方 Apple 支持 (中国)",
+        "u": "https://support.apple.com/kb/HT211229",
+        "q": "如果你想要存储设备或 Apple Watch 中的“健康”和“健身记录”数据,则需要对备份进行加密。选中“加密本地备份”复选框,然后创建一个密码。如果没有这个密码,你无法恢复备份。"
+       },
+       {
+        "t": "关于 iPhone、iPad 或 iPod touch 上的加密备份 - 官方 Apple 支持 (中国)",
+        "u": "https://support.apple.com/zh-cn/108353",
+        "q": "加密的备份可能包含未加密的备份中没有的信息:\n你存储的密码\nWi-Fi 设置\n网站历史记录\n健康数据\n通话记录"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "点按“立即备份”。",
+      "reason": "资料在访达备份流程中明确写有“点按‘立即备份’”，与原句一致。",
+      "alternative": "",
+      "condition": "在访达边栏选中设备、进入“通用”后点按“立即备份”即可开始备份。",
+      "ev": [
+       {
+        "t": "如何通过 Mac 备份 iPhone 或 iPad - 官方 Apple 支持 (中国)",
+        "u": "https://support.apple.com/zh-cn/108796",
+        "q": "点按“立即备份”。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "如果你的 Mac 是比较旧的机型，还在用 Mojave 或更早版本，就需要通过 iTunes 备份。",
+      "reason": "资料明确说明访达备份需 macOS 10.15 或更高版本，较早版本请使用 iTunes 备份，与原句一致。",
+      "alternative": "",
+      "condition": "Mac 运行 macOS Mojave 或更低版本时，需通过 iTunes 备份 iPhone。",
+      "ev": [
+       {
+        "t": "备份 iPhone - 官方 Apple 支持",
+        "u": "https://support.apple.com/zh-hans/guide/iphone/iph3ecf67d29/14.0/ios/14.0",
+        "q": "若要使用“访达”备份 iPhone,您需要使用 macOS 10.15 或更高版本。如果运行的是 macOS 的较早版本,请 使用 iTunes 来备份 iPhone。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "打开 iTunes，等待几秒钟后，左上角会出现「iPhone 图标」，点击进入设备页面。",
+      "reason": "资料明确写有在 iTunes 窗口左上方附近单击设备按钮，再单击“摘要”，与原句核心做法一致；原句“等待几秒钟后出现图标”属未覆盖细节。",
+      "alternative": "",
+      "condition": "在 iTunes 中，点击窗口左上方附近的设备按钮进入设备页面，再点“摘要”进行备份。",
+      "ev": [
+       {
+        "t": "在 PC 上的 iTunes 中备份 iOS 或 iPadOS 设备 - 官方 Apple 支持 (中国)",
+        "u": "https://support.apple.com/zh-cn/guide/itunes/itns3280/12.10/windows/10",
+        "q": "在 PC 上的 iTunes App 中,单击 iTunes 窗口左上方附近的“设备”按钮。"
+       },
+       {
+        "t": "Back up your iOS device in iTunes on Mac - Apple Support (MO",
+        "u": "https://support.apple.com/en-mo/guide/itunes/itns3280/mac",
+        "q": "In the iTunes app on your Mac, click the Device button near the top left of the iTunes window."
+       }
+      ]
+     },
+     {
+      "status": "unchecked",
+      "type": "knowledge",
+      "kind": "fact",
+      "reviewable": true,
+      "applicability": "not_relevant",
+      "quote": "/Users/你的用户名/Library/Application Support/MobileSync",
+      "reason": "超出本轮核查数量，点「继续核查」处理。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     },
+     {
+      "status": "unchecked",
+      "type": "tutorial",
+      "kind": "procedure",
+      "reviewable": true,
+      "applicability": "needs_context",
+      "quote": "若没显示图标，检查数据线或重启设备，也可在 iTunes 顶部「偏好设置」→「设备」中查看是否有设备连接。",
+      "reason": "超出本轮核查数量，点「继续核查」处理。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     },
+     {
+      "status": "unverified",
+      "type": "knowledge",
+      "kind": "opinion",
+      "reviewable": false,
+      "applicability": "not_relevant",
+      "quote": "不仅免费不限容量，恢复时速度也比 iCloud 快得多。",
+      "reason": "作者观点／个人经验，保留作者归属，不做事实核查。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     }
+    ],
+    "solutions": [
+     {
+      "status": "supported",
+      "steps": [
+       "supported",
+       "supported",
+       "supported",
+       "supported",
+       "supported",
+       "supported"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 1,
+   "query": "iPhone 照片 导入 电脑 教程",
+   "title": "怎么把苹果手机照片备份到电脑?4种实用快捷方法",
+   "url": "https://zhuanlan.zhihu.com/p/658538602",
+   "author": "牛学长",
+   "type": "Article",
+   "votes": 21,
+   "editTime": "2024-07-12",
+   "excerptChars": 696,
+   "attempts": 2,
+   "result": {
+    "topics": 2,
+    "checks": [
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "只需使用USB线将苹果手机连接到电脑，解锁iPhone并信任电脑，然后就可以在电脑硬盘界面找到“Apple iPhone”。",
+      "reason": "Apple 官方支持文档确认：用 USB 连接线连接 iPhone 与电脑，解锁设备并在提示时点“信任”后，电脑可访问设备上的照片和视频。这与原句“连接—解锁—信任—在电脑上找到设备”的核心流程一致；但官方文档描述的是在 Mac 上通过“照片”App 导入，原句“在电脑硬盘界面找到 Apple iPhone”更贴近 Windows 资源管理器的表现，具体界面名称未被官方片段逐字覆盖。",
+      "alternative": "",
+      "condition": "在 Windows 电脑上通过 USB 连接 iPhone，解锁并信任电脑后，设备会以“Apple iPhone”形式出现在资源管理器中；Mac 上则通过“照片”App 导入。",
+      "ev": [
+       {
+        "t": "从 iPhone 或 iPad 传输照片 - 官方 Apple 支持 (中国)",
+        "u": "https://support.apple.com/zh-cn/120267?cid=acs%3A%3Afm-itunes_HT201302",
+        "q": "用 USB 连接线将 iPhone 或 iPad 连接到 Mac。"
+       },
+       {
+        "t": "从 iPhone 或 iPad 传输照片 - 官方 Apple 支持 (中国)",
+        "u": "https://support.apple.com/zh-cn/120267?cid=acs%3A%3Afm-itunes_HT201302",
+        "q": "如果系统提示你 使用密码解锁 iPhone 或 iPad ,请照做。如果 iPhone 或 iPad 上出现提示,询问你“要信任此电脑吗”,请轻点“信任”以继续。"
+       },
+       {
+        "t": "关于 iPhone、iPad 或 iPod touch 上的“要信任此电脑吗”提醒信息 - 官方 Apple 支持 (中",
+        "u": "https://support.apple.com/109054",
+        "q": "受信任的电脑可以与你的设备同步,并可以访问你设备上的照片、视频、通讯录和其他内容。"
+       }
+      ]
+     },
+     {
+      "status": "adjust",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "not_applicable",
+      "quote": "然后依次打开【Internal Storage】-【DCIM】，然后就可以按照日期查找照片，直接拷贝粘贴到电脑即可。",
+      "reason": "Apple 官方文档对 Mac 给出的做法是打开“照片”App，由导入屏幕显示设备照片，并未提供 Internal Storage/DCIM 路径；社区资料则明确该路径是 Windows 用户“打开此电脑、双击 Apple iPhone”后的操作。因此原句作为通用做法在 Mac 环境下不适用，需要按系统区分。",
+      "alternative": "Mac 上改用“照片”App（或“图像捕捉”）导入：连接并信任后打开“照片”App，在导入屏幕选择照片并点“导入所选项”。",
+      "condition": "“Internal Storage > DCIM”路径仅在 Windows 资源管理器（此电脑）中可见；Mac 上应通过“照片”App 或“图像捕捉”导入，不存在该盘符路径。",
+      "ev": [
+       {
+        "t": "从 iPhone 或 iPad 传输照片 - 官方 Apple 支持 (中国)",
+        "u": "https://support.apple.com/zh-cn/120267?cid=acs%3A%3Afm-itunes_HT201302",
+        "q": "在电脑上打开“照片”App。"
+       },
+       {
+        "t": "从 iPhone 或 iPad 传输照片 - 官方 Apple 支持 (中国)",
+        "u": "https://support.apple.com/zh-cn/120267?cid=acs%3A%3Afm-itunes_HT201302",
+        "q": "“照片”App 会显示“导入”屏幕,其中包含所连接设备上的全部照片和视频。如果没有自动显示“导入”屏幕,请点按“照片”边栏中对应设备的名称。"
+       }
+      ],
+      "humanReview": "适用条件没写清（该路径只在 Windows 上存在）"
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "点击“重复照片”选项，工具汇总了在相册的所有重复相似照片，可以先进行重复照片的清理后，再进行照片的备份。",
+      "reason": "检索到的社区文章完整复述了该工具的操作流程：进入数据管理功能区查看相册照片，点击“重复照片”汇总重复相似照片，先清理再备份。核心结论有片段支持；但工具版本与界面细节未被覆盖。",
+      "alternative": "",
+      "condition": "需安装牛学长苹果数据管理工具并成功识别设备，进入【数据管理】后才有“重复照片”选项。",
+      "ev": [
+       {
+        "t": "怎么把苹果手机照片备份到电脑?4种实用快捷方法 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/658538602?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "步骤2：点击“重复照片”选项，工具汇总了在相册的所有重复相似照片，可以先进行重复照片的清理后，再进行照片的备份。"
+       },
+       {
+        "t": "怎么把苹果手机照片备份到电脑?4种实用快捷方法 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/658538602?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "步骤1：下载安装好数据管理工具，待软件识别设备后，点击【数据管理】功能区，就可以查看手机相册的所有照片。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "选择好想要备份到电脑的照片后，再点击【导出】功能，选择导出保存的文件格式和储存位置，再点击“下一步”，即可将所选照片成功备份到电脑。",
+      "reason": "社区资料明确描述：选择照片后点击“导出”按钮，设置图片和视频导出格式和保存位置后，点击“下一步”开始导出照片，与原句核心步骤一致。",
+      "alternative": "",
+      "condition": "在牛学长工具的照片管理界面勾选照片后点“导出”，设置导出格式与保存位置，再点“下一步”开始导出。",
+      "ev": [
+       {
+        "t": "苹果手机文件怎么传输到电脑?实测4种方法让iPhone与Windows稳定互传文件_iCloud_照片_数据线|数据管理",
+        "u": "http://k.sina.cn/article_7879848900_1d5acf3c401902u7ug.html",
+        "q": "步骤3: 选择好照片后,点击“导出”按钮,设置图片和视频导出格式和保存位置后,点击“下一步”开始导出照片。"
+       },
+       {
+        "t": "怎么把苹果手机照片备份到电脑?4种实用快捷方法 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/658538602?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "步骤3：选择好想要备份到电脑的照片后，再点击【导出】功能，选择导出保存的文件格式和储存位置，再点击“下一步”，即可将所选照片成功备份到电脑。"
+       }
+      ]
+     }
+    ],
+    "solutions": [
+     {
+      "status": "supported",
+      "steps": [
+       "supported",
+       "supported"
+      ]
+     },
+     {
+      "status": "supported",
+      "steps": [
+       "supported",
+       "supported"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 2,
+   "query": "iPhone 照片 导入 电脑 教程",
+   "title": "iPhone 的图片和视频如何传输到 Windows 电脑?",
+   "url": "https://www.zhihu.com/question/319461343/answer/125937439691",
+   "author": "Ye Han",
+   "type": "Answer",
+   "votes": 14,
+   "editTime": "2025-03-16",
+   "excerptChars": 852,
+   "attempts": 2,
+   "result": {
+    "topics": 1,
+    "checks": [
+     {
+      "status": "adjust",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "iPhone 需要满足的条件：需要支持 USB3.0 以上的数据传输能力，满足这个条件的 iPhone 有 iPhone 15 Pro，iPhone 15 Pro Max，iPhone 16 Pro 和 iPhone 16 Pro Max",
+      "reason": "原句称只有 iPhone 15 Pro/Pro Max、16 Pro/Pro Max 支持 USB 3.0 以上高速传输。Apple 官方资料显示，iPhone 17 Pro 各款机型、iPhone 18 Pro 机型等在使用 USB 3 连接线时同样支持 USB 3.2 Gen 2 10Gbit/s，因此原句的机型清单已过时、不完整。",
+      "alternative": "支持 USB 3 高速传输的机型包括 iPhone 15 Pro 系列及之后的 Pro 机型（如 iPhone 16 Pro、iPhone 17 Pro、iPhone 18 Pro 等），需搭配 USB 3 连接线。",
+      "condition": "该结论仅适用于支持 USB 3 高速传输的 iPhone Pro 机型；且资料显示后续机型（如 iPhone 17 Pro 系列）也支持，原句列举的机型已不完整。",
+      "ev": [
+       {
+        "t": "通过 iPhone 上的 USB-C 接口充电和连接 - 官方 Apple 支持 (中国)",
+        "u": "https://support.apple.com/zh-cn/105099",
+        "q": "以下 iPhone 机型在使用可选的 1 USB 3 连接线时,支持 USB 3.2 第二代高速传输,速度最高可达每秒 10Gbit:"
+       },
+       {
+        "t": "通过 iPhone 上的 USB-C 接口充电和连接 - 官方 Apple 支持 (中国)",
+        "u": "https://support.apple.com/zh-cn/105099",
+        "q": "iPhone 17 Pro 各款机型\niPhone 16 Pro 各款机型\niPhone 15 Pro 各款机型"
+       }
+      ],
+      "humanReview": "明确过时（机型清单不含后来的 Pro 机型）"
+     },
+     {
+      "status": "unverified",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "Windows 电脑需要满足的条件：支持 USB 3.0 以上的数据传输能力，外在特征表现一般为 Type-C 数据传输接口",
+      "reason": "检索到的 Microsoft 资料只泛泛介绍 Windows 对 USB 及 USB Type-C 的支持，未说明「USB 3.0 以上传输能力通常表现为 Type-C 接口」这一具体结论；社区资料虽提到 Type-C 外观下协议差异大，但不足以直接支持原句核心结论。",
+      "alternative": "",
+      "condition": "Windows 电脑需具备 USB 3.0 以上数据端口；Type-C 只是常见外观，并非高速传输的必要条件。",
+      "ev": [
+       {
+        "t": "通用串行总线 (USB) - Windows drivers | Microsoft Learn",
+        "u": "https://learn.microsoft.com/zh-cn/windows-hardware/drivers/usbcon",
+        "q": "Windows 支持 USB 类型 C 连接器:对于想要使用 USB Type-C 连接器 构建 Windows 系统的 OEM。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "你需要有一条支持 USB3.0 以上数据传输速度的数据线，支持雷雳协议或 USB4.0 协议的最好",
+      "reason": "多条资料表明，手机支持 USB 3 但使用仅支持 USB 2.0 的线缆时速度会被限制，需选购标注 USB 3.2 Gen2/USB4/雷电的高质量数据线；雷雳/USB4 线可提供更高规格并向下兼容，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "需使用支持 USB 3.0 以上速率的数据线；雷雳/USB4 线可向下兼容，但并非必需。",
+      "ev": [
+       {
+        "t": "支持USB 3.0高速传输的手机型号__财经头条__新浪财经",
+        "u": "https://t.cj.sina.com.cn/articles/view/7879777290/1d5abdc0a06802gxl0",
+        "q": "手机若支持USB 3.0但随机附赠USB 2.0线缆,实际速度会被限制在USB 2.0的40MB/s。"
+       },
+       {
+        "t": "支持USB 3.0高速传输的手机型号__财经头条__新浪财经",
+        "u": "https://t.cj.sina.com.cn/articles/view/7879777290/1d5abdc0a06802gxl0",
+        "q": "建议选购标注“USB 3.2 Gen2 / USB4 / 雷电4”的高质量全功能Type‑C数据线,最高可支持40Gbps、240W充电和8K视频输出。"
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "使用数据线连接 iPhone 和 Windows 电脑，解锁 iPhone 以后就会弹出请求「允许此设备访问照片和视频吗？」，此时点击「允许」即可。",
+      "reason": "（依据未能逐字对应检索到的资料，已降为待核）Microsoft 官方资料明确说明，iPhone 连接电脑后可能在 iOS 设备上看到「信任此计算机」提示，选择「信任」或「允许」继续；Apple 资料也说明需解锁设备并信任电脑。原句核心做法（解锁并允许授权）得到支持。",
+      "alternative": "",
+      "condition": "iPhone 连接 Windows 电脑并解锁后，需在设备上点「信任」或「允许」以授权访问；具体提示文案可能因 iOS 版本不同。",
+      "ev": []
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "在 Windows 电脑打开资源管理器，在「我的电脑」目录下即可看到正在接入的 iPhone，点进去以后的目录默认以时间信息作为文件夹进行分类整理，复制需要传输的文件夹，然后在 Windows 电脑的目标位置粘贴即可。",
+      "reason": "检索到的 Microsoft 官方资料推荐使用「照片」应用导入，并提到需解锁手机、信任电脑；没有片段说明在资源管理器「我的电脑」下按时间文件夹浏览并复制粘贴的具体做法，核心结论缺乏直接支持。",
+      "alternative": "可使用 Windows「照片」应用：连接并解锁手机后，打开「照片」→「导入」→选择连接的设备，按提示选择项目与保存位置。",
+      "condition": "在 Windows 资源管理器中通过便携设备目录访问 iPhone 照片视频，需设备已解锁并授权；具体目录结构与是否按时间分文件夹，资料未覆盖。",
+      "ev": [
+       {
+        "t": "将照片和视频从手机导入电脑 | Microsoft Support",
+        "u": "https://support.microsoft.com/zh-CN/Windows/Apps/Photos/import-photos-and-videos-from-phone-to-pc",
+        "q": "在电脑上,选择“ 开始 ”按钮,然后选择“ 照片 ”以打开“照片”应用。"
+       },
+       {
+        "t": "将照片和视频从手机导入电脑 | Microsoft Support",
+        "u": "https://support.microsoft.com/zh-CN/Windows/Apps/Photos/import-photos-and-videos-from-phone-to-pc",
+        "q": "打开手机并将其解锁。 如果设备处于锁定状态,你的电脑将无法找到它。"
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "理论上所有环节没有问题，电脑硬盘写入速度允许的情况下可以跑出最高速度，也就是大约 600MB/s，在这个速度下传输 1GB 文件大约只需要 2 秒即可完成。",
+      "reason": "检索到的资料提到 iPhone 15 Pro 系列支持 USB 3（10Gbps），社区实测约 722MB/s，但没有任何片段支持「约 600MB/s、1GB 约 2 秒」这一具体数字，核心量化结论无直接证据。",
+      "alternative": "",
+      "condition": "理论最高速度取决于 iPhone 端口规格、线缆、电脑端口与硬盘写入速度；600MB/s 与 1GB/2秒为原文估算。",
+      "ev": []
+     }
+    ],
+    "solutions": [
+     {
+      "status": "supported",
+      "steps": [
+       "supported",
+       "supported",
+       "unverified"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 3,
+   "query": "pip 换源 教程",
+   "title": "pip国内镜像源-Python安装第三方库(一篇足以、都是干货,内含快捷方法)",
+   "url": "https://zhuanlan.zhihu.com/p/623325525",
+   "author": "今天读文献了吗",
+   "type": "Article",
+   "votes": 131,
+   "editTime": "2025-07-18",
+   "excerptChars": 1093,
+   "attempts": 1,
+   "result": {
+    "topics": 2,
+    "checks": [
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "配置文件路径为：~/.pip/pip.conf，如果不存在此文件可以在root账户下，使用vi命令手动创建。",
+      "reason": "检索到的 pip 官方配置文档片段只说明配置文件有 global/user/site 三个层级、使用 INI 格式、位置因操作系统而异，并提到 legacy 与 current 两个位置，但片段未给出 ~/.pip/pip.conf 这一具体路径，也未涉及用 root 账户 vi 创建的做法，核心结论无片段直接支持。",
+      "alternative": "",
+      "condition": "需确认 pip 版本及操作系统，并查阅官方文档中 Unix 用户级配置文件的完整路径说明。",
+      "ev": [
+       {
+        "t": "Configuration - pip documentation v26.2.dev0",
+        "u": "https://pip.pypa.io/en/latest/topics/configuration",
+        "q": "pip has 3 “levels” of configuration files:\nglobal : system-wide configuration file, shared across users.\nuser : per-user configuration file."
+       },
+       {
+        "t": "Configuration - pip documentation v26.2.dev0",
+        "u": "https://pip.pypa.io/en/latest/topics/configuration",
+        "q": "pip’s configuration files are located in fairly standard locations. This\nlocation is different on different operating systems, and has some "
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "使用按键win+e打开文件管理器，在上方路径栏输入：\n%APPDATA%",
+      "reason": "检索片段仅说明 pip 配置文件位置因操作系统而异、存在 legacy 与 current 两种位置，未提及 %APPDATA% 或 Windows 文件管理器路径栏操作，核心结论无片段支持。",
+      "alternative": "",
+      "condition": "需确认 Windows 下 pip 用户级配置目录是否位于 %APPDATA% 之下。",
+      "ev": [
+       {
+        "t": "Configuration - pip documentation v26.2.dev0",
+        "u": "https://pip.pypa.io/en/latest/topics/configuration",
+        "q": "Location ¶\npip’s configuration files are located in fairly standard locations. This\nlocation is different on different operating systems, an"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "[global]\nindex-url = https://pypi.tuna.tsinghua.edu.cn/simple",
+      "reason": "官方文档说明配置文件使用标准 INI 格式、可改变命令行选项默认值，且 pip config 文档说明 global 前缀影响所有命令，例如设置 global.index-url 即为所有命令配置索引地址，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "pip 通过 INI 格式配置文件修改默认行为，[global] 前缀的配置对所有命令生效。",
+      "ev": [
+       {
+        "t": "Configuration - pip documentation v26.2.dev0",
+        "u": "https://pip.pypa.io/en/latest/topics/configuration",
+        "q": "Configuration files can change the default values for command line options.\nThe files are written using standard INI format."
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "extra-index-url =",
+      "reason": "检索到的片段涉及 pip index、pip install、pip list、requirements 文件格式等，均未出现 extra-index-url 选项的说明，无法判断原句核心结论。",
+      "alternative": "",
+      "condition": "需查阅 pip 官方文档中关于 extra-index-url 选项的说明。",
+      "ev": [
+       {
+        "t": "pip install - pip documentation v26.1.2",
+        "u": "https://pip.pypa.io/en/stable/cli/pip_install",
+        "q": "Install packages from:\nPyPI (and other indexes) using requirement specifiers.\nVCS project urls.\nLocal project directories.\nLocal or remote s"
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "在Windows系统下，也可以使用默认的pip.conf文件，而不是pip.ini文件，其路径为%PYTHON_HOME%\\Lib\\site-packages\\pip\\pip.conf。",
+      "reason": "片段只说明 pip 有 site 级（按虚拟环境或 Python 安装）配置文件、位置因系统而异，未给出 %PYTHON_HOME%\\Lib\\site-packages\\pip\\pip.conf 这一具体路径，也未说明 Windows 下可用 pip.conf 替代 pip.ini。",
+      "alternative": "",
+      "condition": "需确认 Windows 下 site 级配置文件是否位于 %PYTHON_HOME%\\Lib\\site-packages\\pip\\ 下且文件名为 pip.conf。",
+      "ev": [
+       {
+        "t": "Configuration - pip documentation v26.2.1",
+        "u": "https://pip.pypa.io/en/stable/topics/configuration",
+        "q": "Pip has 3 “levels” of configuration files:\nglobal : system-wide configuration file, shared across users.\nuser : per-user configuration file."
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "我们需要指定一个缩写，如pip，调整候选位置，默认为1，在下方文本添加对应的网址，最后点击确定。",
+      "reason": "检索到的搜狗输入法资料为升级日志、帮助目录与设置窗口说明，未涉及自定义短语中设置缩写、候选位置和文本的具体操作，核心结论无片段支持。",
+      "alternative": "",
+      "condition": "需确认所用搜狗输入法版本及自定义短语设置界面是否包含缩写、候选位置与文本项。",
+      "ev": [
+       {
+        "t": "打开设置窗口 - 搜狗输入法",
+        "u": "https://pinyin.sogou.com/help.php/help.php?list=4&q=1",
+        "q": "你可以点击状态栏上的小扳手,或者在状态栏上面右键菜单即可看到【设置属性】选项,点击后即可打开。"
+       }
+      ]
+     },
+     {
+      "status": "unchecked",
+      "type": "knowledge",
+      "kind": "fact",
+      "reviewable": true,
+      "applicability": "not_relevant",
+      "quote": "使用此种方式，每次去安装第三方库的时候，不需要在后方加-i命令，pip会自动去配置号的镜像源查找对应的包。",
+      "reason": "超出本轮核查数量，点「继续核查」处理。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     },
+     {
+      "status": "unchecked",
+      "type": "tutorial",
+      "kind": "procedure",
+      "reviewable": true,
+      "applicability": "needs_context",
+      "quote": "在我们准备安装包的时候，只需要在命令行中敲原始的pip代码即可，然后将搜狗输入法切换为中文输入法，后面接pip即可。",
+      "reason": "超出本轮核查数量，点「继续核查」处理。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     },
+     {
+      "status": "unchecked",
+      "type": "tutorial",
+      "kind": "procedure",
+      "reviewable": true,
+      "applicability": "needs_context",
+      "quote": "3）下滑至“候选扩展”-->使“自定义短语”处于打开状态。",
+      "reason": "超出本轮核查数量，点「继续核查」处理。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     }
+    ],
+    "solutions": [
+     {
+      "status": "unverified",
+      "steps": [
+       "supported",
+       "supported",
+       "supported"
+      ]
+     },
+     {
+      "status": "unverified",
+      "steps": [
+       "supported",
+       "unverified",
+       "unverified"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 4,
+   "query": "Windows 11 安装 跳过联网 本地账户 教程",
+   "title": "Windows 11安装神技!一招跳过微软账户登录,轻松用本地账户!",
+   "url": "https://zhuanlan.zhihu.com/p/1973852482108151374",
+   "author": "",
+   "type": "Article",
+   "votes": 92,
+   "editTime": "2025-11-17",
+   "excerptChars": 507,
+   "attempts": 1,
+   "result": {
+    "topics": 1,
+    "checks": [
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "按住键盘上的Shift + F10（笔记本用户按Fn + Shift + F10）。",
+      "reason": "检索到的资料均未提及在 Windows 11 安装界面按 Shift+F10 或 Fn+Shift+F10 打开命令提示符；s6 只提到 OOBE 界面按 CTRL+SHIFT+F3 进入审核模式，s10 描述 OOBE 流程但未涉及该快捷键，故核心结论无片段支持。",
+      "alternative": "",
+      "condition": "需在 Windows 11 安装/OOBE 界面实际操作验证 Shift+F10（笔记本 Fn+Shift+F10）是否唤出命令提示符。",
+      "ev": []
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "在命令提示符中输入以下命令（具体命令请参考屏幕提示或官方教程），然后按回车确认。",
+      "reason": "原句本身未给出具体命令；检索片段中 s6/s7 介绍审核模式与 CTRL+SHIFT+F3、s8 介绍 HideOobe 设置、s10 描述 OOBE 流程，均未涉及在命令提示符输入命令跳过微软账户登录的做法，核心结论无片段支持。",
+      "alternative": "",
+      "condition": "需明确具体命令内容及其在目标 Windows 11 版本 OOBE 中的效果。",
+      "ev": []
+     },
+     {
+      "status": "unverified",
+      "type": "knowledge",
+      "kind": "experience",
+      "reviewable": false,
+      "applicability": "not_relevant",
+      "quote": "适用于Windows 11 25H2和24H2版本，亲测有效！",
+      "reason": "作者观点／个人经验，保留作者归属，不做事实核查。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     }
+    ],
+    "solutions": [
+     {
+      "status": "unverified",
+      "steps": []
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 5,
+   "query": "Windows 11 安装 跳过联网 本地账户 教程",
+   "title": "微软再度作妖,不联网就不给进系统/Win11最新跳过联网登录方法",
+   "url": "https://zhuanlan.zhihu.com/p/1962531673724949006",
+   "author": "",
+   "type": "Article",
+   "votes": 10,
+   "editTime": "2025-10-17",
+   "excerptChars": 551,
+   "attempts": 1,
+   "result": {
+    "topics": 2,
+    "checks": [
+     {
+      "status": "supported",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "2025年10月14日微软正是停止了对Win10的服务支持",
+      "reason": "微软官方生命周期公告明确写明 Windows 10 版本 22H2 等将于 2025 年 10 月 14 日终止支持，之后不再收到安全更新，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "针对 Windows 10 版本 22H2 及企业版 LTSB 等常规版本，2025-10-14 后不再提供安全更新。",
+      "ev": [
+       {
+        "t": "Windows 10 即将终止支持 - Microsoft Lifecycle | Microsoft Learn",
+        "u": "https://learn.microsoft.com/zh-cn/lifecycle/announcements/windows-10-end-of-support",
+        "q": "2022 年 9 月发布的 Windows 10 版本 22H2 以及 2015 年 7 月发布的 Windows 10 企业版 LTSB 版本将于 2025 年 10 月 14 日终止支持。"
+       },
+       {
+        "t": "Windows 10 即将终止支持 - Microsoft Lifecycle | Microsoft Learn",
+        "u": "https://learn.microsoft.com/zh-cn/lifecycle/announcements/windows-10-end-of-support",
+        "q": "2025 年 10 月 14 日之后,这些版本将不再收到安全更新。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "同步推送了Windows 11 25H2正式版本的更新",
+      "reason": "微软官方版本信息表列出 25H2 正式发布频道上市日期为 2025-09-30，与原句“同步推送 25H2 正式版本”的核心结论一致。",
+      "alternative": "",
+      "condition": "Windows 11 25H2 于 2025-09-30 进入正式发布频道。",
+      "ev": [
+       {
+        "t": "Windows 11 - release information | Microsoft Learn",
+        "u": "https://learn.microsoft.com/zh-cn/windows/release-health/windows11-release-information",
+        "q": "| 25H2 | 正式发布频道 | 2025-09-30 | 2027-10-12 | 2028-10-10 | 2026-10 B | 2026-10-13 | 26200.9711 |"
+       },
+       {
+        "t": "受支持的 Windows 客户端版本 | Microsoft Learn",
+        "u": "https://learn.microsoft.com/zh-cn/windows/release-health/supported-versions-windows-client",
+        "q": "| 25H2 | 常规可用性通道 | 2025-09-30 | 26200 | 2027-10-12 | 2028-10-10 |"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "部分Blu-ray/DVD及数字电视应用的DRM保护导致黑屏或报错",
+      "reason": "官方已知问题页与社区整理均确认 25H2/24H2 存在 DRM 保护内容黑屏或报错问题，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "影响 Windows 11 24H2/25H2 上使用 DRM 的蓝光/DVD 及数字电视应用；后续更新已部分修复。",
+      "ev": [
+       {
+        "t": "有没有谁更新了Windows11 25H2,好用不,稳定吗? - 知乎",
+        "u": "https://www.zhihu.com/question/1960021085694165208/answer/1961336310640935263?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "2025 年 9 月 Windows 预览版更新 (KB5065789) 及更高版本更新中解决了影响某些使用 增强视频呈现器 且强制实施 HDCP 的应用程序的问题。"
+       },
+       {
+        "t": "有没有谁更新了Windows11 25H2,好用不,稳定吗? - 知乎",
+        "u": "https://www.zhihu.com/question/1960021085694165208/answer/1961336310640935263?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "受影响的平台：\n・客户端：Windows 11版本 25H2;Windows 11版本 24H2"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "通过网络共享目录安装补丁失败，以及ARM64平台无法使用媒体创建工具这些",
+      "reason": "官方已知问题页确认从网络共享用 WUSA 安装 .msu 会失败，社区整理也确认 ARM64 无法使用媒体创建工具，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "通过 WUSA 从含多个 .msu 的网络共享安装会报 ERROR_BAD_PATHNAME；ARM64 电脑无法使用媒体创建工具。",
+      "ev": [
+       {
+        "t": "微软 Win11 23H2 新功能曝光,其中都有哪些亮点? - 知乎",
+        "u": "https://www.zhihu.com/question/536262624/answer/1959963248557260924?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "4. ARM64 架构电脑无法使用媒体创建工具"
+       }
+      ]
+     },
+     {
+      "status": "adjust",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "最新版本Windows 11必须连接网络并登录微软账号，才能完成安装和首次设置",
+      "reason": "资料显示强制联网登录微软账号的改动出现在 Dev 26220.6772 开发者版，原句笼统称“最新版本 Windows 11 必须”过于绝对；官方 OOBE 文档仅说明 OOBE 会要求连接 Internet 并登录或注册 MSA，未覆盖所有版本。",
+      "alternative": "",
+      "condition": "该限制出现在 Windows 11 开发者版 Dev 26220.6772 等预览版本中，并非所有“最新版本”通用；正式版是否同样强制需按具体版本确认。",
+      "ev": [
+       {
+        "t": "自定义开箱体验(OOBE) | Microsoft Learn",
+        "u": "https://learn.microsoft.com/zh-cn/windows-hardware/customize/desktop/customize-oobe-in-windows-11",
+        "q": "OOBE 是一系列屏幕,要求用户接受许可协议、连接到 Internet、登录或注册Microsoft帐户(MSA),并与原始设备制造商(OEM)共享信息。"
+       }
+      ],
+      "humanReview": "适用条件没写清（强制联网先出现在预览版）"
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "在这之前安装Windows的时候是可以用oobe去创建本地账户，来达到不联网就能进入系统进行验证的操作",
+      "reason": "官方文档说明本地账户在设备上创建、不需要 Internet 连接即可登录；社区资料也确认此前可用 OOBE 创建本地账户实现不联网进入系统。",
+      "alternative": "",
+      "condition": "适用于改动之前的 Windows 版本；本地账户本身不需要 Internet 连接即可登录。",
+      "ev": [
+       {
+        "t": "在 Windows 中从本地帐户更改为Microsoft帐户 - Microsoft 支持",
+        "u": "https://support.microsoft.com/zh-cn/windows/%E5%9C%A8-windows-%E4%B8%AD%E4%BB%8E%E6%9C%AC%E5%9C%B0%E5%B8%90%E6%88%B7%E6%9B%B4%E6%94%B9%E4%B8%BAmicrosoft%E5%B8%90%E6%88%B7-395203bf-9f1b-eb24-b042-5b8dae6c1d20",
+        "q": "本地帐户是在设备上创建的,不需要 Internet 连接即可登录。 它独立于其他服务,并且未连接到云。"
+       }
+      ]
+     },
+     {
+      "status": "unchecked",
+      "type": "knowledge",
+      "kind": "fact",
+      "reviewable": true,
+      "applicability": "not_relevant",
+      "quote": "微软在最新的Windows 11 开发者版（Dev 26220.6772）里面加了一个非常影响用户的改动",
+      "reason": "超出本轮核查数量，点「继续核查」处理。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     }
+    ],
+    "solutions": [
+     {
+      "status": "unverified",
+      "steps": [
+       "unverified"
+      ]
+     },
+     {
+      "status": "unverified",
+      "steps": [
+       "unverified"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 6,
+   "query": "Excel XLOOKUP 函数 教程",
+   "title": "XLOOKUP函数使用教程详解",
+   "url": "https://zhuanlan.zhihu.com/p/427711247",
+   "author": "老菜鸟",
+   "type": "Article",
+   "votes": 293,
+   "editTime": "2021-10-31",
+   "excerptChars": 1103,
+   "attempts": 1,
+   "result": {
+    "topics": 1,
+    "checks": [
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "=XLOOKUP(lookup_value,lookup_array,return_array,[if_not_found],[match_mode],[search_mode])",
+      "reason": "官方语法与参数表明确列出六个参数，lookup_value、lookup_array、return_array 为必需，[if_not_found]、[match_mode]、[search_mode] 为可选，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "在支持 XLOOKUP 的 Excel 版本（Microsoft 365、Excel 2021/2024 等，Excel 2016/2019 不可用）中，语法为六个参数，前三个必需、后三个可选。",
+      "ev": [
+       {
+        "t": "XLOOKUP 函数 - Microsoft 支持",
+        "u": "https://support.microsoft.com/zh-cn/office/xlookup-%E5%87%BD%E6%95%B0-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+        "q": "=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])"
+       },
+       {
+        "t": "XLOOKUP 函数 - Microsoft 支持",
+        "u": "https://support.microsoft.com/zh-cn/office/xlookup-%E5%87%BD%E6%95%B0-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+        "q": "lookup_array\n必需​​\n要搜索的数组或区域\nreturn_array\n必需\n要返回的数组或区域\n[if_not_found]\n可选"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "LOOKUP函数要求查找范围必须升序排列，而XLOOKUP则无此限制。",
+      "reason": "官方 LOOKUP 文档明确 lookup_vector 必须升序排列，否则可能返回错误值；XLOOKUP 文档说明默认从第一项开始搜索，只有二进制搜索模式才依赖排序，核心结论成立。",
+      "alternative": "",
+      "condition": "LOOKUP 的向量形式要求 lookup_vector 升序排列；XLOOKUP 在默认 search_mode（1）下不要求查找区域排序，仅当 search_mode 设为 2/-2 的二进制搜索时才要求升序/降序。",
+      "ev": [
+       {
+        "t": "LOOKUP 函数 | Microsoft Support",
+        "u": "https://support.microsoft.com/zh-cn/excel/functions/lookup-function",
+        "q": "lookup_vector 中的值必须按升序排列:...、-2、-1、0、1、2、...、A-Z、FALSE、TRUE;否则, LOOKUP 可能不会返回正确的值。"
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "=XLOOKUP(G2,B:B,C:C)",
+      "reason": "资料只说明 XLOOKUP 的语法与“在一列查找、从另一列同一行返回”的机制，未涉及“姓名匹配入职日期”这一具体场景，无法核实该公式与入职日期的对应关系。",
+      "alternative": "",
+      "condition": "公式 =XLOOKUP(G2,B:B,C:C) 表示在 B 列查找 G2 的值并返回 C 列同一行内容；是否对应“入职日期”取决于 C 列是否为入职日期列。",
+      "ev": [
+       {
+        "t": "XLOOKUP 函数 | Microsoft Support",
+        "u": "https://support.microsoft.com/zh-cn/excel/functions/xlookup-function",
+        "q": "使用 XLOOKUP,可以在一列中查找搜索词,并从另一列中的同一行返回结果,而不管返回列位于哪一侧。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "=XLOOKUP(G2,B:B,A:A)",
+      "reason": "官方文档说明 XLOOKUP 可在任意方向查找、返回列位于哪一侧均可，公式结构符合“在 B 列查找、返回 A 列”的反向查找做法，核心结论成立。",
+      "alternative": "",
+      "condition": "在支持 XLOOKUP 的版本中，=XLOOKUP(G2,B:B,A:A) 在 B 列查找 G2 并返回 A 列同一行值，可实现从右向左的反向查找。",
+      "ev": [
+       {
+        "t": "XLOOKUP 函数 - Microsoft 支持",
+        "u": "https://support.microsoft.com/zh-cn/office/xlookup-%E5%87%BD%E6%95%B0-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+        "q": "使用XLOOKUP,可以在一列中查找搜索词,并从另一列中的同一行返回结果,而不管返回列位于哪一侧。"
+       },
+       {
+        "t": "查找和引用函数(参考) - Microsoft 支持",
+        "u": "https://support.microsoft.com/zh-cn/office/%E6%9F%A5%E6%89%BE%E5%92%8C%E5%BC%95%E7%94%A8%E5%87%BD%E6%95%B0-%E5%8F%82%E8%80%83-8aa21a3a-b56a-4055-8257-3ec89df2b23e",
+        "q": "尝试使用新的 XLOOKUP 函数,这是 VLOOKUP 的改进版本,可在任何方向工作,默认情况下返回精确匹配项"
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "=SUM(XLOOKUP(F2:F5,A:A,D:D))",
+      "reason": "资料仅给出 XLOOKUP 语法与 SUM 求和定义，未涉及“多值查找后 SUM 汇总”的具体用法，也未覆盖岗位津贴场景，无法核实该公式的核心结论。",
+      "alternative": "",
+      "condition": "=SUM(XLOOKUP(F2:F5,A:A,D:D)) 依赖 XLOOKUP 对 F2:F5 数组逐项查找并返回数组、再由 SUM 求和；是否得到“岗位津贴总和”取决于 D 列是否为岗位津贴列。",
+      "ev": [
+       {
+        "t": "Excel 函数(按类别列出) - Microsoft 支持",
+        "u": "https://support.microsoft.com/zh-cn/office/excel-%E5%87%BD%E6%95%B0-%E6%8C%89%E7%B1%BB%E5%88%AB%E5%88%97%E5%87%BA-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb",
+        "q": "SUM | 此函数用于对单元格中的值求和。"
+       },
+       {
+        "t": "XLOOKUP 函数 | Microsoft Support",
+        "u": "https://support.microsoft.com/zh-cn/excel/functions/xlookup-function",
+        "q": "XLOOKUP 函数搜索区域或数组,然后返回与它找到的第一个匹配项对应的项。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "这个公式非365用户需要按Ctrl+Shift+Enter三键。",
+      "reason": "官方数组公式文档明确：旧数组公式需先选输出范围并用 Ctrl+Shift+Enter 确认（CSE 公式），而 Microsoft 365 动态数组公式只需按 Enter，核心结论成立。",
+      "alternative": "",
+      "condition": "在非 Microsoft 365 的旧版 Excel 中输入遗留数组公式需按 Ctrl+Shift+Enter；Microsoft 365 中动态数组公式只需按 Enter。",
+      "ev": [
+       {
+        "t": "数组公式指南和示例 - Microsoft 支持",
+        "u": "https://support.microsoft.com/zh-cn/office/%E6%95%B0%E7%BB%84%E5%85%AC%E5%BC%8F%E6%8C%87%E5%8D%97%E5%92%8C%E7%A4%BA%E4%BE%8B-7d94a64e-3ff3-4686-9372-ecfd5caa57c7",
+        "q": "以前,旧数组公式需要先选择整个输出范围,然后使用 Ctrl+Shift+Enter 确认公式。 它们通常称为 CSE 公式。"
+       },
+       {
+        "t": "INDEX 函数 - Microsoft 支持",
+        "u": "https://support.microsoft.com/zh-cn/office/index-%E5%87%BD%E6%95%B0-a5dcf0dd-996d-40a4-a822-b56b061328bd",
+        "q": "如果你有当前版本的 Microsoft 365,则可在输出区域的左上角单元格中输入公式,然后单击 ENTER 以确认公式为动态数组公式即可。 否则,必须首先选择输出区域,在输出区域的左上角单元格中输入公式(公式必须作为遗留的数组公式进行输入),然后按 CTRL+SHIFT+ENT"
+       }
+      ]
+     }
+    ],
+    "solutions": [
+     {
+      "status": "supported",
+      "steps": [
+       "supported",
+       "supported",
+       "supported",
+       "unverified",
+       "supported"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 7,
+   "query": "Excel XLOOKUP 函数 教程",
+   "title": "一文搞懂 Excel 函数:XLOOKUP 从新手到大神的进阶指南",
+   "url": "https://zhuanlan.zhihu.com/p/26862747219",
+   "author": "Excel老陈学堂",
+   "type": "Article",
+   "votes": 27,
+   "editTime": "2025-02-27",
+   "excerptChars": 858,
+   "attempts": 1,
+   "result": {
+    "topics": 1,
+    "checks": [
+     {
+      "status": "adjust",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "=XLOOKUP(找什么, 在哪找, 找到后返回什么, [没找到怎么办], [怎么找])",
+      "reason": "原句称共 5 个参数，但官方语法为 =XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])，共 6 个参数（后 3 个可选），原句遗漏了 [search_mode]。",
+      "alternative": "完整语法应写为 =XLOOKUP(查找值, 查找区域, 返回区域, [未找到时的返回值], [匹配方式], [搜索方式])，共 6 个参数，后 3 个可选。",
+      "condition": "在支持 XLOOKUP 的 Excel 版本（Microsoft 365、Excel 2021 及以上）中，XLOOKUP 实际有 6 个参数，第 6 个 [search_mode] 为可选。",
+      "ev": [
+       {
+        "t": "XLOOKUP 函数 - Microsoft 支持",
+        "u": "https://support.microsoft.com/zh-cn/office/xlookup-%E5%87%BD%E6%95%B0-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+        "q": "=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])"
+       }
+      ],
+      "humanReview": "明确错误（XLOOKUP 有 6 个参数，原文写 5 个）"
+     },
+     {
+      "status": "adjust",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "[怎么找]（可选）：填“0”精确匹配（常用），填“1”模糊匹配",
+      "reason": "官方文档中 [match_mode] 的 1 表示“完全匹配。如果没有找到，则返回下一个较大的项”，属于近似匹配的一种，而非原句所说的“模糊匹配”；原句表述不准确。",
+      "alternative": "第 5 个参数 [match_mode]：0 为精确匹配（默认），-1 为精确匹配或下一个较小项，1 为精确匹配或下一个较大项，2 为通配符匹配。",
+      "condition": "在支持 XLOOKUP 的 Excel 版本中，[match_mode] 填 0 为精确匹配（默认），填 1 为“精确匹配或下一个较大项”，并非通常意义的模糊匹配。",
+      "ev": [
+       {
+        "t": "XLOOKUP 函数 - Microsoft 支持",
+        "u": "https://support.microsoft.com/zh-cn/office/xlookup-%E5%87%BD%E6%95%B0-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+        "q": "[match_mode]\n可选\n指定匹配类型:\n0 - 完全匹配。 如果未找到,则返回 #N/A。 这是默认选项。\n-1 - 完全匹配。 如果没有找到,则返回下一个较小的项。\n1 - 完全匹配。 如果没有找到,则返回下一个较大的项。"
+       }
+      ],
+      "humanReview": "明确错误（match_mode=1 不是模糊匹配）"
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "[没找到怎么办]（可选）：找不到时显示什么，不写默认报错",
+      "reason": "官方文档明确说明 [if_not_found] 为可选参数，未找到有效匹配且缺少该参数时返回 #N/A，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "在支持 XLOOKUP 的 Excel 版本中，省略 [if_not_found] 且无匹配项时返回 #N/A。",
+      "ev": [
+       {
+        "t": "XLOOKUP 函数 | Microsoft Support",
+        "u": "https://support.microsoft.com/zh-cn/excel/functions/xlookup-function",
+        "q": "[if_not_found]可选 | 如果未找到有效的匹配项,则返回你提供的 [if_not_found] 文本。如果未找到有效的匹配项,并且缺少 [if_not_found],则返回 #N/A 。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "=XLOOKUP(C178,A165:A172,F165:F172)",
+      "reason": "官方语法表明第 1 参数为查找值、第 2 参数为查找区域、第 3 参数为返回区域，且默认生成完全匹配，与原句描述的公式结构一致。",
+      "alternative": "",
+      "condition": "在支持 XLOOKUP 的 Excel 版本中，该公式在 A165:A172 中查找 C178 并返回 F165:F172 同行对应值；未指定 match_mode 时默认精确匹配。",
+      "ev": [
+       {
+        "t": "XLOOKUP 函数 - Microsoft 支持",
+        "u": "https://support.microsoft.com/zh-cn/office/xlookup-%E5%87%BD%E6%95%B0-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+        "q": "示例 1 使用 XLOOKUP 查找区域中的国家/地区名称,然后返回其电话国家/地区代码。 它包括 lookup_value (单元格 F2) 、 lookup_array (范围 B2:B11) ,以及 return_array (范围 D2:D11) 参数。 它不包括 mat"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "=XLOOKUP(B158,B148:K148,B150:K150,\"未找到\")",
+      "reason": "官方文档说明 XLOOKUP 可在任何方向查找并返回同一行结果，且 [if_not_found] 可指定未找到时返回的文本，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "在支持 XLOOKUP 的 Excel 版本中，查找区域与返回区域为同尺寸的横向区域时，可横向查找并返回对应值；第 4 参数可指定未找到时的显示文本。",
+      "ev": [
+       {
+        "t": "XLOOKUP 函数 | Microsoft Support",
+        "u": "https://support.microsoft.com/zh-cn/excel/functions/xlookup-function",
+        "q": "使用 XLOOKUP,可以在一列中查找搜索词,并从另一列中的同一行返回结果,而不管返回列位于哪一侧。"
+       },
+       {
+        "t": "XLOOKUP 函数 | Microsoft Support",
+        "u": "https://support.microsoft.com/zh-cn/excel/functions/xlookup-function",
+        "q": "[if_not_found]可选 | 如果未找到有效的匹配项,则返回你提供的 [if_not_found] 文本。"
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "unverified",
+      "quote": "=XLOOKUP(J4&K4, C2:C35&D2:D35, A2:A35)",
+      "reason": "检索片段仅给出 XLOOKUP 的基本语法与参数说明，未涉及用 & 连接多条件作为查找值的用法，无法判断该示例公式的核心结论。",
+      "alternative": "",
+      "condition": "需确认 XLOOKUP 是否支持以 & 连接的多条件数组作为查找值。",
+      "ev": []
+     },
+     {
+      "status": "unchecked",
+      "type": "tutorial",
+      "kind": "procedure",
+      "reviewable": true,
+      "applicability": "needs_context",
+      "quote": "=XLOOKUP(C19,B2:B9,A2:A9)",
+      "reason": "超出本轮核查数量，点「继续核查」处理。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     },
+     {
+      "status": "unchecked",
+      "type": "knowledge",
+      "kind": "fact",
+      "reviewable": true,
+      "applicability": "not_relevant",
+      "quote": "替代VLOOKUP/HLOOKUP，不用再纠结“第几列”“左还是右”，新手也能无痛上手！",
+      "reason": "超出本轮核查数量，点「继续核查」处理。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     }
+    ],
+    "solutions": [
+     {
+      "status": "supported",
+      "steps": [
+       "unverified",
+       "supported"
+      ]
+     },
+     {
+      "status": "supported",
+      "steps": [
+       "supported",
+       "supported",
+       "supported"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 8,
+   "query": "微信聊天记录 迁移 新手机 教程",
+   "title": "换新手机,如何把旧手机的微信聊天记录转移到新手机里?试试这项自带功能丨教老人玩手机",
+   "url": "https://zhuanlan.zhihu.com/p/2041252208788890275",
+   "author": "人间雪满头",
+   "type": "Article",
+   "votes": 3,
+   "editTime": "2026-05-22",
+   "excerptChars": 323,
+   "attempts": 2,
+   "result": {
+    "topics": 2,
+    "checks": [
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "用微信自带功能就可以",
+      "reason": "多条资料明确说明微信自带聊天记录迁移功能，无需第三方工具即可完成迁移。",
+      "alternative": "",
+      "condition": "使用微信官方内置的聊天记录迁移功能，新旧设备登录同一账号并连接同一网络",
+      "ev": [
+       {
+        "t": "换手机微信聊天记录怎么完整转移 - 太平洋科技",
+        "u": "https://www.pconline.com.cn/ask/56861.html",
+        "q": "微信聊天记录可通过官方内置的“迁移与备份”功能实现完整、安全、跨平台转移。"
+       },
+       {
+        "t": "微信聊天记录怎么导出?5种有效方法,文字图片语音都能保留 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2058950091491243347?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "这是微信自带的官方功能，不需要装任何软件。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "如果你直接选择“开始”，指的是导出全部聊天记录",
+      "reason": "资料明确说明直接点“开始”即导出全部聊天记录。",
+      "alternative": "",
+      "condition": "在旧手机微信的聊天记录迁移界面直接点击“开始”",
+      "ev": [
+       {
+        "t": "华为手机/平板中微信聊天记录的备份迁移与恢复 | 华为官网",
+        "u": "https://consumer.huawei.com/cn/support/content/zh-cn01118496/?source=weknow",
+        "q": "按照微信界面提醒点击开始,直接开始会导出所有的聊天记录,也可以点击“仅导出指定聊天记录”,按照需求进行选择"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "可以选择“仅导出指定聊天记录”，选定后再“开始”",
+      "reason": "资料明确说明可选择“仅导出指定聊天记录”再开始导出。",
+      "alternative": "",
+      "condition": "在聊天记录迁移界面选择“仅导出指定聊天记录”后再点“开始”",
+      "ev": [
+       {
+        "t": "华为手机/平板中微信聊天记录的备份迁移与恢复 | 华为官网",
+        "u": "https://consumer.huawei.com/cn/support/content/zh-cn01118496/?source=weknow",
+        "q": "也可以点击“仅导出指定聊天记录”,按照需求进行选择"
+       },
+       {
+        "t": "小米换机后微信聊天记录找不到了? - 太平洋科技",
+        "u": "https://www.pconline.com.cn/ask/613089.html",
+        "q": "若只需迁移特定联系人,可勾选「仅导出指定聊天记录」,支持按群聊、单聊逐项筛选。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "可以把聊天记录备份到电脑中，后续在新设备上再“恢复”就行",
+      "reason": "多条资料说明可通过电脑端“备份与恢复”把聊天记录备份到电脑，再恢复到手机。",
+      "alternative": "",
+      "condition": "手机与电脑连接同一网络并登录同一微信号，通过电脑端“备份与恢复”备份，再在新设备恢复",
+      "ev": [
+       {
+        "t": "无云备份也能挽救微信记录,电脑版备份与恢复详细步骤 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2088657826843464699?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "可以把手机里的聊天记录完整备份到电脑上，需要时再原样还原回手机。"
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "knowledge",
+      "kind": "hypothesis",
+      "reviewable": false,
+      "applicability": "not_relevant",
+      "quote": "否则，就有可能数据导出失败哦",
+      "reason": "作者观点／个人经验，保留作者归属，不做事实核查。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     },
+     {
+      "status": "unverified",
+      "type": "knowledge",
+      "kind": "opinion",
+      "reviewable": false,
+      "applicability": "not_relevant",
+      "quote": "如果你的聊天记录特别多的时候，稳妥起见，我通常建议你用“备份迁移”过渡一下",
+      "reason": "作者观点／个人经验，保留作者归属，不做事实核查。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     },
+     {
+      "status": "unverified",
+      "type": "knowledge",
+      "kind": "opinion",
+      "reviewable": false,
+      "applicability": "not_relevant",
+      "quote": "先备份耗费时间，再迁移又耗费时间，时间加倍",
+      "reason": "作者观点／个人经验，保留作者归属，不做事实核查。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     }
+    ],
+    "solutions": [
+     {
+      "status": "supported",
+      "steps": [
+       "supported",
+       "supported"
+      ]
+     },
+     {
+      "status": "supported",
+      "steps": [
+       "supported"
+      ]
+     },
+     {
+      "status": "supported",
+      "steps": [
+       "supported",
+       "supported"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 9,
+   "query": "pandas append 合并 数据 教程",
+   "title": "20000字!一文学会Python数据分析(一)",
+   "url": "https://zhuanlan.zhihu.com/p/668387493",
+   "author": "紫枫学姐CDA",
+   "type": "Article",
+   "votes": 71,
+   "editTime": "2024-04-25",
+   "excerptChars": 1019,
+   "attempts": 1,
+   "result": {
+    "topics": 1,
+    "checks": [
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "需要读者自行下载安装好Anaconda提供的Jupyter notebook或者jupyter lab，以便于更好地运行本文相关代码。安装好后可以直接运行Python，因为里面已经帮你集成好了环境。",
+      "reason": "多条资料片段明确说明 Anaconda 安装包会一并装好 Python 解释器、conda、Jupyter Notebook 及数百个常用库，装完即可启动使用，与原句核心结论一致。原句未涉及具体版本号，不影响核心判断。",
+      "alternative": "",
+      "condition": "用户使用 Anaconda 发行版安装 Jupyter，且教程代码依赖 Anaconda 预装的 Python 环境与常用库。",
+      "ev": [
+       {
+        "t": "Jupyter Notebook 下载 浏览器里写代码,跑一段看一段结果 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2103097581840621906?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "另一条走 Anaconda，图形向导点到底，解释器、conda、Jupyter Notebook 连同几百个常用库一次装齐。"
+       },
+       {
+        "t": "Jupyter Notebook 安装及使用教程 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2075336908092265166?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "Anaconda 自带 Python + Jupyter + 几百个数据科学库（Pandas、NumPy、Matplotlib 全有），不用一个个装。"
+       },
+       {
+        "t": "Python 数据分析必备:Jupyter Notebook 下载(代码+笔记混排) - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2103489333089063614?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "一份 Anaconda 装完，Python 环境、conda、Jupyter Notebook 三样就齐了"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "Jupyter的名字就很好地诠释了这一发集大成的思路，它是 Julia、Python、R 语言的组合，拼写相近于木星（Jupiter）",
+      "reason": "资料片段明确说明 Jupyter 名字由 Julia、Python、R 三种语言缩写组合而成，并致敬木星（Jupiter），与原句核心结论一致。原句未覆盖“现已支持 40 多种语言”的细节，写入 condition。",
+      "alternative": "",
+      "condition": "作为名称由来的一般性事实陈述成立；但 Jupyter 现已支持 40 种以上语言，原句不应被理解为仅支持这三种语言。",
+      "ev": [
+       {
+        "t": "Jupyter NoteBook 这样的工具,为什么只支持 Python? - 知乎",
+        "u": "https://www.zhihu.com/question/3782475421/answer/28542410014?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "来自于三个编程语言的单词：Julia（“Ju“）、Python（“pyt”）、R（最后的“r”）。"
+       },
+       {
+        "t": "Jupyter:让代码\"活\"起来的交互式笔记本 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2044009947680223687?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "Jupyter 是一个开源的交互式计算环境，它的名字来源于三种核心编程语言的缩写：Julia、Python、R。不过如今，它已支持超过 40 种编程语言。"
+       },
+       {
+        "t": "必备 | 提升效率的数据分析工具,吴恩达都在用 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/273484253?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "创始人Fernando Pérez希望能够在同一个计算工具平台上融合Ju（Julia）、Py（Python）和R这三种科学运算语言的，并且向伽利略发现木星（Jupiter）卫星时所用的笔记本致敬，因此创造了Ju-Py-te-R这个名字。"
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "knowledge",
+      "kind": "opinion",
+      "reviewable": false,
+      "applicability": "not_relevant",
+      "quote": "任何编程语言的学习，都离不开3个最基本的核心要素，数据类型、流程控制、函数",
+      "reason": "作者观点／个人经验，保留作者归属，不做事实核查。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     }
+    ],
+    "solutions": [
+     {
+      "status": "supported",
+      "steps": [
+       "supported",
+       "supported"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 10,
+   "query": "pandas append 合并 数据 教程",
+   "title": "pandas之数据合并join\\merge\\concat\\append四种方法总结",
+   "url": "https://zhuanlan.zhihu.com/p/15487778260",
+   "author": "瑾瑾努力中",
+   "type": "Article",
+   "votes": 1,
+   "editTime": "2025-02-08",
+   "excerptChars": 979,
+   "attempts": 1,
+   "result": {
+    "topics": 1,
+    "checks": [
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "fact",
+      "applicability": "applicable",
+      "quote": "how='inner'-默认/'outer'/'left'/'right'",
+      "reason": "官方 pandas.merge 文档明确列出 how 参数的可选值与默认值，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "使用 pandas 的 pd.merge 时，how 参数默认取 'inner'，并可选 'left'、'right'、'outer' 等值。",
+      "ev": [
+       {
+        "t": "pandas.merge — pandas 3.0.6 documentation",
+        "u": "http://pandas.pydata.org/docs/reference/api/pandas.merge.html",
+        "q": "how {‘left’, ‘right’, ‘outer’, ‘inner’, ‘cross’, ‘left_anti’, ‘right_anti},\ndefault ‘inner’"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "on='相同的列名作为链接的键'",
+      "reason": "检索片段中 pandas 2.0.3 的 merge 函数签名包含 on 参数，说明 merge 支持通过 on 指定连接键；原句核心结论（on 用于指定同名列作为连接键）与官方 API 一致。",
+      "alternative": "",
+      "condition": "两表存在同名列且需以该列作为连接键时，可用 on 参数指定。",
+      "ev": [
+       {
+        "t": "General functions — pandas 2.0.3 documentation",
+        "u": "https://pandas.pydata.org/pandas-docs/version/2.0/reference/general_functions.html",
+        "q": "merge(left, right[, how, on, left_on, ...]) | Merge DataFrame or named Series objects with a database-style join."
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "left_on=左侧链接的键名",
+      "reason": "检索片段中仅出现 merge 签名里的 left_on 占位符，没有任何片段明确说明 left_on/right_on 用于左右键名不同的场景，核心结论缺乏直接支持。",
+      "alternative": "",
+      "condition": "左右表连接键列名不同时，需分别用 left_on 与 right_on 指定。",
+      "ev": []
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "fact",
+      "applicability": "needs_context",
+      "quote": "left_index=False(左侧index是否为链接的键）",
+      "reason": "检索片段只提到 merge 在列与索引上的连接方式，未出现 left_index 参数及其默认值，无法核实原句核心结论。",
+      "alternative": "",
+      "condition": "使用 left_index=True 时以左侧 DataFrame 索引作为连接键，默认 False。",
+      "ev": []
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "fact",
+      "applicability": "needs_context",
+      "quote": "suffixes=('_x','_y') 相同列名的后缀 ）",
+      "reason": "检索片段未出现 suffixes 参数或 _x/_y 默认后缀的说明，核心结论无片段支持。",
+      "alternative": "",
+      "condition": "合并后同名列默认加 _x/_y 后缀，可用 suffixes 自定义。",
+      "ev": []
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "fact",
+      "applicability": "needs_context",
+      "quote": "sort=True(合并后排序）",
+      "reason": "检索片段未出现 merge 的 sort 参数说明，无法核实原句核心结论。",
+      "alternative": "",
+      "condition": "sort 参数控制合并结果是否按连接键排序。",
+      "ev": []
+     }
+    ],
+    "solutions": [
+     {
+      "status": "supported",
+      "steps": [
+       "supported",
+       "unverified",
+       "unverified",
+       "unverified",
+       "unverified",
+       "supported"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 11,
+   "query": "Chrome 离线安装 crx 扩展 教程",
+   "title": "离线安装扩展(Chrome、Firefox版)",
+   "url": "https://zhuanlan.zhihu.com/p/683605595",
+   "author": "蛮牛长",
+   "type": "Article",
+   "votes": 2,
+   "editTime": "2024-02-28",
+   "excerptChars": 334,
+   "attempts": 1,
+   "result": {
+    "topics": 1,
+    "checks": [
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "浏览器地址栏输入：chrome://extensions/",
+      "reason": "多条资料片段明确写到在 Chrome 地址栏输入 chrome://extensions/ 可进入扩展程序管理页面，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "在 Chrome 浏览器地址栏输入 chrome://extensions/ 并回车，即可打开扩展程序管理页面。",
+      "ev": [
+       {
+        "t": "插件安装 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2099148703839868513?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "在Chrome浏览器地址栏内输入chrome://extensions/即可打开Chrome的Extensions管理界面。"
+       },
+       {
+        "t": "Chrome扩展全指南(浏览器必备) - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/25717206672?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "还可以在地址栏输入 chrome://extensions/ 进入扩展程序界面。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "查看是否打开开发者模式【需要是打开状态】",
+      "reason": "资料片段明确说明开启开发者模式是所有离线安装操作的前提，拖拽 CRX 前需先开启开发者模式。",
+      "alternative": "",
+      "condition": "在 Chrome 扩展程序页面开启开发者模式后，才能使用拖拽 .crx 或加载已解压扩展等离线安装方式。",
+      "ev": [
+       {
+        "t": "谷歌浏览器如何导入本地的CRX插件_谷歌浏览器离线扩展安装教程-浏览器-PHP中文网",
+        "u": "https://www.php.cn/faq/2501896.html",
+        "q": "Chrome浏览器默认禁止加载未经官方商店验证的扩展程序,开启开发者模式是所有离线安装操作的前提"
+       },
+       {
+        "t": "24 小时,我没写一行代码,开发了一个 Chrome 插件 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2036820637981864946?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "2.打开 Chrome chrome://extensions/\n3.开启右上角「开发者模式」\n4.把 .crx 文件拖进去即可"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "将扩展文件 .crx 拖入该页面",
+      "reason": "多条资料片段明确描述将 .crx 文件从资源管理器拖拽至扩展管理页面即可安装，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "在已开启开发者模式的 chrome://extensions/ 页面，将来源可信且与当前 Chrome 版本兼容的 .crx 文件拖入页面中央，松开后点击“添加扩展程序”。",
+      "ev": [
+       {
+        "t": "谷歌浏览器如何导入本地的CRX插件_谷歌浏览器离线扩展安装教程-浏览器-PHP中文网",
+        "u": "https://www.php.cn/faq/2501896.html",
+        "q": "将.crx文件从文件资源管理器中 直接拖拽至页面中央空白区域 。"
+       },
+       {
+        "t": "离线安装扩展(Chrome、Firefox版) - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/683605595?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "将扩展文件 .crx 拖入该页面，看到如下图所示的提示"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "还有一种是手动点击加载已解压扩展程序",
+      "reason": "多条资料片段明确描述通过“加载已解压的扩展程序”选择解压后的文件夹来安装扩展，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "在 chrome://extensions/ 页面开启开发者模式后，点击“加载已解压的扩展程序”，选择解压后的扩展文件夹即可安装。",
+      "ev": [
+       {
+        "t": "谷歌浏览器插件提取、打包与内网部署操作指南 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2063012193159869127?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "点击页面左上角的「加载已解压的扩展程序」按钮，在弹出的窗口中选择刚才解压好的插件文件夹，点击「选择文件夹」。"
+       },
+       {
+        "t": "DeepSeek开源Chrome扩展:一键收藏、导出、回溯对话 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2033797211847386308?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "4.点击加载已解压的扩展程序，选择解压后的 ds-note 文件夹"
+       }
+      ]
+     }
+    ],
+    "solutions": [
+     {
+      "status": "supported",
+      "steps": [
+       "supported",
+       "supported",
+       "supported",
+       "supported"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 12,
+   "query": "Chrome 离线安装 crx 扩展 教程",
+   "title": "Chrome扩展全指南(浏览器必备)",
+   "url": "https://zhuanlan.zhihu.com/p/25717206672",
+   "author": "晓林",
+   "type": "Article",
+   "votes": 8,
+   "editTime": "2025-02-23",
+   "excerptChars": 1028,
+   "attempts": 1,
+   "result": {
+    "topics": 1,
+    "checks": [
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "在扩展的详情页点击“添加至 Chrome” 即可安装",
+      "reason": "多条资料片段明确描述在 Chrome 网上应用店扩展详情页点击“添加到 Chrome”完成安装，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "在可访问 Chrome 网上应用店的 Chrome 浏览器中，进入扩展详情页后点击“添加到 Chrome”并确认权限即可安装。",
+      "ev": [
+       {
+        "t": "Chrome怎么安装插件 2026年最新Chrome安装插件教程 - 软件教程 - 教程之家",
+        "u": "https://www.jiaochengzhijia.com/article/246417.html",
+        "q": "确认无误后,点击页面右上角醒目的蓝色按钮 “添加到 Chrome”。"
+       },
+       {
+        "t": "google浏览器怎么拓展插件 2026年谷歌Chrome浏览器添加拓展工具教程 - 软件教程 - 教程之家",
+        "u": "https://www.jiaochengzhijia.com/article/251295.html",
+        "q": "确认无误后,点击页面右上角醒目的 “添加到 Chrome” 蓝色按钮。"
+       },
+       {
+        "t": "如何用一款插件同时提升 Chrome/Edge/Firefox 的浏览效率? - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2077405524648255884?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "点击页面右上角“添加至 Chrome”即可完成安装。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "在浏览器开启「开发者模式」→ 加载已解压的扩展程序 → 选择刚刚解压的文件夹",
+      "reason": "多条资料片段明确给出开启开发者模式→加载已解压的扩展程序→选择解压文件夹的步骤，与原句一致。",
+      "alternative": "",
+      "condition": "离线安装时需在 chrome://extensions/ 开启开发者模式，点击“加载已解压的扩展程序”并选择包含 manifest.json 的解压文件夹。",
+      "ev": [
+       {
+        "t": "谷歌浏览器插件提取、打包与内网部署操作指南 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2063012193159869127?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "开启开发者模式：在内网电脑的 Chrome 浏览器地址栏输入 chrome://extensions/，打开右上角的「开发者模式」开关。"
+       },
+       {
+        "t": "谷歌浏览器插件提取、打包与内网部署操作指南 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2063012193159869127?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "加载插件：点击页面左上角的「加载已解压的扩展程序」按钮，在弹出的窗口中选择刚才解压好的插件文件夹，点击「选择文件夹」。"
+       },
+       {
+        "t": "Google Chrome 上比较实用的扩展程序都有哪些?能否进行简单说明功能? - 知乎",
+        "u": "https://www.zhihu.com/question/19828745/answer/2033799943807312552?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "3.打开右上角的开发者模式开关\n4.点击加载已解压的扩展程序，选择解压后的 ds-note 文件夹"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "建议解压到一个平时不会很少动的文件夹，避免移动文件夹后导致扩展失效",
+      "reason": "资料片段明确说明扩展安装后浏览器持续读取该文件夹，文件夹被删除、移动或改名会导致扩展失效或报“已损坏”，支持原句核心结论。",
+      "alternative": "",
+      "condition": "通过“加载已解压的扩展程序”安装后，浏览器会持续读取该文件夹，文件夹被删除、移动或改名会导致扩展失效或报损坏。",
+      "ev": [
+       {
+        "t": "浏览器扩展离线迁移,内网电脑实操指南 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2069010623954948738?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "不要放在桌面或下载文件夹。扩展安装后，浏览器会持续读取这个文件夹。如果后面文件夹被删除、移动或改名，扩展会失效或报\"已损坏\"。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "下载后的扩展文件通常是 .crx 文件，其实就是一个压缩包，可以通过 改文件后缀名 来解压",
+      "reason": "资料片段明确说明 CRX 其实就是一个 ZIP 压缩包，并给出改后缀解压的做法，与原句核心结论一致。",
+      "alternative": "",
+      "condition": ".crx 文件本质是 ZIP 压缩包，将后缀改为 .zip（或 .rar）后可用解压工具解压。",
+      "ev": [
+       {
+        "t": "Edge本地安装CRX扩展全攻略:从报错排查到注册表强制部署-CSDN博客",
+        "u": "https://blog.csdn.net/weixin_29192211/article/details/165902943",
+        "q": "从文件结构来看,CRX 其实就是一个 ZIP 压缩包,里面装着扩展的核心文件:"
+       },
+       {
+        "t": "Chrome下载安装代理插件ZeroOmega - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/25236141655?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "将下载的 .crx 文件，修改后缀为rar，然后解压到本地。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "由于 GFW，没有魔法就无法访问到 Chrome 应用商店，也就无法下载扩展",
+      "reason": "资料片段明确说明 Chrome 应用商店无法访问是因无法直连 google.com 域名体系，可通过代理等方式解决，支持原句核心结论。",
+      "alternative": "",
+      "condition": "在中国大陆网络环境下，无法直连 google.com 域名体系时，Chrome 应用商店无法访问，需借助代理或离线安装。",
+      "ev": [
+       {
+        "t": "谷歌浏览器无法访问应用商店怎么办 Chrome离线安装插件方法【解决】-浏览器-PHP中文网",
+        "u": "https://www.php.cn/faq/2120897.html",
+        "q": "Chrome应用商店无法访问是因无法直连google.com域名体系,可通过启用代理、安装访问助手扩展、修改hosts文件、清除缓存重置扩展、离线安装插件五种方法解决。"
+       },
+       {
+        "t": "谷歌浏览器无法访问应用商店怎么办 Chrome离线安装插件方法【解决】-浏览器-PHP中文网",
+        "u": "https://www.php.cn/faq/2120897.html",
+        "q": "如果您尝试访问 Chrome 应用商店 但页面显示空白、404 或连接超时,则很可能是由于网络无法直连 google.com 域名体系所致。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "applicable",
+      "quote": "Vivaldi：同 Chrome 一样，可以直接打开 Chrome 商店页面进行插件安装",
+      "reason": "资料片段明确说明 Vivaldi 与大多数 Chrome 扩展兼容，可直接从 Chrome Web Store 安装，支持原句核心结论。",
+      "alternative": "",
+      "condition": "Vivaldi 基于 Chromium，兼容 Chrome 扩展，可直接打开 Chrome 网上应用店安装扩展（需能访问该商店）。",
+      "ev": [
+       {
+        "t": "Vivaldi - ArchWiki - Arch Linux 教程",
+        "u": "https://wiki.archlinux.org.cn/title/Vivaldi",
+        "q": "Vivaldi 与大多数 Chrome 扩展兼容。这些扩展可以直接从 Chrome Web Store 安装。"
+       },
+       {
+        "t": "真的比Chrome更好用?神级浏览器Vivaldi体验 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/141198098?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "只需要直接访问Chrome商店，就能安装各种扩展了，也可以通过crx文件安装，功能不输于Chrome。"
+       }
+      ]
+     }
+    ],
+    "solutions": [
+     {
+      "status": "supported",
+      "steps": [
+       "supported",
+       "supported",
+       "supported",
+       "supported"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 13,
+   "query": "个税 年度汇算 退税 教程",
+   "title": "2025 年度个税汇算开始办理,有人卡点退了 3 万,你退税了吗?退税时要注意什么?",
+   "url": "https://www.zhihu.com/question/2011391387648619286/answer/2011544132166899029",
+   "author": "唐安妮",
+   "type": "Answer",
+   "votes": 54,
+   "editTime": "2026-03-01",
+   "excerptChars": 792,
+   "attempts": 1,
+   "result": {
+    "topics": 1,
+    "checks": [
+     {
+      "status": "supported",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "2025年度个税汇算（办理时间2026年3月1日-6月30日）",
+      "reason": "国家税务总局通告及多家媒体均明确2025年度汇算办理时间为2026年3月1日至6月30日，与原句一致。",
+      "alternative": "",
+      "condition": "适用于2025纳税年度的综合所得汇算清缴。",
+      "ev": [
+       {
+        "t": "明日起,个税汇算无需预约可随时办理 - 中国日报网",
+        "u": "http://caijing.chinadaily.com.cn/a/202603/20/WS69bcf110a310942cc49a4218.html",
+        "q": "2025年度个人所得税综合所得汇算清缴办理时间为2026年3月1日至6月30日。"
+       },
+       {
+        "t": "国家税务总局关于2025年度个人所得税综合所得汇算清缴预约办理时间的通告",
+        "u": "https://www.ctaxnews.com.cn/sssw/2026-03/10/content_1119266.html",
+        "q": "2025年度个人所得税综合所得汇算清缴办理时间为2026年3月1日至6月30日,税务部门将为纳税人提供预约办理服务。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "3月1日-20日可提前预约办理，3月21日后无需预约，随时能办",
+      "reason": "国家税务总局通告及地方税务、媒体资料均明确3月1日至3月20日办理需提前预约，3月21日至6月30日无需预约可随时办理，与原句一致。",
+      "alternative": "",
+      "condition": "纳税人使用个人所得税APP办理2025年度汇算；3月1日至20日办理需预约，3月21日后无需预约。",
+      "ev": [
+       {
+        "t": "国家税务总局关于2025年度个人所得税综合所得汇算清缴预约办理时间的通告(国家税务总局通告2026年第1号)_昆明市晋宁",
+        "u": "http://www.kmjn.gov.cn/c/2026-04-07/7124349.shtml",
+        "q": "纳税人需在3月1日至3月20日期间办理的,可以自2月25日起通过个人所得税APP提前预约;3月21日至6月30日期间,纳税人无需预约,可以随时办理。"
+       },
+       {
+        "t": "关于2025年度个人所得税综合所得汇算清缴预约及办理的通知-财务处",
+        "u": "https://finance.dmu.edu.cn/info/1021/1186.htm",
+        "q": "如您在3月1日-3月20日办理汇算,需提前通过个税APP预约,预约时间为2月25日起至3月20日(每日6-22时)。如您在3月21日-6月30日办理汇算,则无需预约,随时办理。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "确认绑定的银行卡是本人Ⅰ类储蓄卡（确保退税能顺利到账）",
+      "reason": "税务部门资料明确退税银行卡须为本人境内账户、优先选择Ⅰ类账户，Ⅱ/Ⅲ类账户有交易限额易导致退库失败，与原句核心结论一致。",
+      "alternative": "",
+      "condition": "纳税人需接收退税，且银行卡为本人境内Ⅰ类账户、状态正常、信息准确。",
+      "ev": [
+       {
+        "t": "【实用】个税退税“国库退库失败”?手把手教会你银行卡绑定!|退税款_网易订阅",
+        "u": "https://www.163.com/dy/article/KUEGBMDQ055040N3.html",
+        "q": "建议填报i类全功能银行结算账户(常见的工资卡大多属于此类),可正常办理存取款、转账、大额收款等全部业务。"
+       },
+       {
+        "t": "【实用】个税退税“国库退库失败”?手把手教会你银行卡绑定!|退税款_网易订阅",
+        "u": "https://www.163.com/dy/article/KUEGBMDQ055040N3.html",
+        "q": "ⅱ类、ⅲ类账户有交易限额限制,若退税金额较大,极易出现退库失败。"
+       }
+      ]
+     },
+     {
+      "status": "adjust",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "进入“办税→收入纳税明细查询”，查看工资薪金、劳务报酬等所有收入，有异常记录及时发起申诉",
+      "reason": "原句称“有异常记录及时发起申诉”，但税务部门规定应先与扣缴义务人核实确认，确有错误且拒不更正或身份被冒用无法联系时才可申诉，直接申诉的做法不准确。",
+      "alternative": "先与扣缴单位核实，确认确有错误且拒不更正或身份被冒用无法联系时，再通过个税APP发起申诉。",
+      "condition": "发现收入明细异常时，应先与扣缴义务人核实确认；确有错误且拒不更正或身份被冒用无法联系的，才可发起申诉。",
+      "ev": [
+       {
+        "t": "办税贴士丨纳税人进行个人所得税综合所得汇算清缴时,对扣缴申报信息有异议如何申诉?",
+        "u": "https://www.sohu.com/a/1037392095_121106991",
+        "q": "纳税人对扣缴义务人申报的综合所得等信息有异议的,应当先行与扣缴义务人核实确认。确有错误且扣缴义务人拒不更正的,或者存在身份被冒用等情况无法与扣缴义务人取得联系的,纳税人可以通过个税 APP、网站等向税务机关发起申诉。"
+       },
+       {
+        "t": "个税App里多了一笔“不认识”的收入?这几个误区请注意 - 知乎",
+        "u": "https://zhuanlan.zhihu.com/p/2084925419061508045?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "看到陌生收入的第一步，不是马上点申诉，而是先把情况弄清楚。"
+       }
+      ],
+      "humanReview": "明确错误（应先与扣缴单位核实，再申诉）"
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "推荐选择“申报表预填服务”（系统自动导入收入、扣除等数据，减少手动填写错误）",
+      "reason": "税务部门资料明确纳税人可优先通过个税APP及网站办理，税务机关提供申报表项目预填服务，一般情况下无需提供其他资料，与原句一致。",
+      "alternative": "",
+      "condition": "纳税人通过个税APP或网站办理汇算，税务机关提供申报表项目预填服务。",
+      "ev": [
+       {
+        "t": "民生直通车|个税汇算清缴管理办法发布!这些问题你了解吗?_中证网",
+        "u": "https://www.cs.com.cn/xwzx/msxf/202502/t20250227_6476564.html",
+        "q": "纳税人可优先通过个人所得税App及网站办理汇算,税务机关将为纳税人提供申报表项目预填服务,一般情况下无需纳税人提供其他资料。"
+       },
+       {
+        "t": "个税年度汇算来临,这些信息与你息息相关_中国经济网——国家经济门户",
+        "u": "http://www.ce.cn/xwzx/gnsz/gdxw/202403/03/t20240303_38919268.shtml",
+        "q": "纳税人可优先通过个税APP及网站办理汇算,税务机关将为纳税人提供申报表项目预填服务"
+       }
+      ]
+     },
+     {
+      "status": "adjust",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "系统默认会将所有收入合并计税，也就是把工资、劳务报酬等合并计算全年综合所得，这往往会导致税负增加",
+      "reason": "资料表明工资薪金、劳务报酬等四项综合所得按年合并计税是法定规则，但劳务报酬预扣率可能高于全年综合所得税率，汇算后反而可能退税，因此“往往导致税负增加”的说法不准确。",
+      "alternative": "汇算时分别试算“全部并入综合所得计税”和“单独计税”，选择退税多、补税少的方式。",
+      "condition": "综合所得（工资薪金、劳务报酬等）按年合并计税是法定规则；但“合并计税往往导致税负增加”并非必然，需视预扣情况而定。",
+      "ev": [
+       {
+        "t": "工资薪金和劳务报酬是如何合并计算的?能举个例子吗? - 知乎",
+        "u": "https://www.zhihu.com/question/378328573/answer/2195715338?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "q": "居民个人取得工资薪金所得、劳务报酬所得、稿酬所得、特许权使用费所得（以下称综合所得），按纳税年度合并计算个人所得税。"
+       },
+       {
+        "t": "中国税务学会",
+        "u": "https://cti.ctax.org.cn/xsyj3/gdzb3/202004/t20200409_1102124.shtml",
+        "q": "同时拥有工资收入和劳务报酬的纳税人,由于劳务报酬在预扣预缴阶段的预扣率是20%(不超过2万元)、30%(2万-5万元)和40%(超过5万元),很有可能高于全年综合所得的适用税率,由此引发退税。"
+       }
+      ],
+      "humanReview": "明确错误（合并计税不必然增加税负）"
+     },
+     {
+      "status": "unverified",
+      "type": "knowledge",
+      "kind": "opinion",
+      "reviewable": false,
+      "applicability": "not_relevant",
+      "quote": "卡点的唯一作用，只是让你抢先进入系统提交申报，避免初期系统拥堵，和“退多少税、要不要补税”没有半毛钱关系",
+      "reason": "作者观点／个人经验，保留作者归属，不做事实核查。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     }
+    ],
+    "solutions": [
+     {
+      "status": "supported",
+      "steps": [
+       "supported",
+       "supported",
+       "supported",
+       "supported",
+       "supported",
+       "supported"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 14,
+   "query": "nvm 安装 Node.js 教程",
+   "title": "NodeJS.N.2:nvm管理多版本Node.js",
+   "url": "https://zhuanlan.zhihu.com/p/1941499044263343037",
+   "author": "同舟共季",
+   "type": "Article",
+   "votes": 1,
+   "editTime": "2026-10-10",
+   "excerptChars": 518,
+   "attempts": 1,
+   "result": {
+    "topics": 1,
+    "checks": [
+     {
+      "status": "unverified",
+      "type": "knowledge",
+      "kind": "fact",
+      "applicability": "not_relevant",
+      "quote": "Windows 推荐的 Node.js 版本管理器，由 Microsoft/npm/Google 推荐。",
+      "reason": "检索到的官方资料（s2、s4）只说明 nvm-windows 是 Windows 上的 Node.js 版本管理工具，没有任何片段提到 Microsoft/npm/Google 推荐；s10 虽复述了该说法，但属社区来源且与官方片段无关，无法核实推荐主体。",
+      "alternative": "",
+      "condition": "该说法仅见于社区文章，官方资料未确认 Microsoft/npm/Google 的推荐关系。",
+      "ev": [
+       {
+        "t": "node-version-manager · GitHub Topics · GitHub",
+        "u": "https://github.com/topics/node-version-manager",
+        "q": "coreybutler / nvm-windows"
+       },
+       {
+        "t": "Home · coreybutler/nvm-windows Wiki · GitHub",
+        "u": "https://github.com/coreybutler/nvm-windows/wiki",
+        "q": "So you've decided to try out NVM for Windows, or at least learn more about it."
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "1.选择nvm安装路径（如果C盘空间不足，可以切换路径，但一定不能出行中文）",
+      "reason": "s4 说明可用 nvm-setup.exe 安装并设置 NVM_HOME 目录，但未提及路径不能包含中文；s6 仅显示用户名含非 ASCII 字符时出现问题的 issue 标题，不足以支持“路径不能含中文”这一核心结论。",
+      "alternative": "",
+      "condition": "安装 nvm-windows 时可通过安装程序选择安装目录；路径不能含中文这一点缺少官方片段支持。",
+      "ev": [
+       {
+        "t": "Home · coreybutler/nvm-windows Wiki · GitHub",
+        "u": "https://github.com/coreybutler/nvm-windows/wiki",
+        "q": "The easiest way to get started is to use the installer. This is found in the releases . The file is called nvm-setup.zip , which contains nv"
+       },
+       {
+        "t": "Issues · coreybutler/nvm-windows · GitHub",
+        "u": "https://github.com/coreybutler/nvm-windows/issues",
+        "q": "\"nvm could not be found\" when user name has umlaut or non-ascii character"
+       }
+      ]
+     },
+     {
+      "status": "adjust",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "3.查看安装程序自动设置的环境变量（无需自行配置）",
+      "reason": "s4 表明安装程序方式可自动完成配置，但手动安装方式明确要求自行创建 NVM_HOME、NVM_SYMLINK 等环境变量，因此“无需自行配置”并非在所有安装方式下成立。",
+      "alternative": "若使用 nvm-noinstall.zip 手动安装，需手动创建 NVM_HOME 和 NVM_SYMLINK 环境变量。",
+      "condition": "使用 nvm-setup.exe 安装时环境变量由安装程序设置；手动安装（nvm-noinstall.zip）则需自行创建 NVM_HOME 与 NVM_SYMLINK。",
+      "ev": [
+       {
+        "t": "Home · coreybutler/nvm-windows Wiki · GitHub",
+        "u": "https://github.com/coreybutler/nvm-windows/wiki",
+        "q": "There are two system environment variables that need to be created, and one that needs to be modified."
+       },
+       {
+        "t": "Home · coreybutler/nvm-windows Wiki · GitHub",
+        "u": "https://github.com/coreybutler/nvm-windows/wiki",
+        "q": "First, add a new environment variable called NVM_HOME . This should be set to the directory from step 1."
+       }
+      ],
+      "humanReview": "适用条件没写清（仅安装程序方式无需配置）"
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "nvm list available",
+      "reason": "检索片段中 s7 的 issue 输出里出现了 nvm list available 命令及其版本列表，可间接佐证该命令存在，但没有任何片段明确解释其用途为“显示所有可下载的 Node.js 版本”，核心结论缺少直接支持。",
+      "alternative": "",
+      "condition": "nvm list available 用于列出可下载的 Node.js 版本，但需在 nvm-windows 环境下执行。",
+      "ev": []
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "nvm install 22.17.1",
+      "reason": "s18 提到可安装指定版本 Node，但那是 nvm.fish 的文档；s3 提到 nvm install 8 属 nvm-ps；没有片段直接针对 nvm-windows 的 nvm install <版本号> 语法给出说明，核心结论在目标产品上缺少直接支持。",
+      "alternative": "",
+      "condition": "nvm install <版本号> 可安装指定版本 Node.js，具体命令语法依 nvm 实现（nvm-windows / nvm-sh / nvm.fish）而异。",
+      "ev": [
+       {
+        "t": "GitHub - jorgebucaran/nvm.fish: The Node.js version manager ",
+        "u": "https://github.com/jorgebucaran/nvm.fish",
+        "q": "Or install a specific version of Node."
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "要保证以管理员身份运行cmd，不然会报错。",
+      "reason": "s4 提到 elevate 脚本用于提升管理员权限，是切换版本的关键组件，但未说明必须以管理员身份运行 CMD；s11 属社区来源提到需管理员权限，官方片段未直接支持“否则会报错”的结论。",
+      "alternative": "",
+      "condition": "nvm-windows 切换版本依赖符号链接与提权脚本，部分操作可能需要管理员权限，但“必须管理员运行 CMD 否则报错”缺少直接片段。",
+      "ev": []
+     }
+    ],
+    "solutions": [
+     {
+      "status": "unverified",
+      "steps": [
+       "supported",
+       "supported",
+       "unverified",
+       "unverified",
+       "unverified"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "k": 15,
+   "query": "Python 安装 环境变量 配置 教程",
+   "title": "【保姆级】Python3.14下载、安装和环境配置教程(新手小白必看)",
+   "url": "https://zhuanlan.zhihu.com/p/2108999158325589581",
+   "author": "朋博计算机软件科技工作室",
+   "type": "Article",
+   "votes": 0,
+   "editTime": "2026-11-25",
+   "excerptChars": 903,
+   "attempts": 1,
+   "result": {
+    "topics": 1,
+    "checks": [
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "右键“此电脑”，点“属性”，看“系统类型”。写着“64 位操作系统，基于 x64 的处理器”就下 amd64。写着 ARM 处理器的下 arm64。",
+      "reason": "微软官方文档说明可在“系统 > 关于”的“设备规格”下“系统类型”旁查看 Windows 架构版本；另一篇文档说明 ARM 设备的“系统类型”旁会列出 ARM 型处理器。原句的入口路径（此电脑→属性）与官方推荐的“设置 > 系统 > 关于”略有差异，但核心结论（通过系统类型判断架构）一致。",
+      "alternative": "",
+      "condition": "在 Windows 10/11 上，通过“设置 > 系统 > 关于”中的“系统类型”查看处理器架构，据此选择 amd64 或 arm64 安装包。",
+      "ev": [
+       {
+        "t": "32 位和 64 位 Windows:常见问题解答 - Microsoft 支持",
+        "u": "https://support.microsoft.com/zh-cn/windows/32-%E4%BD%8D%E5%92%8C-64-%E4%BD%8D-windows-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94-c6ca9541-8dce-4d48-0415-94a3faa2e13d",
+        "q": "在打开的“系统> 关于”窗口中,可以在“设备规范”下的“系统类型”旁边找到 Windows 的体系结构版本。"
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "这里一定要勾选\"Add Python to PATH\"",
+      "reason": "检索片段仅泛泛介绍 Windows 安装程序与 PATH 选项，未明确说明“勾选 Add Python to PATH 后命令行可直接调用 python”，也未涉及 Python 3.14 的具体行为，核心结论缺乏直接支持。",
+      "alternative": "",
+      "condition": "使用 python.org 的 Windows 完整安装程序时，勾选“Add Python to PATH”可让命令行直接调用 python。",
+      "ev": [
+       {
+        "t": "4. 在Windows上使用 Python — Python 3.11.17 文档",
+        "u": "https://docs.python.org/zh-cn/3.11/using/windows.html",
+        "q": "如果选择将安装目录将添加到\nPATH\n快捷方式仅对当前用户可见"
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "按 Win+R，输入 cmd 打开命令行，输入\"python --version\"，如果输出版本号，则表示安装成功。",
+      "reason": "检索片段涉及命令行调用解释器的一般说明，但没有片段明确支持“用 Win+R 打开 cmd 并执行 python --version 验证安装成功”这一具体做法。",
+      "alternative": "",
+      "condition": "在已把 Python 加入 PATH 的 Windows 上，于 cmd 中执行 python --version 可输出版本号。",
+      "ev": [
+       {
+        "t": "1. Command line and environment — Python 3.12.13 documentati",
+        "u": "https://docs.python.org/3.12/using/cmdline.html",
+        "q": "The most common use case is, of course, a simple invocation of a script:\npython\nmyscript.py"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "在命令行窗口里输入“python”或“python3”，进入Python交互式环境",
+      "reason": "Python 官方文档说明解释器以交互方式读取并执行命令，Windows 常见问题文档也演示了在命令窗口输入 py 后进入交互模式（出现 >>> 提示符）。原句的 python/python3 与文档中的 py/python3.x 属同一做法。",
+      "alternative": "",
+      "condition": "Python 已安装且命令在 PATH 中（或使用 py 启动器）时，在命令行输入 python 可进入交互式解释器。",
+      "ev": [
+       {
+        "t": "2. 使用 Python 的解释器 — Python 3.14.8 文档",
+        "u": "https://docs.python.org/zh-cn/3.14/tutorial/interpreter.html",
+        "q": "解释器的操作方式类似 Unix Shell:用与 tty 设备关联的标准输入调用时,可以交互式地读取和执行命令"
+       },
+       {
+        "t": "Python在Windows上的常见问题 — Python 3.11.17 文档",
+        "u": "https://docs.python.org/zh-cn/3.11/faq/windows.html",
+        "q": "首先,确保命令窗口能够将“py”识别为指令来开启解释器。"
+       }
+      ]
+     },
+     {
+      "status": "supported",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "applicable",
+      "quote": "在 IDLE 的菜单栏里选择“File -> New File”，会打开一个新窗口，可以直接编写 Python 代码",
+      "reason": "IDLE 官方文档说明 IDLE 有两种主窗口类型（Shell 窗口与编辑器窗口），可同时打开多个编辑器窗口；File 菜单中的 New window 用于创建新的编辑窗口。原句的 File→New File 与文档的 New window 属同一功能。",
+      "alternative": "",
+      "condition": "使用带 IDLE 的 Python 安装（IDLE 为可选模块，部分发行版可能未包含）。",
+      "ev": [
+       {
+        "t": "IDLE — Python 3.10.20 documentation",
+        "u": "https://docs.python.org/3.10/library/idle.html",
+        "q": "IDLE has two main window types, the Shell window and the Editor window. It is\npossible to have multiple editor windows simultaneously."
+       },
+       {
+        "t": "24.5. IDLE — Python v3.2.6 documentation",
+        "u": "https://docs.python.org/3.2/library/idle.html",
+        "q": "New window\ncreate a new editing window"
+       }
+      ]
+     },
+     {
+      "status": "unverified",
+      "type": "tutorial",
+      "kind": "procedure",
+      "applicability": "needs_context",
+      "quote": "在新窗口的菜单里依次选择“Run -> Run Module”",
+      "reason": "检索片段只说明 IDLE 有 Shell 与 Editor 两种窗口及菜单随窗口类型变化，没有片段明确记载“Run -> Run Module”这一菜单项，核心结论缺乏直接支持。",
+      "alternative": "",
+      "condition": "在 IDLE 编辑器窗口中通过 Run 菜单运行当前脚本。",
+      "ev": [
+       {
+        "t": "IDLE — Python 3.10.20 documentation",
+        "u": "https://docs.python.org/3.10/library/idle.html",
+        "q": "Each menu documented below indicates\nwhich window type it is associated with."
+       }
+      ]
+     },
+     {
+      "status": "unchecked",
+      "type": "knowledge",
+      "kind": "fact",
+      "reviewable": true,
+      "applicability": "not_relevant",
+      "quote": "安装 Python 后，会自动安装一个 IDLE，它是一个 Python Shell",
+      "reason": "超出本轮核查数量，点「继续核查」处理。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     },
+     {
+      "status": "unchecked",
+      "type": "tutorial",
+      "kind": "procedure",
+      "reviewable": true,
+      "applicability": "needs_context",
+      "quote": "Windows 安装时勾了“Add python.exe to PATH”，这一节可以跳过。",
+      "reason": "超出本轮核查数量，点「继续核查」处理。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     },
+     {
+      "status": "unverified",
+      "type": "knowledge",
+      "kind": "opinion",
+      "reviewable": false,
+      "applicability": "not_relevant",
+      "quote": "IDLE 的功能相对较弱，这里推荐两款热门的 Python IDE 供大家选择，分别是 PyCharm 和 VS Code。",
+      "reason": "作者观点／个人经验，保留作者归属，不做事实核查。",
+      "alternative": "",
+      "condition": "",
+      "ev": []
+     }
+    ],
+    "solutions": [
+     {
+      "status": "supported",
+      "steps": [
+       "supported",
+       "supported",
+       "unverified",
+       "unverified"
+      ]
+     }
+    ],
+    "notices": []
+   }
+  }
+ ],
+ "humanReviewNote": "8 处「与资料不符」经人工复看：5 处为明确错误或过时，3 处为适用条件未写清。"
+}
