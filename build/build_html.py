@@ -1,4 +1,4 @@
-"""生成知更的 index.html：以 src/original.html（v45 原版）为底，依次套上 v46 改动和 v47–v53 各层脚本。
+"""生成知更的 index.html：以 src/original.html（v45 原版）为底，依次套上 v46 改动和 v47–v55 各层脚本。
 每处替换都会检查锚点出现次数，对不上就停下报错，不会悄悄生成坏文件。说明见同目录 README.md。"""
 import sys, re, os
 
@@ -360,6 +360,12 @@ s = v52_library.apply(s)
 # v53：收藏夹封面流（去掉这两行即可撤回）
 import v53_coverflow
 s = v53_coverflow.apply(s)
+# v54：知乎 OAuth 登录与收藏夹/近期收藏导入（去掉这两行即可撤回）
+import v54_oauth
+s = v54_oauth.apply(s)
+# v55：浅蓝白小眼睛知更鸟矢量品牌 Logo（去掉这两行即可撤回）
+import v55_logo
+s = v55_logo.apply(s)
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)

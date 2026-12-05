@@ -1,0 +1,87 @@
+# 知更 · 刘看山收藏助手：交接说明（写给接手的 Claude 和组员）
+
+在新的账号或新的对话里接手这个项目时，先读这一份。
+
+## 项目
+
+- **是什么**：知乎黑客松 S3（AI × 知识与探索）参赛作品。用户把知乎收藏整理成能回查的问题卡和结论；每条说法都要核查过依据。
+- **线上**：https://zhigeng.onrender.com（Render 免费版。15 分钟没人访问会休眠，再打开要等约 1 分钟）
+- **仓库**：https://github.com/lihaomichael27-boop/zhigeng（公开。推到 main 后 Render 会自动部署）
+- **当前版本**：v55，接入知乎官方 OAuth 2.0 登录与个人收藏夹／近期收藏导入，并将品牌 Logo 更新为浅蓝白小眼睛知更鸟矢量图标（`index.html` SHA-256 开头 `87f197e4ff32`）。
+
+## 文件
+
+| 路径 | 说明 |
+|---|---|
+| `index.html` | 整个前端，单文件。**由 `build/` 生成，不要手改** |
+| `server.js` | 后端，手写的，直接改。Node 18+，不用装依赖 |
+| `build/` | 生成 `index.html` 的脚本，用法见 `build/README.md` |
+| `tests/` | 离线页面测试、联调测试、JSON 修补单元测试 |
+| `package.json`、`package-lock.json`、`render.yaml` | Render 部署用 |
+| `README.md` | 产品说明：功能、环境变量、知乎开放平台用法、演示建议 |
+
+本机文件夹里还有几样不进仓库的东西：
+
+- `.env`：本机密钥，**永远不上传，也不要读出或打印里面的值**。
+- `.env.example`：配置模板。
+- `start-online.command`：本机一键启动。第一次运行会让用户自己粘贴密钥。
+- `zhigeng-render/`：旧的部署副本，已经过时，以根目录为准。
+- `scripts/`、`deploy/`：AI Works 打包用的旧工具。
+- `备份/`、`资料/`：旧版页面和核查实验数据。
+- `zhigeng-完整源码-日期.zip`：仓库加 build 的快照。
+
+## 常用操作
+
+- **改页面**：新建一层 `build/v56_xxx.py`，在 `build/build_html.py` 末尾挂上，然后运行 `python3 build/build_html.py index.html`。
+- **核对生成**：不做任何改动直接生成，结果应该和现有的 `index.html` 一字不差（SHA-256 开头 `87f197e4ff32`）。
+- **测试**（需要 Node 18+、`pip install playwright` 和 Chrome）：
+  - `python3 tests/e2e_offline.py "$(pwd)/index.html"`：v54 时 70 项
+  - `python3 tests/e2e_server.py`：96 项
+  - `node tests/json-repair.test.js`：9 项
+- **本机运行**：双击 `start-online.command`，或者运行 `node server.js`，默认端口 9000。
+
+## 发布流程
+
+用户自己在 GitHub 网页上传文件：Add file → Upload files → Commit changes。上传后要核对两处：
+
+- GitHub raw 文件的 SHA-256 和本地一致；
+- 线上首页的 SHA-256 和 `index.html` 一致。
+
+## 和用户合作的规矩
+
+- 一律用中文回复。
+- 请用户上传文件时，说清楚每个文件来自哪个文件夹（例如 `zhigeng-v46-online` 根目录，或它下面的 `tests`、`build`），以及要传到仓库的哪个位置。
+- 每次改动都要同步更新到用户桌面的 `zhigeng-v46-online` 文件夹，保持和 GitHub、线上一致。
+- 密钥由用户自己粘贴到 `.env` 或 Render 环境变量里。不要在对话里索要密钥，也不要查看或处理密钥的值。
+- 不要改动桌面上的 `zhigeng-v46` 文件夹，那是团队的原始版本。
+- 删除任何文件，包括 GitHub 上的，都要先得到用户明确同意。
+- 不要在用户的终端里替他输入命令。
+
+## 迁移到新的 GitHub 或 Render 账号
+
+1. 新建 GitHub 仓库，把这个文件夹里属于仓库的文件传上去：上面「文件」表里那些，加上本文件。
+2. 在 Render 里选 New → Blueprint，连上新仓库。
+3. 手动粘贴 `LLM_API_KEY` 和 `ZHIHU_ACCESS_SECRET`。旧 Render 上如果还有 `render.yaml` 里没写的环境变量，也照抄过去。
+4. 网址变了的话，要做三件事：
+   - 把 `PUBLIC_ORIGIN`、`ALLOWED_ORIGINS` 改成新网址（如果设过）；
+   - 知乎 OAuth 的回调地址改成 `https://新网址/auth/zhihu/callback`；
+   - 用户在旧网址点「备份」，再到新网址点「恢复备份」。收藏存在浏览器里、绑定网址；「待整理」里的条目不进备份。
+
+## 版本简史
+
+| 版本 | 内容 |
+|---|---|
+| v46 | 接入知乎开放平台：搜索、热榜、收藏夹导入、服务状态 |
+| v47 | 界面改版：一条主线、统一核查状态、先给答案 |
+| v48 | 批注本主题；热榜改成网格 |
+| v49 | 回到知乎：生成评论草稿；模型 JSON 修补 |
+| v50 | 首页草案，没上线 |
+| v51 | 知乎链接改走开放平台摘要；问题链接用 QuestionUrl；回答缺标题时用摘要开头补 |
+| v52 | 以收藏夹为中心的首页；模型返回坏格式时请它修一次 |
+| v53 | 收藏夹封面流：拖动、滑动、键盘切换，切换时列表跟着换 |
+| v54 | 知乎官方 OAuth 2.0 登录（`app_id`/`app_key`、`X-OAuth-Token`、退出授权）与收藏夹／近期收藏导入 |
+| v55 | 浏览器标签页图标与顶部导航栏品牌 Logo 更新为浅蓝白小眼睛知更鸟矢量图标（保留「刘看山收藏助手」副标题） |
+
+## 待填凭证（代码已就绪）
+
+- 知乎黑客松项目发布后，点「编辑项目」填写知乎登录回调地址 `https://zhigeng.onrender.com/auth/zhihu/callback`，查看分配的三方应用 `APP_ID` 和 `KEY`，填入 Render 环境变量（或本机 `.env`）的 `ZHIHU_OAUTH_APP_ID` 与 `ZHIHU_OAUTH_APP_KEY` 即可启用。
