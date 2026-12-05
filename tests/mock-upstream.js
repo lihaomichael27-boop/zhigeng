@@ -86,26 +86,39 @@ const server = http.createServer((req, res) => {
   let body = '';
   req.on('data', c => { body += c; });
   req.on('end', async () => {
-    log.push({ method: req.method, path: url.pathname, query: Object.fromEntries(url.searchParams), auth: req.headers.authorization || '', ts: req.headers['x-request-timestamp'] || '' });
+    log.push({ method: req.method, path: url.pathname, query: Object.fromEntries(url.searchParams), auth: req.headers.authorization || '', oauthToken: req.headers['x-oauth-token'] || '', ts: req.headers['x-request-timestamp'] || '' });
     const json = (status, obj) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(obj)); };
     if (url.pathname === '/__log') return json(200, log);
     if (url.pathname === '/__chatlog') return json(200, chatLog);
-    if (url.pathname === '/oauth/token' && req.method === 'POST') {
+    if ((url.pathname === '/access_token' || url.pathname === '/oauth/token') && req.method === 'POST') {
       const form = new URLSearchParams(body);
-      if (form.get('code') !== 'good-code' || form.get('client_secret') !== 'app-key') return json(400, { error: 'invalid_grant' });
-      return json(200, { access_token: 'user-token-1', expires_in: 3600 });
+      const appId = form.get('app_id') || form.get('client_id');
+      const appKey = form.get('app_key') || form.get('client_secret');
+      if (form.get('code') !== 'good-code' || appId !== 'app-id' || appKey !== 'app-key' || form.get('grant_type') !== 'authorization_code') {
+        return json(400, { error: 'invalid_grant' });
+      }
+      return json(200, { access_token: 'user-token-1', token_type: 'Bearer', expires_in: 3600 });
     }
     if (url.pathname.startsWith('/api/v1/')) {
-      const okAuth = req.headers.authorization === 'Bearer test-secret' || (url.pathname.startsWith('/api/v1/user/favorites') && req.headers.authorization === 'Bearer user-token-1');
-      if (!okAuth || !/^\d{10}$/.test(req.headers['x-request-timestamp'] || '')) return json(401, { Code: 20001, Message: 'invalid access secret' });
+      const okBearer = req.headers.authorization === 'Bearer test-secret';
+      const oauthHdr = req.headers['x-oauth-token'];
+      const okOAuth = !oauthHdr || oauthHdr === 'user-token-1';
+      if (!okBearer || !okOAuth || !/^\d{10}$/.test(req.headers['x-request-timestamp'] || '')) return json(401, { Code: 20001, Message: 'invalid access secret or oauth token' });
     }
-    if (url.pathname === '/api/v1/user/favorites/lists') return json(200, { Code: 0, Data: { Items: [{ UrlToken: 'fav-python', Title: 'Python 学习', ItemCount: 2 }, { UrlToken: 'fav-design', Title: '设计参考', ItemCount: 1 }] } });
-    if (url.pathname === '/api/v1/user/favorites/items') {
-      const token = url.searchParams.get('UrlToken');
+    if (url.pathname === '/api/v1/user/favlists' || url.pathname === '/api/v1/user/favorites/lists') {
+      return json(200, { Code: 0, Data: { Items: [{ FavlistUrlToken: 'fav-python', UrlToken: 'fav-python', Title: 'Python 学习', ItemCount: 2 }, { FavlistUrlToken: 'fav-design', UrlToken: 'fav-design', Title: '设计参考', ItemCount: 1 }] } });
+    }
+    if (url.pathname === '/api/v1/user/favlist_contents' || url.pathname === '/api/v1/user/favorites/items') {
+      const token = url.searchParams.get('FavlistUrlToken') || url.searchParams.get('UrlToken');
       if (token !== 'fav-python') return json(200, { Code: 0, Data: { Items: [], Paging: { IsEnd: true } } });
       return json(200, { Code: 0, Data: { Items: [
         { Content: { Title: 'pandas 2.0 之后 append 不能用了怎么办？', Url: 'https://www.zhihu.com/question/600000001/answer/600000002', AuthorName: '数据分析小站', ContentText: '升级到 pandas 2.0 后 df.append 会报 AttributeError，改成 pd.concat 就行。', ContentType: 'answer' } },
         { Content: { Title: '列表推导式怎么写更清楚？', Url: 'https://www.zhihu.com/question/600000020/answer/600000021', AuthorName: '答主丙', ContentText: '先写清楚循环，再改写成推导式。', ContentType: 'answer' } }
+      ], Paging: { IsEnd: true, NextOffset: 0 } } });
+    }
+    if (url.pathname === '/api/v1/user/collections') {
+      return json(200, { Code: 0, Data: { Items: [
+        { Content: { Title: 'pandas 2.0 之后 append 不能用了怎么办？', Url: 'https://www.zhihu.com/question/600000001/answer/600000002', AuthorName: '数据分析小站', ContentText: '升级到 pandas 2.0 后 df.append 会报 AttributeError，改成 pd.concat 就行。', ContentType: 'answer' } }
       ], Paging: { IsEnd: true, NextOffset: 0 } } });
     }
     if (url.pathname === '/api/v1/content/zhihu_search' || url.pathname === '/api/v1/content/global_search') {

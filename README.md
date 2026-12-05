@@ -70,8 +70,8 @@ PORT=8787 HOST=127.0.0.1 node server.js   # 只允许本机访问；不设 PORT 
 | `ZHIHU_PARAM_STYLE` | 否 | 查询参数写法：`pascal`（`Query`/`Count`，默认，2026-11-25 已用真实 Access Secret 验证可用）或 `lower`（`query`/`count`） |
 | `ZHIHU_CACHE_MS` / `ZHIHU_HOT_CACHE_MS` | 否 | 开放平台结果缓存时间，默认 5 分钟 / 热榜 30 分钟（热榜接口额度只有 100 次，所有访客共用缓存） |
 | `ANALYZE_MAX_CHECKS` | 否 | 每轮最多深入核查的论断数，默认 6（控制额度） |
-| `ZHIHU_FAVORITES_LISTS_PATH` / `ZHIHU_FAVORITES_ITEMS_PATH` / `ZHIHU_FAVORITES_RECENT_PATH` | 否 | 收藏夹接口路径，按官方文档填写后才会出现「从知乎收藏夹导入」 |
-| `ZHIHU_OAUTH_APP_ID` / `ZHIHU_OAUTH_APP_KEY` / `ZHIHU_OAUTH_REDIRECT_URI` / `ZHIHU_OAUTH_AUTHORIZE_URL` / `ZHIHU_OAUTH_TOKEN_URL` | 否 | 官方 OAuth 凭证发放后填写；配置后读取收藏夹必须由用户授权 |
+| `ZHIHU_FAVORITES_LISTS_PATH` / `ZHIHU_FAVORITES_ITEMS_PATH` / `ZHIHU_FAVORITES_RECENT_PATH` | 否 | 默认已内置官方路径 `/api/v1/user/favlists`、`/api/v1/user/favlist_contents`（参数 `FavlistUrlToken`）与 `/api/v1/user/collections` |
+| `ZHIHU_OAUTH_APP_ID` / `ZHIHU_OAUTH_APP_KEY` / `ZHIHU_OAUTH_REDIRECT_URI` | 否 | 在黑客松「编辑项目」页填写回调地址并查看分配的 `APP_ID` 和 `KEY` 后填入前两项即可（授权与换取令牌端点已内置 `https://openapi.zhihu.com/authorize` 与 `/access_token`，回调默认 `https://zhigeng.onrender.com/auth/zhihu/callback`） |
 | `ZHIGENG_DATA_FILE` | 否 | 云空间与分享写入的 JSON 文件；不填只存内存（重启清空） |
 | `PORT` / `HOST` | 否 | 默认 `9000` / `0.0.0.0`（CloudBase 云函数的约定）。本机启动脚本会设 `PORT=8787`、`HOST=127.0.0.1`，同一 Wi-Fi 下的其他设备访问不到 |
 | `DEPLOY_TARGET` | 否 | 设为 `aiworks` 表示运行在云函数上：分析改为「整理 → 检索 → 核查」三次独立请求，云空间与分享只保存在访客浏览器 |
@@ -145,8 +145,8 @@ PORT=8787 HOST=127.0.0.1 node server.js   # 只允许本机访问；不设 PORT 
 
 ```bash
 pip install playwright          # 需要本机 Chrome/Chromium，可用 CHROME_PATH 指定
-python3 tests/e2e_offline.py index.html   # 离线演示模式全流程（69 项）
-python3 tests/e2e_server.py               # 启动上游替身 + server.js，跑在线全流程与部署包检查（91 项）
+python3 tests/e2e_offline.py index.html   # 离线演示模式全流程（70 项）
+python3 tests/e2e_server.py               # 启动上游替身 + server.js，跑在线全流程与部署包检查（96 项）
 node tests/json-repair.test.js             # 模型返回格式有误时的 JSON 修补（9 项）
 ```
 

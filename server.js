@@ -70,19 +70,20 @@ const CONFIG = {
   zhihuParamStyle: env('ZHIHU_PARAM_STYLE', 'pascal'), // pascal: Query/Count；lower: query/count
   // 真实开放平台要求 QuestionUrl=完整的知乎问题链接（2026-11-29 线上实测；传问题编号会报 QuestionUrl must be a valid Zhihu question URL）
   zhihuQuestionAnswersParam: env('ZHIHU_QUESTION_ANSWERS_PARAM', 'QuestionUrl'),
-  zhihuFavoritesListsPath: env('ZHIHU_FAVORITES_LISTS_PATH'),
-  zhihuFavoritesItemsPath: env('ZHIHU_FAVORITES_ITEMS_PATH'),
-  zhihuFavoritesRecentPath: env('ZHIHU_FAVORITES_RECENT_PATH'),
-  zhihuFavoritesTokenParam: env('ZHIHU_FAVORITES_TOKEN_PARAM', 'UrlToken'),
+  // 知乎开放平台用户收藏接口（默认官方 /api/v1/user/* 路径，可通过环境变量覆盖）
+  zhihuFavoritesListsPath: env('ZHIHU_FAVORITES_LISTS_PATH', '/api/v1/user/favlists'),
+  zhihuFavoritesItemsPath: env('ZHIHU_FAVORITES_ITEMS_PATH', '/api/v1/user/favlist_contents'),
+  zhihuFavoritesRecentPath: env('ZHIHU_FAVORITES_RECENT_PATH', '/api/v1/user/collections'),
+  zhihuFavoritesTokenParam: env('ZHIHU_FAVORITES_TOKEN_PARAM', 'FavlistUrlToken'),
   zhihuCacheMs: intEnv('ZHIHU_CACHE_MS', 5 * 60 * 1000),
   zhihuHotCacheMs: intEnv('ZHIHU_HOT_CACHE_MS', 30 * 60 * 1000),
   zhihuMinIntervalMs: Math.max(0, intEnv('ZHIHU_MIN_INTERVAL_MS', 350)),
-  // OAuth（官方凭证发放后填写）
+  // 知乎 OAuth 2.0（黑客松项目发布后在编辑项目页查看 APP_ID 和 KEY）
   oauthAppId: env('ZHIHU_OAUTH_APP_ID'),
   oauthAppKey: env('ZHIHU_OAUTH_APP_KEY'),
-  oauthRedirectUri: env('ZHIHU_OAUTH_REDIRECT_URI'),
-  oauthAuthorizeUrl: env('ZHIHU_OAUTH_AUTHORIZE_URL'),
-  oauthTokenUrl: env('ZHIHU_OAUTH_TOKEN_URL'),
+  oauthRedirectUri: env('ZHIHU_OAUTH_REDIRECT_URI', (env('PUBLIC_ORIGIN') || 'https://zhigeng.onrender.com').replace(/\/+$/, '') + '/auth/zhihu/callback'),
+  oauthAuthorizeUrl: env('ZHIHU_OAUTH_AUTHORIZE_URL', 'https://openapi.zhihu.com/authorize'),
+  oauthTokenUrl: env('ZHIHU_OAUTH_TOKEN_URL', 'https://openapi.zhihu.com/access_token'),
   oauthScope: env('ZHIHU_OAUTH_SCOPE'),
   // 核查预算
   maxChecksPerRound: intEnv('ANALYZE_MAX_CHECKS', 6),
@@ -126,7 +127,7 @@ function readSecretFile(file) {
 
 const llmConfigured = () => Boolean(CONFIG.llmApiKey) || (CONFIG.zhidaAsLlm && Boolean(CONFIG.zhihuSecret));
 const zhihuConfigured = () => Boolean(CONFIG.zhihuSecret);
-const favoritesConfigured = () => Boolean(CONFIG.zhihuFavoritesListsPath && CONFIG.zhihuFavoritesItemsPath && (CONFIG.zhihuSecret || oauthConfigured()));
+const favoritesConfigured = () => Boolean(CONFIG.zhihuFavoritesListsPath && CONFIG.zhihuFavoritesItemsPath && CONFIG.zhihuSecret);
 const oauthConfigured = () => Boolean(CONFIG.oauthAppId && CONFIG.oauthAppKey && CONFIG.oauthRedirectUri && CONFIG.oauthAuthorizeUrl && CONFIG.oauthTokenUrl);
 const modelLabel = () => (CONFIG.llmApiKey ? CONFIG.llmProviderName : '知乎直答');
 
@@ -339,10 +340,11 @@ function zhihuSlot(signal) {
   return turn;
 }
 
-async function zhihuRequest(pathname, { method = 'GET', query = {}, body, token, cacheKey, signal, ttlMs, free = false } = {}) {
+async function zhihuRequest(pathname, { method = 'GET', query = {}, body, token, oauthToken, cacheKey, signal, ttlMs, free = false } = {}) {
   const secret = token || CONFIG.zhihuSecret;
   if (!secret) throw new ApiError(503, 'ZHIHU_NOT_CONFIGURED', '服务器尚未配置知乎开放平台 Access Secret（ZHIHU_ACCESS_SECRET），无法调用知乎能力。');
-  const key = cacheKey ? cacheKey + '|' + (token ? hashToken(token).slice(0, 8) : 'app') : '';
+  const authScope = oauthToken ? hashToken(oauthToken).slice(0, 8) : (token ? hashToken(token).slice(0, 8) : 'app');
+  const key = cacheKey ? cacheKey + '|' + authScope : '';
   if (key) {
     const hit = zhihuCache.get(key);
     if (hit && hit.expires > Date.now()) return { ...hit.value, cached: true };
@@ -356,6 +358,7 @@ async function zhihuRequest(pathname, { method = 'GET', query = {}, body, token,
     for (let attempt = 0; ; attempt++) {
       await zhihuSlot(signal);
       const headers = { Authorization: 'Bearer ' + secret, 'X-Request-Timestamp': String(Math.floor(Date.now() / 1000)), Accept: 'application/json' };
+      if (oauthToken) headers['X-OAuth-Token'] = oauthToken;
       if (body) headers['Content-Type'] = 'application/json';
       const res = await fetchWithTimeout(url, { method, headers, body: body ? JSON.stringify(body) : undefined, redirect: 'error' }, 25000, signal);
       const raw = await res.text();
@@ -1217,11 +1220,12 @@ function sessionToken(req) {
   return s && s.expiresAt > Date.now() ? s.zhihuToken : '';
 }
 
-function statusPayload() {
+function statusPayload(req) {
   return {
     server: 'zhigeng', pipelineRevision: PIPELINE_REVISION, serverTime: nowIso(),
     modelConfigured: llmConfigured(), zhihuConfigured: zhihuConfigured(), modelProvider: llmConfigured() ? modelLabel() : '',
     model: llmConfigured() ? (CONFIG.llmApiKey ? CONFIG.llmModel : CONFIG.zhidaModel) : '', officialLookup: zhihuConfigured(),
+    zhihuAuthorized: Boolean(req && sessionToken(req)),
     articleImport: true, configuredOnly: true, healthVerified: false,
     budget: { ready: true, enabled: true, quota: lastQuota ? { retrievedAt: lastQuota.retrievedAt } : null, maxChecksPerRound: CONFIG.maxChecksPerRound, daily: dailyBudget() },
     asyncAnalysis: !CONFIG.serverless, analysisSteps: true, deployTarget: CONFIG.serverless ? 'serverless' : 'server',
@@ -1242,7 +1246,13 @@ async function handleApi(req, res, url) {
   if (!originAllowed(req)) throw new ApiError(403, 'ORIGIN_DENIED', '不允许的来源。');
   const token = req.headers['x-zhigeng-token'] ? String(req.headers['x-zhigeng-token']) : '';
 
-  if (route === '/api/status' && method === 'GET') return send(res, 200, statusPayload(), corsHeaders(req));
+  if (route === '/api/status' && method === 'GET') return send(res, 200, statusPayload(req), corsHeaders(req));
+  if (route === '/api/zhihu/logout' && method === 'POST') {
+    const sid = parseCookies(req).zg_sid;
+    if (sid) sessions.delete(sid);
+    const secure = (req.headers['x-forwarded-proto'] || '').includes('https') || req.socket.encrypted;
+    return send(res, 200, { ok: true, zhihuAuthorized: false }, { ...corsHeaders(req), 'Set-Cookie': `zg_sid=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${secure ? '; Secure' : ''}` });
+  }
 
   if (route === '/api/analyze' && method === 'POST') {
     // Prefer: respond-async —— 立即返回 202，由前端轮询 /api/analysis-state，避免云端网关的请求超时打断长分析。
@@ -1388,23 +1398,38 @@ async function handleApi(req, res, url) {
   }
   if (route.startsWith('/api/zhihu/favorites/') && method === 'GET') {
     rateLimit(req, 'zhihu', 30);
-    if (!favoritesConfigured()) throw new ApiError(501, 'FAVORITES_NOT_CONFIGURED', '服务器还没有配置收藏夹接口（ZHIHU_FAVORITES_*_PATH）或授权凭证。');
+    if (!favoritesConfigured()) throw new ApiError(501, 'FAVORITES_NOT_CONFIGURED', '服务器还没有配置收藏夹接口或知乎 Access Secret。');
     const userToken = sessionToken(req);
     if (oauthConfigured() && !userToken) throw new ApiError(401, 'ZHIHU_OAUTH_REQUIRED', '请先连接知乎账号授权读取收藏夹。');
     const kind = route.slice('/api/zhihu/favorites/'.length);
-    const offset = Math.max(0, Number(url.searchParams.get('offset')) || 0), limit = Math.max(1, Math.min(20, Number(url.searchParams.get('limit')) || 20));
+    const rawOffset = clip(url.searchParams.get('offset') || '', 120).trim();
+    const offset = rawOffset || '0';
+    const limit = Math.max(1, Math.min(20, Number(url.searchParams.get('limit')) || 20));
     let r;
-    if (kind === 'lists') r = await zhihuRequest(CONFIG.zhihuFavoritesListsPath, { query: { [P('Limit')]: limit }, token: userToken || undefined });
-    else if (kind === 'items') r = await zhihuRequest(CONFIG.zhihuFavoritesItemsPath, { query: { [CONFIG.zhihuFavoritesTokenParam]: clip(url.searchParams.get('token') || '', 80), [P('Offset')]: offset, [P('Limit')]: limit }, token: userToken || undefined });
-    else if (kind === 'recent' && CONFIG.zhihuFavoritesRecentPath) r = await zhihuRequest(CONFIG.zhihuFavoritesRecentPath, { query: { [P('Limit')]: limit }, token: userToken || undefined });
+    if (kind === 'lists') r = await zhihuRequest(CONFIG.zhihuFavoritesListsPath, { query: { [P('Limit')]: limit }, oauthToken: userToken || undefined });
+    else if (kind === 'items') {
+      const favToken = clip(url.searchParams.get('token') || '', 120).trim();
+      if (!favToken) throw new ApiError(400, 'BAD_TOKEN', '缺少收藏夹标识。');
+      r = await zhihuRequest(CONFIG.zhihuFavoritesItemsPath, { query: { [CONFIG.zhihuFavoritesTokenParam]: favToken, [P('Offset')]: offset, [P('Limit')]: limit }, oauthToken: userToken || undefined });
+    } else if (kind === 'recent' && CONFIG.zhihuFavoritesRecentPath) r = await zhihuRequest(CONFIG.zhihuFavoritesRecentPath, { query: { [P('Limit')]: limit }, oauthToken: userToken || undefined });
     else throw new ApiError(404, 'NOT_FOUND', '未知的收藏夹接口。');
     const list = listFrom(r.data);
     const paging = r.data?.Paging || r.data?.paging || {};
+    const rawIsEnd = pick(paging, 'IsEnd', 'isEnd', 'is_end');
+    const rawNext = pick(paging, 'NextOffset', 'nextOffset', 'next_offset');
+    const hasNext = rawNext !== undefined && rawNext !== null && rawNext !== '' && !(rawIsEnd === true || rawIsEnd === 1) && String(rawNext) !== '0';
     return send(res, 200, {
       items: kind === 'lists'
-        ? list.map(it => ({ token: String(pick(it, 'UrlToken', 'urlToken', 'url_token', 'Id', 'id') || ''), title: clip(stripTags(pick(it, 'Title', 'title', 'Name', 'name') || '未命名收藏夹'), 120), count: Number(pick(it, 'ItemCount', 'itemCount', 'AnswerCount', 'Count', 'count')) || null })).filter(x => x.token)
-        : list.map(it => normalizeSearchItem(pick(it, 'Content', 'content', 'Target', 'target') || it, 'favorite')),
-      paging: { isEnd: Boolean(pick(paging, 'IsEnd', 'isEnd', 'is_end')), nextOffset: Number(pick(paging, 'NextOffset', 'nextOffset', 'next_offset')) || null },
+        ? list.map(it => ({
+            token: String(pick(it, 'FavlistUrlToken', 'favlistUrlToken', 'favlist_url_token', 'UrlToken', 'urlToken', 'url_token', 'Id', 'id') || ''),
+            title: clip(stripTags(pick(it, 'Title', 'title', 'Name', 'name') || '未命名收藏夹'), 120),
+            count: Number(pick(it, 'ItemCount', 'itemCount', 'AnswerCount', 'answerCount', 'TotalCount', 'totalCount', 'Count', 'count')) || null
+          })).filter(x => x.token)
+        : list.map(it => normalizeSearchItem(pick(it, 'Content', 'content', 'Target', 'target') || it, 'favorite')).map(it => {
+            if (it.title && !['www.zhihu.com', 'zhihu.com', 'zhuanlan.zhihu.com'].includes(it.title)) return it;
+            return { ...it, title: it.summary ? clip(it.summary.replace(/\s+/g, ' '), 32) + (it.summary.length > 32 ? '…' : '') : (it.author ? it.author + ' 的回答' : '知乎收藏内容') };
+          }),
+      paging: { isEnd: rawIsEnd !== undefined ? Boolean(rawIsEnd) : !hasNext, nextOffset: hasNext ? String(rawNext) : null },
       retrievedAt: r.retrievedAt, notice: '来自知乎开放平台的收藏内容摘要，不是全文。'
     }, corsHeaders(req));
   }
@@ -1455,38 +1480,72 @@ async function handleApi(req, res, url) {
   throw new ApiError(404, 'NOT_FOUND', '没有这个接口：' + route);
 }
 
-// OAuth（可选）：官方凭证发放后填入环境变量即可启用
+// 知乎 OAuth 2.0（参照官方规范 https://developer.zhihu.com/docs?key=zhihu_oauth_integrated）
 async function handleAuth(req, res, url) {
-  if (!oauthConfigured()) return send(res, 501, { error: { code: 'ZHIHU_OAUTH_NOT_CONFIGURED', message: '服务器未配置知乎 OAuth。' } });
+  const secure = (req.headers['x-forwarded-proto'] || '').includes('https') || req.socket.encrypted;
+  if (url.pathname === '/auth/zhihu/logout') {
+    const sid = parseCookies(req).zg_sid;
+    if (sid) sessions.delete(sid);
+    res.writeHead(302, { Location: '/', 'Set-Cookie': `zg_sid=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${secure ? '; Secure' : ''}`, 'Cache-Control': 'no-store' });
+    return res.end();
+  }
+  if (!oauthConfigured()) return send(res, 501, { error: { code: 'ZHIHU_OAUTH_NOT_CONFIGURED', message: '服务器未配置知乎 OAuth（ZHIHU_OAUTH_APP_ID / ZHIHU_OAUTH_APP_KEY）。' } });
   if (url.pathname === '/auth/zhihu/start') {
     const state = crypto.randomBytes(16).toString('hex');
+    if (oauthStates.size >= 2000) capMap(oauthStates, 1999);
     oauthStates.set(state, { expiresAt: Date.now() + 10 * 60 * 1000 });
     const target = new URL(CONFIG.oauthAuthorizeUrl);
-    target.searchParams.set('response_type', 'code');
-    target.searchParams.set('client_id', CONFIG.oauthAppId);
     target.searchParams.set('redirect_uri', CONFIG.oauthRedirectUri);
+    target.searchParams.set('app_id', CONFIG.oauthAppId);
+    target.searchParams.set('response_type', 'code');
     target.searchParams.set('state', state);
     if (CONFIG.oauthScope) target.searchParams.set('scope', CONFIG.oauthScope);
-    res.writeHead(302, { Location: target.href, 'Cache-Control': 'no-store' });
+    res.writeHead(302, {
+      Location: target.href,
+      'Set-Cookie': `zg_oauth_state=${state}; HttpOnly; SameSite=Lax; Path=/auth/zhihu; Max-Age=600${secure ? '; Secure' : ''}`,
+      'Cache-Control': 'no-store'
+    });
     return res.end();
   }
   if (url.pathname === '/auth/zhihu/callback') {
-    const state = url.searchParams.get('state') || '', code = url.searchParams.get('code') || '';
-    const okState = oauthStates.get(state);
-    oauthStates.delete(state);
-    const back = (hash) => { res.writeHead(302, { Location: '/' + hash, 'Cache-Control': 'no-store' }); res.end(); };
-    if (!okState || okState.expiresAt < Date.now() || !code) return back('#zhihu-folder-auth-failed');
+    const cookies = parseCookies(req);
+    const qState = (url.searchParams.get('state') || '').trim();
+    const cState = (cookies.zg_oauth_state || '').trim();
+    const code = (url.searchParams.get('authorization_code') || url.searchParams.get('code') || url.searchParams.get('auth_code') || '').trim();
+    const clearState = `zg_oauth_state=; HttpOnly; SameSite=Lax; Path=/auth/zhihu; Max-Age=0${secure ? '; Secure' : ''}`;
+    // 兼顾安全与平台兼容：带回 state 时核验服务端记录（且若带 cookie 也须一致）；若授权端仅回传 authorization_code 而省略 state，则核验同源 HttpOnly state cookie
+    const matched = qState ? ((!cState || cState === qState) ? oauthStates.get(qState) : null) : (cState ? oauthStates.get(cState) : null);
+    if (qState) oauthStates.delete(qState);
+    if (cState) oauthStates.delete(cState);
+    const back = hash => {
+      const hdrs = { Location: '/' + hash, 'Cache-Control': 'no-store' };
+      if (cState) hdrs['Set-Cookie'] = clearState;
+      res.writeHead(302, hdrs);
+      res.end();
+    };
+    if (!matched || matched.expiresAt < Date.now() || !code || url.searchParams.get('error')) return back('#zhihu-folder-auth-failed');
     try {
-      const body = new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri: CONFIG.oauthRedirectUri, client_id: CONFIG.oauthAppId, client_secret: CONFIG.oauthAppKey });
+      const body = new URLSearchParams({
+        app_id: CONFIG.oauthAppId,
+        app_key: CONFIG.oauthAppKey,
+        grant_type: 'authorization_code',
+        redirect_uri: CONFIG.oauthRedirectUri,
+        code
+      });
       const r = await fetchWithTimeout(CONFIG.oauthTokenUrl, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body, redirect: 'error' }, 15000);
       const json = await r.json().catch(() => ({}));
-      const accessToken = json.access_token || json.AccessToken || json.Data?.AccessToken || json.data?.access_token;
+      const accessToken = text(json.access_token || json.AccessToken || json.Data?.access_token || json.Data?.AccessToken || json.data?.access_token).trim();
       if (!r.ok || !accessToken) return back('#zhihu-folder-auth-failed');
       const sid = crypto.randomBytes(24).toString('base64url');
-      const ttl = Math.min(Number(json.expires_in || json.ExpiresIn || 7200), 7 * 24 * 3600) * 1000;
+      const ttl = Math.max(60, Math.min(Number(json.expires_in || json.ExpiresIn || json.Data?.expires_in || 3600) || 3600, 7 * 24 * 3600)) * 1000;
+      if (sessions.size >= 5000) capMap(sessions, 4999);
       sessions.set(sid, { zhihuToken: accessToken, expiresAt: Date.now() + ttl });
-      const secure = (req.headers['x-forwarded-proto'] || '').includes('https') || req.socket.encrypted;
-      res.writeHead(302, { Location: '/#zhihu-folder', 'Set-Cookie': `zg_sid=${sid}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${Math.floor(ttl / 1000)}${secure ? '; Secure' : ''}`, 'Cache-Control': 'no-store' });
+      const sidCookie = `zg_sid=${sid}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${Math.floor(ttl / 1000)}${secure ? '; Secure' : ''}`;
+      res.writeHead(302, {
+        Location: '/#zhihu-folder',
+        'Set-Cookie': cState ? [clearState, sidCookie] : sidCookie,
+        'Cache-Control': 'no-store'
+      });
       return res.end();
     } catch { return back('#zhihu-folder-auth-failed'); }
   }

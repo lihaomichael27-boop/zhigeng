@@ -41,7 +41,7 @@ def wait_port(port):
 async def main():
     env = {**os.environ, 'PORT': str(APP_PORT), 'HOST': '127.0.0.1', 'ZHIHU_API_BASE': f'http://127.0.0.1:{MOCK_PORT}', 'ZHIHU_ACCESS_SECRET': 'test-secret',
            'LLM_BASE_URL': f'http://127.0.0.1:{MOCK_PORT}', 'LLM_API_KEY': 'test-key', 'LLM_MODEL': 'deepseek-flash', 'LLM_PROVIDER_NAME': '测试模型',
-           'ZHIHU_MIN_INTERVAL_MS': '40', 'ZHIHU_FAVORITES_LISTS_PATH': '/api/v1/user/favorites/lists', 'ZHIHU_FAVORITES_ITEMS_PATH': '/api/v1/user/favorites/items'}
+           'ZHIHU_MIN_INTERVAL_MS': '40'}
     mock = subprocess.Popen(['node', os.path.join(ROOT, 'tests', 'mock-upstream.js'), str(MOCK_PORT)], stdout=subprocess.DEVNULL)
     app = subprocess.Popen(['node', os.path.join(ROOT, 'server.js')], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     try:
@@ -191,41 +191,45 @@ async def main():
             budget_app.terminate()
 
         # AI Works 部署包：去掉环境变量读取，配置来自 zhigeng.config.json
-        import tempfile, re as _re
-        with tempfile.TemporaryDirectory() as tmpd:
-            dep = os.path.join(tmpd, 'aiworks')
-            dep_zip = os.path.join(tmpd, 'aiworks.zip')
-            subprocess.run(['python3', os.path.join(ROOT, 'scripts', 'build_aiworks.py'), ROOT, dep, '--zip', dep_zip], check=True, stdout=subprocess.DEVNULL)
-            chk = subprocess.run(['python3', os.path.join(ROOT, 'scripts', 'check_aiworks.py'), dep_zip], capture_output=True, text=True)
-            check('AI Works 上传包通过仿平台检查（官方 Schema、确定性描述、源码规则、单一根目录）', chk.returncode == 0, chk.stdout + chk.stderr)
-            plan = json.load(open(os.path.join(dep, '_tmp', 'deploy-plan.json'), encoding='utf-8'))
-            backend_desc = json.load(open(os.path.join(dep, '_tmp', 'backend.deploy.json'), encoding='utf-8'))
-            check('部署计划为根目录 Node HTTP 服务、无 error 级发现', plan['ProjectType'] == 'backend-http' and plan['Status'] == 'review-required' and not [f for f in plan['Findings'] if f['Severity'] == 'error'], plan['Findings'])
-            check('远端构建步骤从 npm ci 开始、以部署 HTTP 云函数结束', [s['Command'] for s in backend_desc['CustomSteps']][0] == 'npm ci' and '--httpFn' in backend_desc['CustomSteps'][-1]['Command'], backend_desc['CustomSteps'])
-            boot = os.path.join(dep, 'scf_bootstrap')
-            check('scf_bootstrap 为 0755、导出 PORT=9000 后执行 npm run start', (os.stat(boot).st_mode & 0o777) == 0o755 and open(boot, encoding='utf-8').read().endswith('export PORT=9000\nexport HOST=0.0.0.0\nexport HOSTNAME=0.0.0.0\nexport NITRO_HOST=0.0.0.0\nexport NITRO_PORT=9000\nexec npm run start\n'))
-            with zipfile.ZipFile(dep_zip) as zf:
-                zip_names = sorted(zf.namelist())
-            check('上传包只有一个根目录且带 _tmp/backend.deploy.json', {n.split('/', 1)[0] for n in zip_names} == {'aiworks'} and 'aiworks/_tmp/backend.deploy.json' in zip_names, zip_names)
-            dep_src = open(os.path.join(dep, 'server.js'), encoding='utf-8').read()
-            env_names = set(_re.findall(r'process\.env\.([A-Za-z_][A-Za-z0-9_]*)', dep_src))
-            check('部署版 server.js 只读取 PORT / HOST 两个环境变量', env_names <= {'PORT', 'HOST'} and 'process.env[' not in dep_src and 'Object.assign(readDotEnv' not in dep_src, env_names)
-            cfg_path = os.path.join(dep, 'zhigeng.config.json')
-            cfg = json.load(open(cfg_path, encoding='utf-8'))
-            check('部署包里的配置模板不含任何密钥', cfg['LLM_API_KEY'] == '' and cfg['ZHIHU_ACCESS_SECRET'] == '' and cfg['DEPLOY_TARGET'] == 'aiworks', cfg)
-            cfg.update({'LLM_API_KEY': 'test-key', 'LLM_BASE_URL': f'http://127.0.0.1:{MOCK_PORT}', 'LLM_MODEL': 'deepseek-flash', 'ZHIHU_ACCESS_SECRET': 'test-secret', 'ZHIHU_API_BASE': f'http://127.0.0.1:{MOCK_PORT}', 'DAILY_MODEL_LIMIT': 50})
-            json.dump(cfg, open(cfg_path, 'w', encoding='utf-8'), ensure_ascii=False)
-            dep_env = {'PATH': os.environ.get('PATH', ''), 'PORT': str(APP_PORT + 3)}
-            dep_app = subprocess.Popen(['node', os.path.join(dep, 'server.js')], env=dep_env, cwd=dep, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-            try:
-                dep_app.stdout.readline()
-                B3 = f'http://127.0.0.1:{APP_PORT + 3}'
-                st, dsv = http('GET', '/api/status', base=B3)
-                check('部署版只靠 zhigeng.config.json 就能接上模型与知乎开放平台', st == 200 and dsv['modelConfigured'] and dsv['zhihuConfigured'] and dsv['deployTarget'] == 'serverless' and dsv['budget']['daily']['model']['limit'] == 50, dsv)
-                st, dorg = http('POST', '/api/analyze/organize', {'materials': mats, 'goal': '部署版逐步分析'}, base=B3)
-                check('部署版逐步分析可以跑通', st == 200 and dorg['stage1']['topics'], dorg if st != 200 else '')
-            finally:
-                dep_app.terminate()
+        # scripts/ 是 AI Works 打包工具，只在部分本机文件夹里有，不在 GitHub 仓库里；没有时跳过这一组检查
+        if not os.path.exists(os.path.join(ROOT, 'scripts', 'build_aiworks.py')):
+            print('SKIP AI Works 部署包检查（没有 scripts/build_aiworks.py）')
+        else:
+            import tempfile, re as _re
+            with tempfile.TemporaryDirectory() as tmpd:
+                dep = os.path.join(tmpd, 'aiworks')
+                dep_zip = os.path.join(tmpd, 'aiworks.zip')
+                subprocess.run(['python3', os.path.join(ROOT, 'scripts', 'build_aiworks.py'), ROOT, dep, '--zip', dep_zip], check=True, stdout=subprocess.DEVNULL)
+                chk = subprocess.run(['python3', os.path.join(ROOT, 'scripts', 'check_aiworks.py'), dep_zip], capture_output=True, text=True)
+                check('AI Works 上传包通过仿平台检查（官方 Schema、确定性描述、源码规则、单一根目录）', chk.returncode == 0, chk.stdout + chk.stderr)
+                plan = json.load(open(os.path.join(dep, '_tmp', 'deploy-plan.json'), encoding='utf-8'))
+                backend_desc = json.load(open(os.path.join(dep, '_tmp', 'backend.deploy.json'), encoding='utf-8'))
+                check('部署计划为根目录 Node HTTP 服务、无 error 级发现', plan['ProjectType'] == 'backend-http' and plan['Status'] == 'review-required' and not [f for f in plan['Findings'] if f['Severity'] == 'error'], plan['Findings'])
+                check('远端构建步骤从 npm ci 开始、以部署 HTTP 云函数结束', [s['Command'] for s in backend_desc['CustomSteps']][0] == 'npm ci' and '--httpFn' in backend_desc['CustomSteps'][-1]['Command'], backend_desc['CustomSteps'])
+                boot = os.path.join(dep, 'scf_bootstrap')
+                check('scf_bootstrap 为 0755、导出 PORT=9000 后执行 npm run start', (os.stat(boot).st_mode & 0o777) == 0o755 and open(boot, encoding='utf-8').read().endswith('export PORT=9000\nexport HOST=0.0.0.0\nexport HOSTNAME=0.0.0.0\nexport NITRO_HOST=0.0.0.0\nexport NITRO_PORT=9000\nexec npm run start\n'))
+                with zipfile.ZipFile(dep_zip) as zf:
+                    zip_names = sorted(zf.namelist())
+                check('上传包只有一个根目录且带 _tmp/backend.deploy.json', {n.split('/', 1)[0] for n in zip_names} == {'aiworks'} and 'aiworks/_tmp/backend.deploy.json' in zip_names, zip_names)
+                dep_src = open(os.path.join(dep, 'server.js'), encoding='utf-8').read()
+                env_names = set(_re.findall(r'process\.env\.([A-Za-z_][A-Za-z0-9_]*)', dep_src))
+                check('部署版 server.js 只读取 PORT / HOST 两个环境变量', env_names <= {'PORT', 'HOST'} and 'process.env[' not in dep_src and 'Object.assign(readDotEnv' not in dep_src, env_names)
+                cfg_path = os.path.join(dep, 'zhigeng.config.json')
+                cfg = json.load(open(cfg_path, encoding='utf-8'))
+                check('部署包里的配置模板不含任何密钥', cfg['LLM_API_KEY'] == '' and cfg['ZHIHU_ACCESS_SECRET'] == '' and cfg['DEPLOY_TARGET'] == 'aiworks', cfg)
+                cfg.update({'LLM_API_KEY': 'test-key', 'LLM_BASE_URL': f'http://127.0.0.1:{MOCK_PORT}', 'LLM_MODEL': 'deepseek-flash', 'ZHIHU_ACCESS_SECRET': 'test-secret', 'ZHIHU_API_BASE': f'http://127.0.0.1:{MOCK_PORT}', 'DAILY_MODEL_LIMIT': 50})
+                json.dump(cfg, open(cfg_path, 'w', encoding='utf-8'), ensure_ascii=False)
+                dep_env = {'PATH': os.environ.get('PATH', ''), 'PORT': str(APP_PORT + 3)}
+                dep_app = subprocess.Popen(['node', os.path.join(dep, 'server.js')], env=dep_env, cwd=dep, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                try:
+                    dep_app.stdout.readline()
+                    B3 = f'http://127.0.0.1:{APP_PORT + 3}'
+                    st, dsv = http('GET', '/api/status', base=B3)
+                    check('部署版只靠 zhigeng.config.json 就能接上模型与知乎开放平台', st == 200 and dsv['modelConfigured'] and dsv['zhihuConfigured'] and dsv['deployTarget'] == 'serverless' and dsv['budget']['daily']['model']['limit'] == 50, dsv)
+                    st, dorg = http('POST', '/api/analyze/organize', {'materials': mats, 'goal': '部署版逐步分析'}, base=B3)
+                    check('部署版逐步分析可以跑通', st == 200 and dorg['stage1']['topics'], dorg if st != 200 else '')
+                finally:
+                    dep_app.terminate()
 
         # 云空间与分享
         st, space = http('POST', '/api/sync', {})
@@ -237,9 +241,11 @@ async def main():
         st, r = http('GET', '/api/sync', None, {'X-Zhigeng-Token': 'f' * 64})
         check('错误恢复码读不到云空间', st == 404)
 
-        # OAuth：另起一个配置了 OAuth 的服务实例
-        oauth_env = {**env, 'PORT': str(APP_PORT + 1), 'ZHIHU_OAUTH_APP_ID': 'app-id', 'ZHIHU_OAUTH_APP_KEY': 'app-key', 'ZHIHU_OAUTH_REDIRECT_URI': f'http://127.0.0.1:{APP_PORT + 1}/auth/zhihu/callback',
-                     'ZHIHU_OAUTH_AUTHORIZE_URL': f'http://127.0.0.1:{MOCK_PORT}/oauth/authorize', 'ZHIHU_OAUTH_TOKEN_URL': f'http://127.0.0.1:{MOCK_PORT}/oauth/token'}
+        # OAuth：另起一个配置了知乎官方 OAuth 2.0 规范的服务实例
+        oauth_env = {**env, 'PORT': str(APP_PORT + 1), 'ZHIHU_OAUTH_APP_ID': 'app-id', 'ZHIHU_OAUTH_APP_KEY': 'app-key',
+                     'ZHIHU_OAUTH_REDIRECT_URI': f'http://127.0.0.1:{APP_PORT + 1}/auth/zhihu/callback',
+                     'ZHIHU_OAUTH_AUTHORIZE_URL': f'http://127.0.0.1:{MOCK_PORT}/authorize',
+                     'ZHIHU_OAUTH_TOKEN_URL': f'http://127.0.0.1:{MOCK_PORT}/access_token'}
         oauth_app = subprocess.Popen(['node', os.path.join(ROOT, 'server.js')], env=oauth_env, stdout=subprocess.DEVNULL)
         try:
             for _ in range(100):
@@ -248,25 +254,47 @@ async def main():
             class NoRedirect(urllib.request.HTTPRedirectHandler):
                 def redirect_request(self, *a, **k): return None
             opener = urllib.request.build_opener(NoRedirect)
-            def raw(path, cookie=''):
-                req = urllib.request.Request(f'http://127.0.0.1:{APP_PORT + 1}' + path, headers={'Cookie': cookie} if cookie else {})
-                try: r = opener.open(req, timeout=10); return r.status, dict(r.headers), r.read()
-                except urllib.error.HTTPError as e: return e.code, dict(e.headers), e.read()
+            def raw(path, cookie='', method='GET'):
+                hdrs = {'Cookie': cookie} if cookie else {}
+                data = b'{}' if method == 'POST' else None
+                if data: hdrs['Content-Type'] = 'application/json'
+                req = urllib.request.Request(f'http://127.0.0.1:{APP_PORT + 1}' + path, data=data, method=method, headers=hdrs)
+                def hd(m):
+                    # 同名响应头（比如两个 Set-Cookie）不能直接 dict()，否则只剩第一个；这里把 zg_sid 排在前面，其余用换行拼接
+                    d = dict(m); sc = m.get_all('Set-Cookie') or []
+                    if sc: d['Set-Cookie'] = '\n'.join(sorted(sc, key=lambda c: not c.startswith('zg_sid=')))
+                    return d
+                try: r = opener.open(req, timeout=10); return r.status, hd(r.headers), r.read()
+                except urllib.error.HTTPError as e: return e.code, hd(e.headers), e.read()
             st, hdr, _ = raw('/auth/zhihu/start')
             loc = urllib.parse.urlparse(hdr.get('Location', ''))
             qs = urllib.parse.parse_qs(loc.query)
-            check('OAuth 起点带 state 与 client_id 跳转授权页', st == 302 and qs.get('client_id') == ['app-id'] and qs.get('state'), hdr.get('Location'))
-            st, hdr, _ = raw('/auth/zhihu/callback?state=forged&code=good-code')
+            state_cookie = (hdr.get('Set-Cookie') or '').split(';')[0]
+            check('OAuth 起点带 state、app_id 与同源 state Cookie 跳转授权页', st == 302 and qs.get('app_id') == ['app-id'] and qs.get('response_type') == ['code'] and qs.get('state') and state_cookie.startswith('zg_oauth_state='), hdr)
+            st, hdr, _ = raw('/auth/zhihu/callback?state=forged&authorization_code=good-code')
             check('伪造 state 的回调被拒绝', st == 302 and hdr.get('Location', '').endswith('#zhihu-folder-auth-failed'), hdr.get('Location'))
-            st, hdr, _ = raw('/auth/zhihu/callback?state=' + qs['state'][0] + '&code=good-code')
+            st, hdr, _ = raw('/auth/zhihu/callback?authorization_code=good-code', state_cookie)
             cookie = (hdr.get('Set-Cookie') or '').split(';')[0]
-            check('授权成功后写入 HttpOnly 会话并回到收藏夹导入', st == 302 and hdr.get('Location', '').endswith('#zhihu-folder') and cookie.startswith('zg_sid=') and 'HttpOnly' in (hdr.get('Set-Cookie') or ''), hdr)
+            check('官方回调仅带 authorization_code 时凭 state Cookie 换取令牌并写入 HttpOnly 会话', st == 302 and hdr.get('Location', '').endswith('#zhihu-folder') and cookie.startswith('zg_sid=') and 'HttpOnly' in (hdr.get('Set-Cookie') or ''), hdr)
+            st, hdr2, _ = raw('/auth/zhihu/start')
+            qs2 = urllib.parse.parse_qs(urllib.parse.urlparse(hdr2.get('Location', '')).query)
+            st2, hdr3, _ = raw('/auth/zhihu/callback?state=' + qs2['state'][0] + '&code=good-code')
+            check('回调同时带 state 与 code 时也能正常完成授权', st2 == 302 and hdr3.get('Location', '').endswith('#zhihu-folder'), hdr3)
+            _, _, st_anon = raw('/api/status')
+            _, _, st_auth = raw('/api/status', cookie)
+            check('status 接口如实报告当前会话的知乎授权状态（zhihuAuthorized）', json.loads(st_anon).get('zhihuAuthorized') is False and json.loads(st_auth).get('zhihuAuthorized') is True)
             st, _, body = raw('/api/zhihu/favorites/lists')
             check('未授权时读取收藏夹要求先连接知乎账号', st == 401 and b'ZHIHU_OAUTH_REQUIRED' in body, body[:200])
             st, _, body = raw('/api/zhihu/favorites/lists', cookie)
-            check('授权后用用户令牌读取收藏夹', st == 200 and 'Python' in body.decode(), body[:200])
-            fav_calls = [l for l in json.loads(urllib.request.urlopen(f'http://127.0.0.1:{MOCK_PORT}/__log').read()) if l['path'] == '/api/v1/user/favorites/lists']
-            check('收藏夹请求使用的是用户的 OAuth 令牌', fav_calls and fav_calls[-1]['auth'] == 'Bearer user-token-1', fav_calls[-1:] )
+            check('授权后读取知乎收藏夹列表（/api/v1/user/favlists）', st == 200 and 'Python' in body.decode(), body[:200])
+            st, _, body_items = raw('/api/zhihu/favorites/items?token=fav-python', cookie)
+            st_rec, _, body_rec = raw('/api/zhihu/favorites/recent', cookie)
+            check('授权后读取收藏夹条目与近期收藏（FavlistUrlToken + collections）', st == 200 and 'pandas 2.0' in body_items.decode() and st_rec == 200 and 'pandas 2.0' in body_rec.decode())
+            fav_calls = [l for l in json.loads(urllib.request.urlopen(f'http://127.0.0.1:{MOCK_PORT}/__log').read()) if l['path'] == '/api/v1/user/favlists']
+            check('收藏夹请求同时携带 Bearer Access Secret 与 X-OAuth-Token', fav_calls and fav_calls[-1]['auth'] == 'Bearer test-secret' and fav_calls[-1]['oauthToken'] == 'user-token-1', fav_calls[-1:])
+            st_out, _, body_out = raw('/api/zhihu/logout', cookie, method='POST')
+            st_after, _, _ = raw('/api/zhihu/favorites/lists', cookie)
+            check('退出知乎授权后会话立即失效', st_out == 200 and json.loads(body_out).get('zhihuAuthorized') is False and st_after == 401)
         finally:
             oauth_app.terminate()
 
@@ -284,9 +312,10 @@ async def main():
 
             # 知乎收藏夹导入（Access Secret 模式）
             fav = page.locator('[data-zg="native-folder"]')
-            check('配置收藏夹接口后首页出现「从知乎收藏夹导入」', await fav.count() == 1)
+            check('配置收藏夹接口后首页出现「从知乎收藏夹导入」', await fav.count() == 1 and await page.locator('[data-zg="zf-open"]').count() == 1)
             await fav.click()
             await page.wait_for_selector('dialog[open] [data-zg="zf-folder"]', timeout=5000)
+            check('收藏夹弹窗同时提供「近期收藏」与各收藏夹入口', await page.locator('dialog[open] [data-zg="zf-recent"]').count() == 1)
             await page.click('dialog[open] [data-zg="zf-folder"] >> nth=0')
             await page.wait_for_selector('dialog[open] [data-zf-pick]', timeout=5000)
             await page.click('dialog[open] [data-zg="zf-import"]')

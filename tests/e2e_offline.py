@@ -28,6 +28,7 @@ async def main():
 
         chip = await page.locator('.zg-lib-status .zg-status-chip').inner_text()
         check('首页显示离线演示模式状态', '离线演示模式' in chip, chip)
+        check('离线模式下不显示在线知乎账号授权入口', await page.locator('[data-zg="zf-connect"], .zg-zf-pill').count() == 0)
         check('新用户首页不再出现结论库升级引导', await page.locator('.zg-node-banner').count() == 0)
 
         # 0) 收藏夹首页（v52）
