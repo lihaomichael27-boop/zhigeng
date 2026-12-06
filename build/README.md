@@ -31,6 +31,7 @@
 | `v63_mode.py` | v63 开场选择页、示例模式（预置收藏夹与知识节点）、顶部模式切换 |
 | `v64_resultpdf.py` | v64 结果页照样板 J（PDF 版）：步骤 → 风险提示卡 → 核对后需要更正卡 → 追问 |
 | `v65_hotanswers.py` | v65 知乎高赞回答：同一问题下的回答（或按标题搜索）按赞同数排序，可收藏或补进知识节点 |
+| `v66_guide.py` | v66 使用教程页重写 + 按任务走的新手指引（我的知乎、示例模式各一套） |
 | `data/study-2026-11-29.json` | 示例收藏夹的数据，`v52_library.py` 生成时读取 |
 
 ## 怎么生成
@@ -42,7 +43,7 @@ python3 build/build_html.py              # 生成到 build/dist/index.html，先
 python3 build/build_html.py index.html   # 直接覆盖根目录的 index.html
 ```
 
-**核对**：不做任何改动直接生成，结果应该和现在仓库根目录的 `index.html` 一字不差（v65 时 SHA-256 开头 `2179cfdc`；合并了新层之后以最新一次生成为准）。
+**核对**：不做任何改动直接生成，结果应该和现在仓库根目录的 `index.html` 一字不差（v66 时 SHA-256 开头 `157e7124`；合并了新层之后以最新一次生成为准）。
 Mac 上可以用 `shasum -a 256 build/dist/index.html` 查看。
 
 ## 怎么改

@@ -396,6 +396,9 @@ s = v64_resultpdf.apply(s)
 # v65：同一问题下的高赞回答（知识节点卡和结果页的知识节点条；去掉这两行即可撤回）
 import v65_hotanswers
 s = v65_hotanswers.apply(s)
+# v66：使用教程页重写 + 示例模式的新手指引（带「试一试」小任务；去掉这两行即可撤回）
+import v66_guide
+s = v66_guide.apply(s)
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)

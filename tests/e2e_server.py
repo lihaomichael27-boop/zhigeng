@@ -302,7 +302,7 @@ async def main():
         async with async_playwright() as p:
             browser = await p.chromium.launch(executable_path=CHROME, headless=True, args=['--no-sandbox'])
             page = await browser.new_page(viewport={'width': 1280, 'height': 900})
-            await page.add_init_script("try{localStorage.getItem('zhigeng-mode-v1')||localStorage.setItem('zhigeng-mode-v1','own')}catch(e){}")  # 已选过「我的知乎」，不弹开场选择页
+            await page.add_init_script("try{localStorage.getItem('zhigeng-mode-v1')||localStorage.setItem('zhigeng-mode-v1','own');localStorage.setItem('zhigeng-tour-own-v1','done')}catch(e){}")  # 已选过「我的知乎」，不弹开场选择页
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
@@ -516,7 +516,7 @@ async def main():
 
             # 服务器刚醒或网络慢：第一次探测超过 8 秒没回应时先显示「正在连接」，随后自动连上，不再直接降成离线演示模式
             slow = await browser.new_page()
-            await slow.add_init_script("try{localStorage.getItem('zhigeng-mode-v1')||localStorage.setItem('zhigeng-mode-v1','own')}catch(e){}")  # 已选过「我的知乎」，不弹开场选择页
+            await slow.add_init_script("try{localStorage.getItem('zhigeng-mode-v1')||localStorage.setItem('zhigeng-mode-v1','own');localStorage.setItem('zhigeng-tour-own-v1','done')}catch(e){}")  # 已选过「我的知乎」，不弹开场选择页
             hits = {'n': 0}
             async def slow_status(route):
                 hits['n'] += 1
@@ -538,6 +538,44 @@ async def main():
                 late_label = await slow.locator('.zg-lib-status .zg-status-chip').inner_text()
             check('第一次探测超时后自动重试并连上服务器', '已连接' in late_label and hits['n'] >= 2, f'{late_label} / {hits["n"]} 次')
             await slow.close()
+
+            # 新手指引（v66）：「我的知乎」那套跟着第一次整理核查的真实步骤走，做完一步自动提示下一步
+            tctx = await browser.new_context(viewport={'width': 1280, 'height': 900}, extra_http_headers={'X-Forwarded-For': '10.66.0.1'})  # 前面的测试已用掉本机的整理频率额度，这里换一个来源地址
+            tour = await tctx.new_page()
+            await tour.goto(BASE + '/')
+            await tour.wait_for_timeout(1500)
+            await tour.click('.zg-ob-opt[data-ob="own"]')
+            await tour.click('.zg-ob-go')
+            await tour.wait_for_timeout(1200)
+            t1 = await tour.locator('.zg-tour').inner_text()
+            await tour.fill('#zg-lib-input', 'https://www.zhihu.com/question/600000010/answer/600000011')
+            await tour.wait_for_timeout(1900)
+            t2 = await tour.locator('.zg-tour').inner_text()
+            check('指引第 1 步粘贴链接，做完自动到第 2 步「收藏并整理核查」', '先放进一篇知乎收藏' in t1 and '第 2 步' in t2 and '收藏并整理核查' in t2, t2[:60])
+            await tour.click('#zg-lib-run')
+            await tour.wait_for_selector('dialog[open] [data-zs-pick]', timeout=15000)
+            await tour.click('dialog[open] [data-zg="zhihu-search-add"]')
+            await tour.wait_for_timeout(2200)
+            t3 = await tour.locator('.zg-tour').inner_text()
+            check('进入整理页后指引到第 3 步：点「分析、整理并核查」', '第 3 步' in t3 and '分析、整理并核查' in t3, t3[:60])
+            await tour.click('[data-zg="analyze"]')
+            await tour.wait_for_selector('[data-zg="confirm-analysis"]', timeout=30000)
+            await tour.wait_for_timeout(1700)
+            t4 = await tour.locator('.zg-tour').inner_text()
+            ring_on_confirm = await tour.evaluate("(()=>{const a=document.querySelector('.zg-tour-ring').getBoundingClientRect(),b=document.querySelector('[data-zg=\"confirm-analysis\"]').getBoundingClientRect();return !document.querySelector('.zg-tour-ring').hidden&&a.left<=b.left&&a.right>=b.right&&a.top<=b.top+1&&a.bottom>=b.bottom-1;})()")
+            check('开始整理后到第 4 步，结果草稿出来时描边落在「确认保存笔记」上', '第 4 步' in t4 and '确认保存笔记' in t4 and ring_on_confirm, t4[:60])
+            await tour.click('[data-zg="confirm-analysis"]')
+            await tour.wait_for_timeout(2200)
+            t5 = await tour.locator('.zg-tour').inner_text()
+            check('保存后自动到第 5 步「看核查结果」', tour.url.split('#')[1].startswith('note=') and '第 5 步' in t5 and '看核查结果' in t5, t5[:60])
+            await tour.click('main [data-zg="j-think"] >> nth=0')
+            await tour.wait_for_timeout(500)
+            check('点开核查细节后打勾', await tour.locator('.zg-tour-task.is-done').count() == 1)
+            await tour.click('.zg-tour [data-tour="next"]')
+            await tour.wait_for_timeout(600)
+            t6 = await tour.locator('.zg-tour').inner_text()
+            check('最后一步列出接下来可以做什么：提醒作者、高赞回答、知识节点', '最后一步' in t6 and '写评论提醒作者' in t6 and '知乎高赞回答' in t6 and '知识节点' in t6, t6[:80])
+            await tctx.close()
             await browser.close()
     finally:
         app.terminate(); mock.terminate()

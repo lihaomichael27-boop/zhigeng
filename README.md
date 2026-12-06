@@ -147,8 +147,8 @@ PORT=8787 HOST=127.0.0.1 node server.js   # 只允许本机访问；不设 PORT 
 
 ```bash
 pip install playwright          # 需要本机 Chrome/Chromium，可用 CHROME_PATH 指定
-python3 tests/e2e_offline.py index.html   # 离线演示模式全流程（102 项）
-python3 tests/e2e_server.py               # 启动上游替身 + server.js，跑在线全流程与部署包检查（101 项；没有 scripts/ 时 92 项）
+python3 tests/e2e_offline.py index.html   # 离线演示模式全流程（127 项）
+python3 tests/e2e_server.py               # 启动上游替身 + server.js，跑在线全流程与部署包检查（107 项；没有 scripts/ 时 98 项）
 node tests/json-repair.test.js             # 模型返回格式有误时的 JSON 修补（9 项）
 ```
 
