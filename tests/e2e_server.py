@@ -302,6 +302,7 @@ async def main():
         async with async_playwright() as p:
             browser = await p.chromium.launch(executable_path=CHROME, headless=True, args=['--no-sandbox'])
             page = await browser.new_page(viewport={'width': 1280, 'height': 900})
+            await page.add_init_script("try{localStorage.getItem('zhigeng-mode-v1')||localStorage.setItem('zhigeng-mode-v1','own')}catch(e){}")  # 已选过「我的知乎」，不弹开场选择页
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
@@ -490,6 +491,7 @@ async def main():
 
             # 服务器刚醒或网络慢：第一次探测超过 8 秒没回应时先显示「正在连接」，随后自动连上，不再直接降成离线演示模式
             slow = await browser.new_page()
+            await slow.add_init_script("try{localStorage.getItem('zhigeng-mode-v1')||localStorage.setItem('zhigeng-mode-v1','own')}catch(e){}")  # 已选过「我的知乎」，不弹开场选择页
             hits = {'n': 0}
             async def slow_status(route):
                 hits['n'] += 1

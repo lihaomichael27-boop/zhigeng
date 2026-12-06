@@ -131,6 +131,8 @@ PORT=8787 HOST=127.0.0.1 node server.js   # 只允许本机访问；不设 PORT 
 
 只讲一条主线：从知乎来，核查完，再回到知乎。
 
+路演前：第一次打开网站会先出现开场选择页，选「以示例模式开始」就有预先整理好的 7 个收藏夹、核查结果和知识节点，不用登录，也不会动到自己的数据。顶部「我的知乎 / 示例模式」随时切换；示例点乱了，点切换按钮旁边的 ↺ 恢复初始示例。想在台上展示开场选择页本身，在地址后面加 `#welcome`。
+
 1. 首页：「收藏的长文，逐句核对后再用。」示例收藏夹里直接看到被划掉的原话和更正（10 秒）
 2. 粘贴一条知乎回答链接 →「收藏并整理核查」→ 开放平台取到这条回答 → 开始整理（15 秒）。也可以从右栏热榜点一个问题
 3. 结果页：先给答案和步骤，每条说法标出「有资料支持 / 与资料不符 / 暂无资料支持」，展开看原句和依据（30 秒）
@@ -145,7 +147,7 @@ PORT=8787 HOST=127.0.0.1 node server.js   # 只允许本机访问；不设 PORT 
 
 ```bash
 pip install playwright          # 需要本机 Chrome/Chromium，可用 CHROME_PATH 指定
-python3 tests/e2e_offline.py index.html   # 离线演示模式全流程（70 项）
+python3 tests/e2e_offline.py index.html   # 离线演示模式全流程（95 项）
 python3 tests/e2e_server.py               # 启动上游替身 + server.js，跑在线全流程与部署包检查（96 项）
 node tests/json-repair.test.js             # 模型返回格式有误时的 JSON 修补（9 项）
 ```

@@ -378,6 +378,18 @@ s = v58_naming.apply(s)
 # v59：补回精简时藏掉的功能（待整理可移除、知识节点卡露出结论与「查看原笔记」）（去掉这两行即可撤回）
 import v59_fix
 s = v59_fix.apply(s)
+# v60：结果页改成样板 J 的结构：需要更正、风险提示（思考过程收起）（去掉这两行即可撤回）
+import v60_resultj
+s = v60_resultj.apply(s)
+# v61：知识节点页改成样板 N 的布局（去掉这两行即可撤回）
+import v61_nodesn
+s = v61_nodesn.apply(s)
+# v62：首页收藏夹封面照样板 O：自定义颜色、文章列表、对应知识节点（去掉这两行即可撤回）
+import v62_cfcard
+s = v62_cfcard.apply(s)
+# v63：开场选择页（示例模式 / 连接自己的知乎）+ 顶部模式切换 + 示例数据（去掉这两行即可撤回）
+import v63_mode
+s = v63_mode.apply(s)
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
