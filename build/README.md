@@ -29,6 +29,7 @@
 | `v61_nodesn.py` | v61 知识节点页照样板 N：一行计数、两列卡片、进阶内容收起 |
 | `v62_cfcard.py` | v62 首页封面卡片：自定义颜色、文章列表、对应的知识节点状态 |
 | `v63_mode.py` | v63 开场选择页、示例模式（预置收藏夹与知识节点）、顶部模式切换 |
+| `v64_resultpdf.py` | v64 结果页照样板 J（PDF 版）：步骤 → 风险提示卡 → 核对后需要更正卡 → 追问 |
 | `data/study-2026-11-29.json` | 示例收藏夹的数据，`v52_library.py` 生成时读取 |
 
 ## 怎么生成
@@ -40,7 +41,7 @@ python3 build/build_html.py              # 生成到 build/dist/index.html，先
 python3 build/build_html.py index.html   # 直接覆盖根目录的 index.html
 ```
 
-**核对**：不做任何改动直接生成，结果应该和现在仓库根目录的 `index.html` 一字不差（v63 时 SHA-256 开头 `3884987b`；合并了新层之后以最新一次生成为准）。
+**核对**：不做任何改动直接生成，结果应该和现在仓库根目录的 `index.html` 一字不差（v64 时 SHA-256 开头 `42122926`；合并了新层之后以最新一次生成为准）。
 Mac 上可以用 `shasum -a 256 build/dist/index.html` 查看。
 
 ## 怎么改

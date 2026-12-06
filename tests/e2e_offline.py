@@ -1,12 +1,25 @@
-"""离线演示模式端到端测试：直接用 file:// 打开 index.html，走完整条主流程。
+"""离线演示模式端到端测试：不连后端打开 index.html，走完整条主流程。
+
+页面用测试自带的本机静态服务器打开（只发文件，没有 /api，页面和双击打开一样进入离线演示模式）。
+直接用 file:// 打开时，这个测试环境里的 Chrome 刷新后偶尔会丢掉刚写进本地存储的数据，会让「刷新后还在」这类检查时好时坏。
 
 用法：python3 tests/e2e_offline.py /绝对路径/index.html
 需要：pip install playwright，并有 Chrome/Chromium（默认 /usr/bin/google-chrome）。
 """
-import asyncio, os, re, sys
+import asyncio, functools, http.server, os, re, socketserver, sys, threading
 from playwright.async_api import async_playwright
 
 FILE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'index.html'))
+
+
+class _Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+_srv = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(_Quiet, directory=os.path.dirname(FILE)))
+threading.Thread(target=_srv.serve_forever, daemon=True).start()
+URL = 'http://127.0.0.1:%d/%s' % (_srv.server_address[1], os.path.basename(FILE))
 CHROME = os.environ.get('CHROME_PATH', '/usr/bin/google-chrome')
 results = []
 OWN_MODE = "try{localStorage.getItem('zhigeng-mode-v1')||localStorage.setItem('zhigeng-mode-v1','own')}catch(e){}"
@@ -20,12 +33,13 @@ def check(name, ok, detail=''):
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path=CHROME, headless=True, args=['--no-sandbox'])
-        page = await browser.new_page(viewport={'width': 1280, 'height': 900})
-        await page.add_init_script(OWN_MODE)  # 主流程按「已选过我的知乎」走；开场选择页在最后单独测
+        main_ctx = await browser.new_context(viewport={'width': 1280, 'height': 900})
+        await main_ctx.add_init_script(OWN_MODE)  # 主流程按「已选过我的知乎」走；开场选择页在最后单独测
+        page = await main_ctx.new_page()
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
-        await page.goto('file://' + FILE)
+        await page.goto(URL)
         await page.wait_for_timeout(600)
 
         chip = await page.locator('.zg-lib-status .zg-status-chip').inner_text()
@@ -166,7 +180,13 @@ async def main():
         check('离线时卡片总结如实写明本轮未核查', '本轮未核查' in verdict, verdict)
         check('只有一个问题时不再重复显示卡片标题', await page.locator('.zg-question-card.solo').count() == 1)
         check('有答案时原文要点默认收起', await page.locator('details.zg-card-extra:not([open])').count() >= 1)
-        check('离线时未核查的说法收进「风险提示」，思考过程默认收起', await page.locator('.zg-j-risks .zg-j-risk').count() >= 1 and await page.locator('.zg-j-risks details.zg-j-think[open]').count() == 0)
+        check('离线时未核查的说法收进「风险提示」，思考过程默认收起', await page.locator('.zg-j-risks .zg-j-risk').count() >= 1 and await page.locator('.zg-j-risks .zg-j-think:not([hidden])').count() == 0)
+        tog = page.locator('.zg-j-risks [data-zg="j-think"]').first
+        await tog.click()
+        await page.wait_for_timeout(150)
+        think_txt = await page.locator('.zg-j-risks .zg-j-think:not([hidden])').first.inner_text()
+        check('点「查看思考过程」展开：收藏里的说法、查到的资料怎么说、为什么不下结论', '收起思考过程' in await tog.inner_text() and '收藏里的说法' in think_txt and '为什么不下结论' in think_txt, think_txt[:80])
+        await tog.click()
         check('结果页不再有左侧目录栏', await page.locator('.zg-toc').count() == 0)
         check('未读范围提示收成一行小字（不再是大块警告）', await page.locator('.zg-reading-layout ~ .zg-alert, main > .zg-alert').count() == 0 and await page.locator('details.zg-scope-note').count() <= 1)
 
@@ -190,12 +210,22 @@ async def main():
         check('离线追问返回原文相关句', '一次性合并' in turn, turn[:120])
         small = await page.locator('#zg-follow small').inner_text()
         check('追问说明不再写死 DeepSeek', 'DeepSeek' not in small and '离线' in small, small)
+        check('追问区标题照样板：「还有疑问？追问这份整理」', '还有疑问？追问这份整理' in await page.locator('#zg-follow h2').inner_text())
+        chip = page.locator('#zg-follow .zg-follow-chip').first
+        chip_text = await chip.inner_text()
+        await chip.click()
+        check('点推荐问题，填进追问框（不直接发送）', (await page.locator('#zg-follow-question').input_value()) == chip_text and len(chip_text) > 4, chip_text)
+        await page.fill('#zg-follow-question', '')
 
         # 4) 代码沙箱
-        await page.evaluate('''()=>{let el=document.querySelector('[data-zg="execute"]');while(el){if(el.tagName==='DETAILS')el.open=true;el=el.parentElement;}}''')
+        async def reveal_exec():
+            # 「测试这段代码」在收起的「思考过程／核查细节」里：像用户一样先点开
+            await page.evaluate('''()=>{let el=document.querySelector('[data-zg="execute"]');while(el){if(el.tagName==='DETAILS')el.open=true;if(el.hidden){const t=document.querySelector('[aria-controls="'+el.id+'"]');if(t)t.click();else el.hidden=false;}el=el.parentElement;}}''')
+        await reveal_exec()
         exec_btn = page.locator('[data-zg="execute"]').first
         check('教程类原句提供「测试这段代码」', await exec_btn.count() > 0)
         async def run(code, expected=''):
+            await reveal_exec()
             await exec_btn.click()
             await page.wait_for_selector('dialog[open] #zg-run-code')
             await page.fill('#zg-run-code', code)
@@ -264,12 +294,13 @@ async def main():
         await page.wait_for_timeout(200)
         check('可切换到示例模式', '示例模式' in await page.locator('main').inner_text())
         await page.click('[data-zg="toggle-node-demo"] >> nth=0')
+        await page.wait_for_timeout(400)
         await page.reload()
         await page.wait_for_timeout(500)
         check('在知识节点页面刷新后仍显示个人笔记', '用示例体验升级流程' in await page.locator('main').inner_text())
 
         # 7b) 示例：先给答案和步骤，状态一致
-        await page.goto('file://' + FILE + '#example/iphone')
+        await page.goto(URL + '#example/iphone')
         await page.wait_for_timeout(500)
         card = page.locator('.zg-card-body').first
         verdict = await card.locator('.zg-card-verdict').inner_text()
@@ -313,11 +344,15 @@ async def main():
         await bf_ctx.add_init_script(OWN_MODE)
         bf = await bf_ctx.new_page()
         bf.on('pageerror', lambda e: errors.append(str(e)))
-        await bf.goto('file://' + FILE + '#note=n-backflow')
+        await bf.goto(URL + '#note=n-backflow')
         await bf.wait_for_timeout(600)
-        check('与资料不符时，问题卡顶部提供「写评论提醒原作者」', await bf.locator('.zg-topic-heading .zg-backflow [data-zg="author-note"]').count() == 1)
-        check('与资料不符的说法单独放进「需要更正」一栏', await bf.locator('.zg-j-fixes').count() == 1 and await bf.locator('.zg-j-fixes [data-zg="author-note"]').count() >= 1)
-        await bf.click('.zg-backflow [data-zg="author-note"]')
+        banner = await bf.locator('.zg-j-banner').inner_text()
+        check('顶部一行状态提示写明几处需要更正，并能跳到那一栏', '1 处说法和资料对不上' in banner and await bf.locator('.zg-j-banner a[data-zg-scroll="fix-0"]').count() == 1, banner)
+        old_txt = await bf.locator('.zg-j-fix .zg-j-old').inner_text()
+        new_txt = await bf.locator('.zg-j-fix .zg-j-new').inner_text()
+        check('「核对后需要更正」：划掉收藏里的写法，给出核对后应该是', bf_note['live']['checks'][0]['quote'] in old_txt and 'USB-C' in new_txt and await bf.locator('.zg-j-fixes').count() == 1, old_txt + ' / ' + new_txt)
+        check('更正卡带「写评论提醒作者」和依据编号，核查细节默认收起', await bf.locator('.zg-j-fix-foot [data-zg="author-note"]').count() == 1 and await bf.locator('.zg-j-fix-foot .zg-btn.citation').count() >= 1 and await bf.locator('.zg-j-detail[hidden]').count() == 1)
+        await bf.click('.zg-j-fix-foot [data-zg="author-note"]')
         draft = await bf.locator('#zg-backflow-text').input_value()
         href = await bf.locator('[data-zg="backflow-copy-open"]').get_attribute('href')
         check('评论草稿写明原句、现在的说法和依据链接', '原文：「使用Lightning至USB电缆' in draft and '现在：iPhone 15' in draft and 'https://support.apple.com/zh-cn/105099' in draft, draft)
@@ -331,7 +366,7 @@ async def main():
         ob_ctx = await browser.new_context(viewport={'width': 1280, 'height': 900})
         ob = await ob_ctx.new_page()
         ob.on('pageerror', lambda e: errors.append(str(e)))
-        await ob.goto('file://' + FILE)
+        await ob.goto(URL)
         await ob.wait_for_timeout(900)
         check('第一次打开先出现开场选择页：两个选项，没选之前不能继续', await ob.locator('#zg-onboard .zg-ob-opt[role="radio"]').count() == 2 and await ob.locator('#zg-onboard .zg-ob-go').is_disabled())
         check('开场选择页打开时，后面的页面不能点也不能用 Tab 走到', await ob.evaluate("document.querySelector('#app').inert===true"))
@@ -372,7 +407,7 @@ async def main():
         await ob.wait_for_timeout(1800)
         colors = await ob.evaluate("localStorage.getItem('zhigeng-demo-cf-colors-v1')")
         check('「恢复初始示例」把示例数据还原（自定义颜色回到预设）', '图像设计' not in (colors or '') and '数码设备排障' in (colors or '') and '恢复' in await ob.locator('#toast').inner_text(), str(colors))
-        await ob.goto('file://' + FILE + '#welcome')
+        await ob.goto(URL + '#welcome')
         await ob.wait_for_timeout(900)
         check('地址后加 #welcome 可以再打开开场选择页（路演用）', await ob.locator('#zg-onboard').count() == 1)
         await ob.click('.zg-ob-opt[data-ob="demo"]')
@@ -381,7 +416,8 @@ async def main():
         check('已在示例模式时再选示例，直接关掉选择页，不刷新', await ob.locator('#zg-onboard').count() == 0 and await ob.evaluate("document.querySelector('#app').inert===false"))
         await ob_ctx.close()
 
-        real_errors = [e for e in errors if 'favicon' not in e]
+        # 本机静态服务器没有 /api，页面探测后台时的 404 不是脚本错误
+        real_errors = [e for e in errors if 'favicon' not in e and 'Failed to load resource' not in e]
         check('页面没有脚本错误', not real_errors, ' | '.join(real_errors[:5]))
         await browser.close()
 

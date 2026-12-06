@@ -390,6 +390,9 @@ s = v62_cfcard.apply(s)
 # v63：开场选择页（示例模式 / 连接自己的知乎）+ 顶部模式切换 + 示例数据（去掉这两行即可撤回）
 import v63_mode
 s = v63_mode.apply(s)
+# v64：结果页按样板 J（PDF 版）重排：步骤 → 风险提示 → 核对后需要更正 → 追问（去掉这两行即可撤回）
+import v64_resultpdf
+s = v64_resultpdf.apply(s)
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
