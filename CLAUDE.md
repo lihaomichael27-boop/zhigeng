@@ -7,7 +7,7 @@
 - **是什么**：知乎黑客松 S3（AI × 知识与探索）参赛作品。用户把知乎收藏整理成能回查的问题卡和结论；每条说法都要核查过依据。
 - **线上**：https://zhigeng.onrender.com（Render 免费版。15 分钟没人访问会休眠，再打开要等约 1 分钟）
 - **仓库**：https://github.com/lihaomichael27-boop/zhigeng（公开。推到 main 后 Render 会自动部署）
-- **当前版本**：v55，接入知乎官方 OAuth 2.0 登录与个人收藏夹／近期收藏导入，并将品牌 Logo 更新为浅蓝白小眼睛知更鸟矢量图标（`index.html` SHA-256 开头 `87f197e4ff32`）。
+- **当前版本**：v59，在 v56–v58 的界面改版（结果页排版、收藏列表与知识节点页精简、命名统一为「收藏 / 知识节点」）之上，补回了精简时藏掉的功能：待整理的收藏能移除，知识节点卡能看到结论和「查看原笔记」。`index.html` SHA-256 开头 `38491fd7`。
 
 ## 文件
 
@@ -32,10 +32,10 @@
 
 ## 常用操作
 
-- **改页面**：新建一层 `build/v56_xxx.py`，在 `build/build_html.py` 末尾挂上，然后运行 `python3 build/build_html.py index.html`。
-- **核对生成**：不做任何改动直接生成，结果应该和现有的 `index.html` 一字不差（SHA-256 开头 `87f197e4ff32`）。
+- **改页面**：新建一层 `build/v60_xxx.py`，在 `build/build_html.py` 末尾挂上，然后运行 `python3 build/build_html.py index.html`。
+- **核对生成**：不做任何改动直接生成，结果应该和现有的 `index.html` 一字不差（v59 时 SHA-256 开头 `38491fd7`；合并了新层之后以最新一次生成为准）。
 - **测试**（需要 Node 18+、`pip install playwright` 和 Chrome）：
-  - `python3 tests/e2e_offline.py "$(pwd)/index.html"`：v54 时 70 项
+  - `python3 tests/e2e_offline.py "$(pwd)/index.html"`：v59 时 72 项
   - `python3 tests/e2e_server.py`：96 项；仓库里没有 `scripts/`（AI Works 打包工具）时自动跳过那一组，是 87 项
   - 在 Mac 上跑测试要先指定 Chrome：`export CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`
   - `node tests/json-repair.test.js`：9 项
@@ -90,6 +90,10 @@
 | v53 | 收藏夹封面流：拖动、滑动、键盘切换，切换时列表跟着换 |
 | v54 | 知乎官方 OAuth 2.0 登录（`app_id`/`app_key`、`X-OAuth-Token`、退出授权）与收藏夹／近期收藏导入 |
 | v55 | 浏览器标签页图标与顶部导航栏品牌 Logo 更新为浅蓝白小眼睛知更鸟矢量图标（保留「刘看山收藏助手」副标题） |
+| v56 | 结果页视觉层（照「样板 J · 结果页」）：版心 880、标题 28px、分区 2px 顶线、步骤分隔线、元信息与按钮字号；只改尺寸与边线，配色沿用现有变量 |
+| v57 | 收藏列表缩成「状态色条＋标题＋状态标签」；知识节点页三步框只留数量、标签栏只留三个、节点方块只露名称与状态；导航改为「我的收藏夹／我的知识节点」（v58 再去掉「我的」） |
+| v58 | 全项目命名统一：我的整理→收藏，结论库→知识节点（含页面标题、返回链接、按钮、教程、无障碍名、导出文件名）；页面里旧名残留清零 |
+| v59 | 补回 v57 精简时藏掉的功能：待整理的收藏露出「移除」；收藏标题悬停提示可点；知识节点卡露出一行结论和「查看原笔记」「更多调整」（原文出处与 8 项清单仍收起） |
 
 ## 知乎登录（2026-12-05 已启用）
 

@@ -1,4 +1,4 @@
-"""生成知更的 index.html：以 src/original.html（v45 原版）为底，依次套上 v46 改动和 v47–v55 各层脚本。
+"""生成知更的 index.html：以 src/original.html（v45 原版）为底，依次套上 v46 改动和 v47–v59 各层脚本。
 每处替换都会检查锚点出现次数，对不上就停下报错，不会悄悄生成坏文件。说明见同目录 README.md。"""
 import sys, re, os
 
@@ -366,6 +366,18 @@ s = v54_oauth.apply(s)
 # v55：浅蓝白小眼睛知更鸟矢量品牌 Logo（去掉这两行即可撤回）
 import v55_logo
 s = v55_logo.apply(s)
+# v56：结果页视觉层，照「样板 J · 结果页」的排版与节奏（去掉这两行即可撤回）
+import v56_ui
+s = v56_ui.apply(s)
+# v57：导航改名、收藏列表精简、知识节点页收成状态方块（去掉这两行即可撤回）
+import v57_ui
+s = v57_ui.apply(s)
+# v58：全项目命名统一，我的整理→收藏、结论库→知识节点（去掉这两行即可撤回）
+import v58_naming
+s = v58_naming.apply(s)
+# v59：补回精简时藏掉的功能（待整理可移除、知识节点卡露出结论与「查看原笔记」）（去掉这两行即可撤回）
+import v59_fix
+s = v59_fix.apply(s)
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)

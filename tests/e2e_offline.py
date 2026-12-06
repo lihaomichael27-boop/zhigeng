@@ -29,7 +29,7 @@ async def main():
         chip = await page.locator('.zg-lib-status .zg-status-chip').inner_text()
         check('首页显示离线演示模式状态', '离线演示模式' in chip, chip)
         check('离线模式下不显示在线知乎账号授权入口', await page.locator('[data-zg="zf-connect"], .zg-zf-pill').count() == 0)
-        check('新用户首页不再出现结论库升级引导', await page.locator('.zg-node-banner').count() == 0)
+        check('新用户首页不再出现知识节点升级引导', await page.locator('.zg-node-banner').count() == 0)
 
         # 0) 收藏夹首页（v52）
         ftitle = await page.locator('.zg-lib-ftitle h2').inner_text()
@@ -109,10 +109,12 @@ async def main():
         await page.click('.zg-lib-cont [data-zg="delete-draft"]')
         await page.click('dialog[open] [data-zg="delete-draft-confirm"]')
         await page.wait_for_timeout(200)
+        shown = await page.evaluate('''()=>{const b=document.querySelector('[data-zg="lib-del-pending"]');if(!b)return false;for(let e=b;e&&e!==document.body;e=e.parentElement){const c=getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden'||c.opacity==='0')return false;}return true;}''')
+        check('待整理的收藏在列表里能看到「移除」（不是透明的）', shown)
         for _ in range(3):
             if await page.locator('[data-zg="lib-del-pending"]').count() == 0:
                 break
-            await page.evaluate("document.querySelector('[data-zg=\"lib-del-pending\"]').click()")
+            await page.locator('[data-zg="lib-del-pending"]:visible').first.click()
             await page.wait_for_timeout(150)
         check('移除收藏后回到空的收藏夹', await page.locator('[data-zg="lib-del-pending"]').count() == 0)
         await page.click('[data-zg="lib-ex-show"]')
@@ -221,22 +223,24 @@ async def main():
         check('手动补第 2 篇：材料清单多一篇空白材料', await page.locator('.zg-material').count() == 2)
         await page.click('[data-zg="home"] >> nth=0')
 
-        # 7) 知识节点库：默认显示自己的笔记
+        # 7) 知识节点：默认显示自己的笔记
         await page.click('header [data-zg="nodes"]')
         await page.wait_for_timeout(300)
         nodes = await page.locator('main').inner_text()
-        check('结论库默认展示个人笔记（不是演示数据）', '用示例体验升级流程' in nodes and 'pandas 升级后 append 报错怎么改写？' in nodes)
+        check('知识节点默认展示个人笔记（不是演示数据）', '用示例体验升级流程' in nodes and 'pandas 升级后 append 报错怎么改写？' in nodes)
         check('评测功能收进「评测工具」，默认不露出', await page.locator('.zg-eval-tools:not([open])').count() == 1 and await page.locator('[data-tab="v05"]').count() == 0)
         dup = await page.evaluate('''()=>[...document.querySelectorAll('.zg-node-summary-list')].filter(box=>{const ps=[...box.querySelectorAll('p')].map(p=>p.innerText);const claim=(ps.find(t=>t.startsWith('怎么办'))||'').replace(/^[^：]*：/,'');const ce=(ps.find(t=>t.startsWith('注意避坑'))||'').replace(/^[^：]*：/,'');return ce&&claim&&(claim.includes(ce)||ce.includes(claim));}).length''')
-        check('结论库卡片的「注意避坑」不再重复「怎么办」', dup == 0, str(dup))
+        check('知识节点卡片的「注意避坑」不再重复「怎么办」', dup == 0, str(dup))
         check('个人可靠结论出现在 L3 区', await page.locator('.zg-node-card.l3').count() >= 1)
+        l3 = page.locator('.zg-node-card.l3').first
+        check('可靠结论卡能看到结论和「查看原笔记」', await l3.locator('.zg-node-summary-list:visible').count() == 1 and await l3.locator('[data-zg="node-open-note"]:visible').count() == 1)
         await page.click('[data-zg="toggle-node-demo"] >> nth=0')
         await page.wait_for_timeout(200)
         check('可切换到示例模式', '示例模式' in await page.locator('main').inner_text())
         await page.click('[data-zg="toggle-node-demo"] >> nth=0')
         await page.reload()
         await page.wait_for_timeout(500)
-        check('在结论库页面刷新后仍显示个人笔记', '用示例体验升级流程' in await page.locator('main').inner_text())
+        check('在知识节点页面刷新后仍显示个人笔记', '用示例体验升级流程' in await page.locator('main').inner_text())
 
         # 7b) 示例：先给答案和步骤，状态一致
         await page.goto('file://' + FILE + '#example/iphone')

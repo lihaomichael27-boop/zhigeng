@@ -379,7 +379,7 @@ del.zg-mk.bad{text-decoration:line-through;text-decoration-color:var(--zg-danger
 .zg-example>span:not(.zg-kicker){font-size:14px;color:var(--zg-muted)}
 .zg-example small{font-size:13px}
 
-/* 我的整理、草稿、结论库进度、热榜：纸张样式 */
+/* 收藏、草稿、知识节点进度、热榜：纸张样式 */
 .zg-library{background:#fff;border-radius:6px;box-shadow:var(--zg-sheet);padding:6px 32px 18px}
 .zg-note-row h3 button{font-family:var(--zg-serif);font-size:18px}
 .zg-drafts{background:#fff;border-radius:6px;box-shadow:var(--zg-sheet);border-left:3px solid var(--zg-blue)}
@@ -435,7 +435,7 @@ del.zg-mk.bad{text-decoration:line-through;text-decoration-color:var(--zg-danger
 .zg-pill{border-radius:4px}
 .zg-card-maturity{border-top-color:var(--zg-line)}
 
-/* ===== 添加材料、结论库、教程、弹窗 ===== */
+/* ===== 添加材料、知识节点、教程、弹窗 ===== */
 .zg-material{border-radius:6px;box-shadow:var(--zg-sheet)}
 .zg-field input,.zg-field textarea,.zg-field select{background:#fff;border-color:#CBD5E1;border-radius:6px}
 .zg-field input:focus,.zg-field textarea:focus{border-color:var(--zg-blue);box-shadow:0 0 0 3px rgba(29,91,214,.14);outline:none}
@@ -712,6 +712,103 @@ a.zg-btn{display:inline-flex;align-items:center;justify-content:center;text-deco
 .zg-zf-btn{min-height:32px!important;padding:4px 12px!important;border-radius:999px!important;font-size:12.5px!important}
 .zg-zf-out{min-height:32px!important;padding:4px 8px!important;font-size:12.5px!important}
 .zg-zf-authbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;margin:0 0 12px;border-radius:8px;background:var(--zg-blue-bg);color:var(--zg-blue);font-size:13px}
+</style>
+
+<style id="zg-v56">
+/* === v56：结果页视觉层（样板 J 的排版与节奏；配色沿用现有变量） === */
+
+/* 版心：880 宽、32/48 内边距、6 圆角 */
+.zg-reader{max-width:880px;margin:0 auto;border-radius:6px;padding:32px 48px 44px}
+.zg-reader .zg-reader-top{padding-bottom:0}
+
+/* 页头：28px 衬线标题、更紧的操作行 */
+.zg-reader .zg-reader-heading{padding:26px 0 22px;margin-bottom:22px}
+.zg-reader .zg-reader-heading h1{font-size:28px;line-height:1.4;margin:8px 0 10px}
+.zg-reader .zg-reader-heading>p:not(.zg-kicker){font-size:13px;line-height:1.7}
+.zg-reader .zg-reader-heading .zg-actions{margin-top:18px;gap:10px}
+
+/* 分区：2px 顶线 + 24px 上间距（样板 .sec）。结果页的主区块是 .zg-topic-advice */
+.zg-reader .zg-topic-advice,.zg-reader .zg-section{padding-top:24px;border-top:2px solid var(--zg-ink);margin-bottom:32px}
+.zg-reader .zg-card-body>.zg-topic-advice:first-of-type{padding-top:0;border-top:0}
+.zg-reader .zg-topic-advice>h3,.zg-reader .zg-section h3{font-family:var(--zg-serif);font-size:20px;line-height:1.5;margin:0 0 12px}
+
+/* 步骤：每步一条 1px 线，18px 上下节奏；编号改成衬线数字（样板 .step / .num） */
+.zg-reader .zg-solution-steps>li{padding:18px 0 18px 40px;border-top:1px solid var(--zg-line)}
+.zg-reader .zg-solution-steps>li:last-child{padding-bottom:0}
+.zg-reader .zg-solution-steps>li:before{top:18px;font:700 20px/1.2 var(--zg-serif)}
+.zg-reader .zg-solution-steps h4{font-size:16px;line-height:1.6;margin:0 0 6px}
+.zg-reader .zg-step-instruction{font-size:16px;line-height:1.85}
+
+/* 元信息：13/1.7（样板 .meta） */
+.zg-reader .zg-solution-meta{font-size:12.5px;line-height:1.7;gap:10px}
+.zg-reader .zg-step-expected,.zg-reader .zg-solution-condition{font-size:13px;line-height:1.75}
+
+/* 引文：圆角与内边距对齐样板 .quote */
+.zg-reader blockquote{border-radius:6px;padding:10px 12px}
+
+/* 结果页按钮：40 高、14 字（样板 .btn） */
+.zg-reader .zg-btn{min-height:40px;padding:8px 14px;font-size:14px;border-radius:8px}
+
+@media (max-width:1100px){
+  .zg-reader{max-width:none;padding:20px 22px 28px;border-radius:8px}
+}
+@media (max-width:720px){
+  .zg-reader{padding:16px 14px 22px}
+  .zg-reader .zg-reader-heading{padding:18px 0 16px;margin-bottom:18px}
+  .zg-reader .zg-reader-heading h1{font-size:24px}
+  .zg-reader .zg-reader-heading .zg-btn{font-size:13px;padding:8px 12px}
+  .zg-reader .zg-section{padding-top:18px;margin-bottom:24px}
+  .zg-reader .zg-section h3{font-size:17px}
+  .zg-reader .zg-solution-steps>li{padding:14px 0 14px 34px}
+  .zg-reader .zg-solution-steps>li:before{top:14px;font-size:18px}
+  .zg-reader .zg-step-instruction{font-size:15px}
+  .zg-reader .zg-btn{min-height:44px}
+}
+</style>
+
+<style id="zg-v57">
+/* === v57-1：收藏列表只留 状态条 + 标题 + 状态标签 === */
+.zg-lib-row{padding:10px 8px;gap:12px}
+.zg-lib-title{font-size:15px;line-height:1.45}
+.zg-lib-fix,.zg-lib-meta,.zg-lib-acts,.zg-lib-metarow{display:none}
+
+/* === v57-2：知识节点页 === */
+/* 三个步骤框只表示整体状态：去掉说明段 */
+.zg-step-card{padding:14px 18px;gap:2px}
+.zg-step-card>span:not(.zg-step-num){display:none}
+/* 标签栏先只留 全部总览 / 可靠结论 / 待补全草稿 */
+.zg-node-tabs [data-tab="l4"],.zg-node-tabs [data-tab="l1"],.zg-node-tabs [data-tab="index"]{display:none}
+/* 节点方块只露名称与状态：收起摘要、下一步提示、目录名、原文出处 */
+.zg-node-card{padding:18px 20px;gap:10px}
+.zg-node-card .zg-node-card-top small,.zg-node-card .zg-node-summary-list,.zg-node-card .zg-node-next,.zg-node-card>details{display:none}
+/* 底部只留主操作，文字按钮收起 */
+.zg-node-card .zg-actions .zg-btn.text{display:none}
+@media (max-width:720px){
+  .zg-lib-row{padding:10px 4px;gap:10px}
+  .zg-lib-title{font-size:14.5px}
+}
+</style>
+
+<style id="zg-v59">
+/* === v59-1：待整理的行露出「移除」，其余行仍只有 状态条＋标题＋标签 === */
+.zg-lib-row.is-pending .zg-lib-metarow{display:flex;align-items:center;margin-top:2px}
+.zg-lib-row.is-pending .zg-lib-meta{display:none}
+.zg-lib-row.is-pending .zg-lib-acts{display:flex;opacity:1}
+.zg-lib-row.is-pending .zg-lib-acts>*:not([data-zg="lib-del-pending"]){display:none}
+.zg-lib-row.is-pending [data-zg="lib-del-pending"]{min-height:32px;padding:0 6px;font-size:13px;color:var(--zg-muted)}
+.zg-lib-row.is-pending [data-zg="lib-del-pending"]:hover{color:var(--zg-red,#B8322A)}
+/* === v59-2：标题能点，给个提示 === */
+.zg-lib-title{cursor:pointer}
+.zg-lib-title:hover{color:var(--zg-blue);text-decoration:underline;text-underline-offset:3px}
+/* === v59-3：知识节点卡露出一行结论和文字按钮 === */
+article.zg-node-card .zg-node-summary-list{display:block;margin:0}
+article.zg-node-card .zg-node-summary-list p{margin:0;font-size:14px;line-height:1.7;color:var(--zg-text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+article.zg-node-card .zg-node-summary-list p:not(:first-child){display:none}
+article.zg-node-card .zg-actions{flex-wrap:wrap;gap:4px 14px;align-items:center}
+article.zg-node-card .zg-actions .zg-btn.text{display:inline-flex;min-height:32px;padding:0;font-size:13px}
+@media (max-width:720px){
+  article.zg-node-card .zg-actions .zg-btn.text{min-height:40px}
+}
 </style>
 </head>
 <body>
@@ -4282,8 +4379,8 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
   function toolbar(){
     const ownSummary=C.buildKnowledgeCatalog(state.notes,state.nodeState).summary;
     const badgeCount=ownSummary.l3Count+ownSummary.quasiL3Count;
-    const nodeBtnLabel='结论库'+(badgeCount?` <span class="zg-nav-badge">${badgeCount}</span>`:'');
-    return `<header class="zg-top"><button class="zg-brand" data-zg="home" aria-label="知更首页"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLnn6Xmm7Tok53nmb3lsI/puJ/lm77moIciPgogIDxyZWN0IHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcng9IjE0IiBmaWxsPSIjRUFGMkZGIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi45LCAyLjYpIHNjYWxlKDAuODgpIiBzdHJva2U9IiMyMDMyNEMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMjEuMiAzNS4wSDI4LjZWNDMuOEwyNC45IDQwLjVMMjEuMiA0My44WiIgZmlsbD0iIzFENzZGMiIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+CiAgICA8cGF0aCBkPSJNMTQuNCAyOC41TDcuNiAzMS42QzYuNyAzMi4wIDcuMSAzMy4yIDguNSAzMy4wTDExLjAgMzIuM0MxMC42IDMzLjQgMTEuNyAzMy45IDEzLjEgMzMuMUwxNi40IDMwLjdaIiBmaWxsPSIjOENDNUZBIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KICAgIDxwYXRoIGQ9Ik0yNi44IDEwLjRDMjYuNyA3LjEgMjQuOSA1LjAgMjQuMSA1LjdDMjMuNSA2LjIgMjMuOSA3LjkgMjQuNSA5LjFDMjIuNyA3LjUgMjAuNyA3LjggMjAuOSA5LjBDMjEuMSAxMC4wIDIyLjQgMTAuNiAyMy42IDEwLjhDMTguMiAxMi4xIDEzLjggMTcuNSAxMi4yIDI1LjJDMTEuNSAyOC44IDE0LjUgMzQuOCAyNC40IDM1LjBDMzMuNCAzNS4wIDM3LjYgMjkuOCAzNy40IDIzLjZDMzcuMiAxNi40IDMyLjggMTEuMCAyNi44IDEwLjRaIiBmaWxsPSIjOENDNUZBIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0zNC4zIDE0LjRDMzEuNSAxNS4xIDI5LjIgMTQuMSAyNi44IDE1LjBDMjQuMiAxNi4wIDIzLjggMTkuMSAyNS4zIDIxLjVDMjMuNyAyMy44IDI0LjEgMzEuNSAzMS4wIDMyLjBDMzMuMyAzMi4yIDM0LjkgMzEuNCAzNS44IDMwLjJDMzcuMCAyOC4zIDM3LjUgMjYuMCAzNy40IDIzLjZDMzcuMyAxOS44IDM2LjEgMTYuNiAzNC4zIDE0LjRaIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0yNi44IDEwLjRDMjYuNyA3LjEgMjQuOSA1LjAgMjQuMSA1LjdDMjMuNSA2LjIgMjMuOSA3LjkgMjQuNSA5LjFDMjIuNyA3LjUgMjAuNyA3LjggMjAuOSA5LjBDMjEuMSAxMC4wIDIyLjQgMTAuNiAyMy42IDEwLjhDMTguMiAxMi4xIDEzLjggMTcuNSAxMi4yIDI1LjJDMTEuNSAyOC44IDE0LjUgMzQuOCAyNC40IDM1LjBDMzMuNCAzNS4wIDM3LjYgMjkuOCAzNy40IDIzLjZDMzcuMiAxNi40IDMyLjggMTEuMCAyNi44IDEwLjRaIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgPHBhdGggZD0iTTE5LjUgMjAuOEMyMi42IDIwLjIgMjQuMCAyMy4yIDIyLjggMjYuOEMyMS42IDMwLjEgMTcuMyAzMS4zIDEyLjIgMzAuNSIgZmlsbD0iIzhDQzVGQSIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+CiAgICA8cGF0aCBkPSJNMTYuMiAyNS41TDEyLjcgMjkuMk0xOC4wIDI3LjNMMTQuMiAzMC4zIiBzdHJva2Utd2lkdGg9IjEuMyIvPgogICAgPGNpcmNsZSBjeD0iMjcuOCIgY3k9IjE3LjkiIHI9IjEuMTUiIGZpbGw9IiMyMDMyNEMiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTMyLjEgMTguMkwzNC42IDE2LjdMMzguMCAxOC4yTDM0LjYgMTkuNloiIGZpbGw9IiM4Q0M1RkEiIHN0cm9rZS13aWR0aD0iMS4xNSIvPgogICAgPHBhdGggZD0iTTIzLjQgMzQuOUwyNC4wIDM2LjNNMjMuOCAzNS40TDI1LjQgMzYuNU0yNy42IDM0LjdMMjguMiAzNS45TTI4LjEgMzUuM0wzMC4yIDM2LjBNMjguMSAzNS40TDI5LjEgMzYuNiIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CiAgPC9nPgo8L3N2Zz4K" alt=""><strong>知更</strong><span>刘看山收藏助手</span></button><nav>${button('我的整理','home','','text')}${button(nodeBtnLabel,'nodes','','text')}${button('使用教程','guide','','text')}${button('整理收藏','new','','primary')}</nav></header>`;
+    const nodeBtnLabel='知识节点'+(badgeCount?` <span class="zg-nav-badge">${badgeCount}</span>`:'');
+    return `<header class="zg-top"><button class="zg-brand" data-zg="home" aria-label="知更首页"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLnn6Xmm7Tok53nmb3lsI/puJ/lm77moIciPgogIDxyZWN0IHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcng9IjE0IiBmaWxsPSIjRUFGMkZGIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi45LCAyLjYpIHNjYWxlKDAuODgpIiBzdHJva2U9IiMyMDMyNEMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMjEuMiAzNS4wSDI4LjZWNDMuOEwyNC45IDQwLjVMMjEuMiA0My44WiIgZmlsbD0iIzFENzZGMiIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+CiAgICA8cGF0aCBkPSJNMTQuNCAyOC41TDcuNiAzMS42QzYuNyAzMi4wIDcuMSAzMy4yIDguNSAzMy4wTDExLjAgMzIuM0MxMC42IDMzLjQgMTEuNyAzMy45IDEzLjEgMzMuMUwxNi40IDMwLjdaIiBmaWxsPSIjOENDNUZBIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KICAgIDxwYXRoIGQ9Ik0yNi44IDEwLjRDMjYuNyA3LjEgMjQuOSA1LjAgMjQuMSA1LjdDMjMuNSA2LjIgMjMuOSA3LjkgMjQuNSA5LjFDMjIuNyA3LjUgMjAuNyA3LjggMjAuOSA5LjBDMjEuMSAxMC4wIDIyLjQgMTAuNiAyMy42IDEwLjhDMTguMiAxMi4xIDEzLjggMTcuNSAxMi4yIDI1LjJDMTEuNSAyOC44IDE0LjUgMzQuOCAyNC40IDM1LjBDMzMuNCAzNS4wIDM3LjYgMjkuOCAzNy40IDIzLjZDMzcuMiAxNi40IDMyLjggMTEuMCAyNi44IDEwLjRaIiBmaWxsPSIjOENDNUZBIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0zNC4zIDE0LjRDMzEuNSAxNS4xIDI5LjIgMTQuMSAyNi44IDE1LjBDMjQuMiAxNi4wIDIzLjggMTkuMSAyNS4zIDIxLjVDMjMuNyAyMy44IDI0LjEgMzEuNSAzMS4wIDMyLjBDMzMuMyAzMi4yIDM0LjkgMzEuNCAzNS44IDMwLjJDMzcuMCAyOC4zIDM3LjUgMjYuMCAzNy40IDIzLjZDMzcuMyAxOS44IDM2LjEgMTYuNiAzNC4zIDE0LjRaIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0yNi44IDEwLjRDMjYuNyA3LjEgMjQuOSA1LjAgMjQuMSA1LjdDMjMuNSA2LjIgMjMuOSA3LjkgMjQuNSA5LjFDMjIuNyA3LjUgMjAuNyA3LjggMjAuOSA5LjBDMjEuMSAxMC4wIDIyLjQgMTAuNiAyMy42IDEwLjhDMTguMiAxMi4xIDEzLjggMTcuNSAxMi4yIDI1LjJDMTEuNSAyOC44IDE0LjUgMzQuOCAyNC40IDM1LjBDMzMuNCAzNS4wIDM3LjYgMjkuOCAzNy40IDIzLjZDMzcuMiAxNi40IDMyLjggMTEuMCAyNi44IDEwLjRaIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgPHBhdGggZD0iTTE5LjUgMjAuOEMyMi42IDIwLjIgMjQuMCAyMy4yIDIyLjggMjYuOEMyMS42IDMwLjEgMTcuMyAzMS4zIDEyLjIgMzAuNSIgZmlsbD0iIzhDQzVGQSIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+CiAgICA8cGF0aCBkPSJNMTYuMiAyNS41TDEyLjcgMjkuMk0xOC4wIDI3LjNMMTQuMiAzMC4zIiBzdHJva2Utd2lkdGg9IjEuMyIvPgogICAgPGNpcmNsZSBjeD0iMjcuOCIgY3k9IjE3LjkiIHI9IjEuMTUiIGZpbGw9IiMyMDMyNEMiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTMyLjEgMTguMkwzNC42IDE2LjdMMzguMCAxOC4yTDM0LjYgMTkuNloiIGZpbGw9IiM4Q0M1RkEiIHN0cm9rZS13aWR0aD0iMS4xNSIvPgogICAgPHBhdGggZD0iTTIzLjQgMzQuOUwyNC4wIDM2LjNNMjMuOCAzNS40TDI1LjQgMzYuNU0yNy42IDM0LjdMMjguMiAzNS45TTI4LjEgMzUuM0wzMC4yIDM2LjBNMjguMSAzNS40TDI5LjEgMzYuNiIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+CiAgPC9nPgo8L3N2Zz4K" alt=""><strong>知更</strong><span>刘看山收藏助手</span></button><nav>${button('收藏','home','','text')}${button(nodeBtnLabel,'nodes','','text')}${button('使用教程','guide','','text')}${button('整理收藏','new','','primary')}</nav></header>`;
   }
   function render(){
     let body;const hash=location.hash;
@@ -4398,7 +4495,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
     const fix=r.k==='bad'&&r.fix?`<span class="zg-lib-fix"><s>${safe(r.fix.o)}</s><span class="to">${safe(r.fix.f)}</span>${r.bad>1?`<span class="more">另有 ${r.bad-1} 处</span>`:''}<button type="button" class="zg-lib-remind" ${r.ex?`data-zg="lib-ex-remind" ${dataId(r.id)}`:`data-zg="lib-remind" ${dataId(r.id)} data-check="${safe(r.fix.check||'')}"`} aria-label="${safe('给「'+r.title+'」的作者写评论提醒')}">提醒作者</button></span>`:'';
     const run=r.ex?button('查看核查结果','lib-ex-open',dataId(r.id),'text'):r.pending?button(r.kind==='article'||r.kind==='zother'?'补正文':'整理核查','lib-run-one',dataId(r.id),'text'):r.k==='todo'&&r.skip?button('继续核查','lib-continue',dataId(r.id),'text'):button(r.k==='bad'?'看全部更正':'查看结果','note',dataId(r.id),'text');
     const extra=(r.url?`<a class="zg-btn text" href="${safe(r.url)}" target="_blank" rel="noopener noreferrer">打开原文</a>`:'')+(r.pending?button('移除','lib-del-pending',dataId(r.id),'text'):'');
-    return `<div class="zg-lib-row${picked?' is-picked':''}" role="listitem"><button type="button" class="zg-lib-ck${picked?' is-on':''}" data-zg="lib-pick" data-key="${safe(r.key)}" aria-pressed="${picked}" aria-label="${safe((picked?'取消选择：':'选择：')+r.title)}"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.5 2.5 5.5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="zg-lib-bar" role="img" aria-label="${safe(r.pending||!r.live?'还没整理':r.ok+' 处有资料支持，'+r.bad+' 处与资料不符，'+r.none+' 处暂无资料，'+r.skip+' 处还没核查')}"><span style="width:${w(r.ok)}" class="ok"></span><span style="width:${w(r.bad)}" class="bad"></span><span style="width:${w(r.none)}" class="none"></span></span><div class="zg-lib-rtext"><button type="button" class="zg-lib-title" ${open}>${safe(r.title)}</button>${fix}<span class="zg-lib-metarow"><span class="zg-lib-meta">${safe(meta)}</span><span class="zg-lib-acts">${run}${extra}</span></span></div><span class="zg-lib-pill p-${r.k}">${safe(libPill(r))}</span></div>`;
+    return `<div class="zg-lib-row${picked?' is-picked':''}${r.pending?' is-pending':''}" role="listitem"><button type="button" class="zg-lib-ck${picked?' is-on':''}" data-zg="lib-pick" data-key="${safe(r.key)}" aria-pressed="${picked}" aria-label="${safe((picked?'取消选择：':'选择：')+r.title)}"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.5 2.5 5.5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="zg-lib-bar" role="img" aria-label="${safe(r.pending||!r.live?'还没整理':r.ok+' 处有资料支持，'+r.bad+' 处与资料不符，'+r.none+' 处暂无资料，'+r.skip+' 处还没核查')}"><span style="width:${w(r.ok)}" class="ok"></span><span style="width:${w(r.bad)}" class="bad"></span><span style="width:${w(r.none)}" class="none"></span></span><div class="zg-lib-rtext"><button type="button" class="zg-lib-title" ${open}>${safe(r.title)}</button>${fix}<span class="zg-lib-metarow"><span class="zg-lib-meta">${safe(meta)}</span><span class="zg-lib-acts">${run}${extra}</span></span></div><span class="zg-lib-pill p-${r.k}">${safe(libPill(r))}</span></div>`;
   }
   function libContinueCard(){
     const drafts=listDrafts().slice().sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
@@ -4622,7 +4719,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
     const draftsView=drafts.length?`<section class="zg-drafts"><strong>继续上次的整理</strong>${drafts.map(d=>`<div>${button(safe(d.editor.title||d.editor.folder||'未命名草稿')+(d.pending?' · 结果待确认':d.editor.requestId?' · 可找回处理进度':' · 输入草稿'),'resume',dataId(d.editor.id),'text')}${button('删除草稿','delete-draft',dataId(d.editor.id),'text')}</div>`).join('')}</section>`:'';
     const steps=`<section class="zg-how" aria-label="怎么用"><ol class="zg-steps"><li><strong>粘贴收藏</strong><span>知乎文章、回答或其他长文；讲同一件事的几篇可以放在一起。</span></li><li><strong>按问题整理</strong><span>每张问题卡先给答案和步骤，原句出处附在后面。</span></li><li><strong>逐句核对</strong><span>关键说法逐条查资料，标出有没有资料支持。</span></li></ol></section>`;
     const list=notes.length?`<div class="zg-note-list">${notes.map(n=>`<article class="zg-note-row"><div><span class="zg-kicker">${safe(n.folder)}</span><h3>${trashMode?safe(n.title):`<button data-zg="note" ${dataId(n.id)}>${safe(n.title)}</button>`}</h3><p>${n.materials.length} 篇材料 · v${n.version} · ${n.live?'已整理':'待整理'}${n.needsRecheck&&n.live?' · 内容有变化，待复核':''}</p></div>${trashMode?button('恢复','restore-note',dataId(n.id)):button('打开笔记','note',dataId(n.id),'text')}</article>`).join('')}</div>`:`<div class="zg-empty"><h3>${search||folder?'没有匹配的笔记':trashMode?'最近删除为空':'还没有笔记'}</h3><p>${search||folder?'试试其他关键词或收藏夹。':trashMode?'删除的笔记会暂存在这里供恢复。':'整理一篇收藏后会出现在这里。'}</p></div>`;
-    const library=`<section class="zg-library${fresh?' compact':''}"><div class="zg-section-title"><div><h2>${trashMode?'最近删除':'我的整理'} <span class="zg-count">${all.length}</span></h2></div><div class="zg-actions">${!fresh&&!trashMode?button('按收藏夹整理','choose-folder','','text'):''}${!fresh?button('备份','backup','','text'):''}${button('恢复备份','import-backup','','text')}${!fresh||state.trash.length?button(trashMode?'返回笔记':'最近删除','toggle-trash','','text'):''}</div></div>${fresh?'<p class="zg-muted zg-library-empty">还没有整理过的收藏。整理结果只保存在这个浏览器里，可以随时备份或恢复。</p>':`<div class="zg-filters"><label class="zg-search"><span>搜索</span><input data-input="search" aria-label="搜索我的整理" value="${safe(search)}" placeholder="笔记名称、收藏夹或材料标题"></label><label class="zg-select-label"><span>收藏夹</span><select data-input="folder" aria-label="筛选收藏夹"><option value="">全部收藏夹</option>${folders.map(f=>`<option ${folder===f?'selected':''} value="${safe(f)}">${safe(f)}</option>`).join('')}</select></label>${button('新建收藏夹','new-folder','','text')}${folder&&!trashMode?button('学习这个收藏夹','learn-filtered-folder','','secondary'):''}</div>${list}`}</section>`;
+    const library=`<section class="zg-library${fresh?' compact':''}"><div class="zg-section-title"><div><h2>${trashMode?'最近删除':'收藏'} <span class="zg-count">${all.length}</span></h2></div><div class="zg-actions">${!fresh&&!trashMode?button('按收藏夹整理','choose-folder','','text'):''}${!fresh?button('备份','backup','','text'):''}${button('恢复备份','import-backup','','text')}${!fresh||state.trash.length?button(trashMode?'返回笔记':'最近删除','toggle-trash','','text'):''}</div></div>${fresh?'<p class="zg-muted zg-library-empty">还没有整理过的收藏。整理结果只保存在这个浏览器里，可以随时备份或恢复。</p>':`<div class="zg-filters"><label class="zg-search"><span>搜索</span><input data-input="search" aria-label="搜索收藏" value="${safe(search)}" placeholder="笔记名称、收藏夹或材料标题"></label><label class="zg-select-label"><span>收藏夹</span><select data-input="folder" aria-label="筛选收藏夹"><option value="">全部收藏夹</option>${folders.map(f=>`<option ${folder===f?'selected':''} value="${safe(f)}">${safe(f)}</option>`).join('')}</select></label>${button('新建收藏夹','new-folder','','text')}${folder&&!trashMode?button('学习这个收藏夹','learn-filtered-folder','','secondary'):''}</div>${list}`}</section>`;
     const exampleList=examples().slice().sort((a,b)=>Number(Boolean(b.live?.solutionExample))-Number(Boolean(a.live?.solutionExample)));
     const examplesView=`<section id="zg-examples" class="zg-examples"><div class="zg-section-title"><div><h2>看看整理好的样子</h2></div><span class="zg-muted">预置的知乎真实材料</span></div><div class="zg-example-grid">${exampleList.map(e=>`<button class="zg-example" data-zg="example" data-key="${safe(e.key)}"><span class="zg-kicker">${safe(e.category)}</span><strong>${safe(e.title)}</strong><span>${safe(e.teaser)}</span>${e.live?.solutionExample?'<small class="zg-example-full">含完整步骤与核查结果</small>':''}</button>`).join('')}</div></section>`;
     return fresh?`${alerts}${hero}${draftsView}${steps}${examplesView}${hotPanel()}${library}`:`${alerts}${hero}${draftsView}${library}${homeNodeBanner()}${hotPanel()}${examplesView}`;
@@ -4668,7 +4765,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
     if(pending)return previewPage();
     if(editor.directoryPlan)return directoryPage();
     const total=editor.materials.filter(m=>editor.selected.includes(m.id)).reduce((sum,m)=>sum+m.text.length,0);
-    return `<section class="zg-editor"><div class="zg-page-heading"><div><button class="zg-back" data-zg="home">返回我的整理</button><h1>${editor.noteId?'更新收藏笔记':'整理一篇收藏'}</h1><p>把收藏的正文粘贴到下面就能开始，也可以填原文链接让知更读取。讲同一件事的几篇材料可以放在一起整理。</p><div class="zg-actions" style="margin-top:10px">${!editor.noteId?button('没有现成材料？填入示例试试','fill-demo-article','','secondary'):''}</div></div><span class="zg-save-state">输入自动保留为草稿</span></div>
+    return `<section class="zg-editor"><div class="zg-page-heading"><div><button class="zg-back" data-zg="home">返回收藏</button><h1>${editor.noteId?'更新收藏笔记':'整理一篇收藏'}</h1><p>把收藏的正文粘贴到下面就能开始，也可以填原文链接让知更读取。讲同一件事的几篇材料可以放在一起整理。</p><div class="zg-actions" style="margin-top:10px">${!editor.noteId?button('没有现成材料？填入示例试试','fill-demo-article','','secondary'):''}</div></div><span class="zg-save-state">输入自动保留为草稿</span></div>
       <div class="zg-editor-meta">${inputField('笔记名称（选填）','title',editor.title,'让 AI 按内容生成名称','maxlength="160"')}${inputField('保存到知更收藏夹','folder',editor.folder,'我的收藏','maxlength="100" list="zg-folders"')}<datalist id="zg-folders">${[...new Set([...state.folders,...state.notes.map(n=>n.folder)])].map(f=>`<option value="${safe(f)}">`).join('')}</datalist></div>
       <details class="zg-batch"><summary>批量添加链接</summary><label class="zg-field"><span>每行一个公开文章或回答链接</span><textarea id="zg-batch-links" rows="4" placeholder="https://…"></textarea></label>${button('加入材料清单','batch-add')}${button('读取所选链接','read-all','','text')}<p class="zg-muted">登录、付费或动态加载页面可能读不到。不会绕过限制，可以手动补贴正文。</p></details>
       <div class="zg-material-heading"><h2>本轮材料 <span class="zg-count">${editor.selected.length}</span></h2><span>${total.toLocaleString()} / 120,000 字 · 最多 20 篇</span></div>
@@ -5153,7 +5250,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
     const summary=[coverage?`已核查 ${coverage.checkedChecks??0}/${coverage.totalChecks??checks.length} 项关键内容`:'',notices.length?`${notices.length} 条说明`:''].filter(Boolean).join(' · ');
     return `${heading}${readingScopeView(note)}<div class="zg-reading-layout"><div class="zg-note-content">${topicViews}${other.length?`<details class="zg-unattached" id="zg-unattached"><summary>其他核查记录（${other.length}）</summary>${other.map(c=>checkView(note,c,preview)).join('')}</details>`:''}${leftovers.length?`<details><summary>查看未归入当前主题的历史方案</summary>${leftovers.map(s=>solutionView(note,s,registry,{historical:true,readOnly:true})).join('')}</details>`:''}${note.adoptions.length?`<section class="zg-adopted"><h2>已确认纳入的补充</h2>${note.adoptions.map(a=>`<article><p>${safe(a.alternative)}</p><p class="zg-muted">适用条件 · ${safe(a.condition||'待补充')}</p>${a.evidence.map(e=>link(e.title,e.url)).join(' · ')}</article>`).join('')}</section>`:''}</div></div><details class="zg-coverage zg-notices"><summary>整理说明${summary?' · '+summary:''}</summary><p>${note.demo?'预置材料与文档核对示例。':'依据收藏原文整理。'}${coverage?`本轮提取出 ${coverage.totalChecks??checks.length} 项关键内容，已处理 ${coverage.checkedChecks??0} 项，其中有资料支持或与资料不符 ${checks.filter(c=>['adjust','supported'].includes(c.status)).length} 项，另有 ${coverage.pendingChecks??0} 项尚未检查。`:''}</p>${coverage?C.arr(coverage.materials).map(m=>`<p>${safe(m.title||m.materialId||m.id)} · ${safe(m.status||m.reason||'本次提交的文字范围')}</p>`).join(''):''}${notices.map(n=>`<p>${safe(n)}</p>`).join('')}</details>`;
   }
-  function readPage(note){const waiting=C.arr(note.live?.checks).filter(c=>c.status==='unchecked'),registry=C.sourceRegistry(note);return `<article class="zg-reader"><div class="zg-reader-top">${location.hash.startsWith('#demo-note=')?'<button class="zg-back" data-zg="nodes">返回结论库</button>':'<button class="zg-back" data-zg="home">我的整理</button>'}<div class="zg-actions">${button('资料来源 · '+registry.length,'sources','','text')}${!note.demo?button('更多操作','note-menu','','text'):''}</div></div><header class="zg-reader-heading">${note.folder&&note.folder!==note.title?`<p class="zg-kicker">${safe(note.folder)}</p>`:''}<h1>${safe(note.title)}</h1><p>${note.materials.length} 篇材料 · ${note.demo?'示例预览':'v'+note.version+' · '+date(note.updatedAt)}</p><div class="zg-actions">${note.demo?button('用这些材料分析','use-example',`data-key="${safe(note.exampleKey)}"`,'primary'):button('补充材料／重新整理','edit',dataId(note.id),'secondary')}${!note.demo?button('历史版本','history','','text'):''}${waiting.length&&!note.demo?(ZhigengTransport.info().modelReady&&ZhigengTransport.info().zhihuReady?button('继续核查 '+waiting.length+' 项','continue-checks','','primary'):button('待联网核查 '+waiting.length+' 项','service-info','','secondary')):''}</div></header>${note.demo?'<p class="zg-demo-note"><strong>示例</strong>知乎真实材料的预置整理，没有调用模型。点「用这些材料分析」可以实际跑一遍。</p>':''}${note.importedAt?'<div class="zg-alert">这是恢复的历史资料，尚未在本轮重新核查。原有判定与实测仅作历史记录。</div>':''}${note.needsRecheck&&note.live?'<div class="zg-alert">材料或使用条件已有变化，已有结论保留作历史参考。请重新整理／核查后确认更新。</div>':''}${note.analysisRuleNotice?`<div class="zg-alert">${safe(note.analysisRuleNotice)}</div>`:''}${note.migrationNotice?`<div class="zg-alert">${safe(note.migrationNotice)}</div>`:''}${readingBody(note)}${!note.demo?`<section class="zg-note-extras"><details><summary>原材料清单（${note.materials.length}）</summary>${note.materials.map(m=>`<article class="zg-source-material"><h3>${safe(m.title)}</h3><p>${safe(m.author)} ${link('打开原文',m.url)}</p><pre>${safe(m.text)}</pre></article>`).join('')}</details><details ${note.personalNotes?'open':''}><summary>我的备注</summary><p class="zg-preserve">${safe(note.personalNotes||'记录自己的理解、使用条件或尚待解决的问题。')}</p>${button('编辑备注','note-notes','','text')}</details>${C.arr(note.candidates).length||C.arr(note.live?.candidates).length?`<details><summary>候选补充资料</summary><p class="zg-muted">候选摘要用于发现资料，尚未作为笔记依据。读取并确认纳入后才能参与下一轮分析。</p>${[...C.arr(note.candidates),...C.arr(note.live?.candidates)].filter((c,i,a)=>a.findIndex(x=>x.url===c.url)===i).map((c,i)=>`<article><h3>${link(c.title,c.url)}</h3><p>${safe(c.excerpt)}</p>${button('读取并准备纳入','candidate',`data-url="${safe(c.url)}" data-title="${safe(c.title)}"`,'text')}</article>`).join('')}</details>`:''}${C.arr(note.feedback).length?`<details><summary>待复核反馈（${note.feedback.length}）</summary>${note.feedback.map(f=>`<article><p>${safe(f.message)}</p><p class="zg-muted">${safe(date(f.createdAt))} · 用户反馈，尚非核查结论</p>${button('重新核查关联内容','recheck',dataId(f.checkId),'text')}</article>`).join('')}</details>`:''}${note.executions.length?`<details><summary>实测记录（${note.executions.length}）</summary>${note.executions.map(r=>executionRecordView(note,r)).join('')}</details>`:''}</section>`:''}</article>`;}
+  function readPage(note){const waiting=C.arr(note.live?.checks).filter(c=>c.status==='unchecked'),registry=C.sourceRegistry(note);return `<article class="zg-reader"><div class="zg-reader-top">${location.hash.startsWith('#demo-note=')?'<button class="zg-back" data-zg="nodes">返回知识节点</button>':'<button class="zg-back" data-zg="home">收藏</button>'}<div class="zg-actions">${button('资料来源 · '+registry.length,'sources','','text')}${!note.demo?button('更多操作','note-menu','','text'):''}</div></div><header class="zg-reader-heading">${note.folder&&note.folder!==note.title?`<p class="zg-kicker">${safe(note.folder)}</p>`:''}<h1>${safe(note.title)}</h1><p>${note.materials.length} 篇材料 · ${note.demo?'示例预览':'v'+note.version+' · '+date(note.updatedAt)}</p><div class="zg-actions">${note.demo?button('用这些材料分析','use-example',`data-key="${safe(note.exampleKey)}"`,'primary'):button('补充材料／重新整理','edit',dataId(note.id),'secondary')}${!note.demo?button('历史版本','history','','text'):''}${waiting.length&&!note.demo?(ZhigengTransport.info().modelReady&&ZhigengTransport.info().zhihuReady?button('继续核查 '+waiting.length+' 项','continue-checks','','primary'):button('待联网核查 '+waiting.length+' 项','service-info','','secondary')):''}</div></header>${note.demo?'<p class="zg-demo-note"><strong>示例</strong>知乎真实材料的预置整理，没有调用模型。点「用这些材料分析」可以实际跑一遍。</p>':''}${note.importedAt?'<div class="zg-alert">这是恢复的历史资料，尚未在本轮重新核查。原有判定与实测仅作历史记录。</div>':''}${note.needsRecheck&&note.live?'<div class="zg-alert">材料或使用条件已有变化，已有结论保留作历史参考。请重新整理／核查后确认更新。</div>':''}${note.analysisRuleNotice?`<div class="zg-alert">${safe(note.analysisRuleNotice)}</div>`:''}${note.migrationNotice?`<div class="zg-alert">${safe(note.migrationNotice)}</div>`:''}${readingBody(note)}${!note.demo?`<section class="zg-note-extras"><details><summary>原材料清单（${note.materials.length}）</summary>${note.materials.map(m=>`<article class="zg-source-material"><h3>${safe(m.title)}</h3><p>${safe(m.author)} ${link('打开原文',m.url)}</p><pre>${safe(m.text)}</pre></article>`).join('')}</details><details ${note.personalNotes?'open':''}><summary>我的备注</summary><p class="zg-preserve">${safe(note.personalNotes||'记录自己的理解、使用条件或尚待解决的问题。')}</p>${button('编辑备注','note-notes','','text')}</details>${C.arr(note.candidates).length||C.arr(note.live?.candidates).length?`<details><summary>候选补充资料</summary><p class="zg-muted">候选摘要用于发现资料，尚未作为笔记依据。读取并确认纳入后才能参与下一轮分析。</p>${[...C.arr(note.candidates),...C.arr(note.live?.candidates)].filter((c,i,a)=>a.findIndex(x=>x.url===c.url)===i).map((c,i)=>`<article><h3>${link(c.title,c.url)}</h3><p>${safe(c.excerpt)}</p>${button('读取并准备纳入','candidate',`data-url="${safe(c.url)}" data-title="${safe(c.title)}"`,'text')}</article>`).join('')}</details>`:''}${C.arr(note.feedback).length?`<details><summary>待复核反馈（${note.feedback.length}）</summary>${note.feedback.map(f=>`<article><p>${safe(f.message)}</p><p class="zg-muted">${safe(date(f.createdAt))} · 用户反馈，尚非核查结论</p>${button('重新核查关联内容','recheck',dataId(f.checkId),'text')}</article>`).join('')}</details>`:''}${note.executions.length?`<details><summary>实测记录（${note.executions.length}）</summary>${note.executions.map(r=>executionRecordView(note,r)).join('')}</details>`:''}</section>`:''}</article>`;}
   function displayedNote(){if(pending&&location.hash.startsWith('#draft='))return previewNote();if(location.hash.startsWith('#demo-note=')){return getDemoFixture().notes.find(x=>x.id===decode(location.hash.slice(11)))||null;}if(location.hash.startsWith('#example')){const key=location.hash==='#example'?'iphone':decode(location.hash.slice(9));const e=examples().find(e=>e.key===key);return e?C.normalizeNote({...e,id:'example-'+key,version:1,demo:true,exampleKey:key}):null;}return current();}
   function openModal(title,body,footer='',wide=false){lastFocus=document.activeElement;modal.innerHTML=`<div class="zg-modal-heading"><h2 id="dialog-title">${safe(title)}</h2>${button('×','modal-close','aria-label="关闭"','text')}</div><div class="zg-modal-body">${body}<div class="zg-error" id="zg-modal-error" role="alert"></div></div>${footer?`<div class="zg-modal-footer">${footer}</div>`:''}`;modal.classList.toggle('wide',wide);if(!modal.open)modal.showModal();}
   function closeModal(){if(modal.open)modal.close();modalState=null;lastFocus?.focus?.();}
@@ -5232,7 +5329,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
     const inline=text=>{let output='',last=0;for(const match of String(text).matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g)){output+=safe(text.slice(last,match.index))+link(match[1],match[2]);last=match.index+match[0].length;}return output+safe(text.slice(last));};
     let code=false,sourceAnswer=false;return String(value||'').split('\n').map(line=>{if(/^`{3,}/.test(line)){code=!code;return code?'<pre>':'</pre>';}if(code)return safe(line)+'\n';const heading=/^(#{1,6})\s+(.+)$/.exec(line);if(heading){if(heading[1].length<=3)sourceAnswer=false;const level=Math.min(heading[1].length+1,4);return `<h${level}>${inline(heading[2])}</h${level}>`;}if(line.startsWith('> '))return `<blockquote>${inline(line.slice(2))}</blockquote>`;if(line.startsWith('依据范围：原材料中的知识解释'))sourceAnswer=true;if(sourceAnswer&&line.startsWith('仍需补充：'))line='仍需补充：'+C.readerMissingInformation({mode:'source_grounded_fallback',missingInformation:line.slice(5).split('；')}).join('；');return line?`<p>${inline(line)}</p>`:'';}).join('')+(code?'</pre>':'');
   }
-  function sharedPage(){const token=decode(location.hash.slice(7));if(!shared||shared.token!==token||shareLoading)return '<section class="zg-cloud"><p role="status">正在读取只读笔记…</p></section>';if(shared.error)return `<section class="zg-cloud"><h1>这份分享暂时无法打开</h1><p class="zg-error" role="alert">${safe(shared.error)}</p>${button('重试读取','share-reload')}${button('返回我的整理','home','','text')}</section>`;return `<article class="zg-reader zg-shared-reader"><p class="zg-kicker">只读分享 · 来源于用户确认的笔记</p><h1>${safe(shared.article.title||'分享笔记')}</h1><p class="zg-muted">有效至 ${safe(date(shared.expiresAt))}。以下是分享时的内容与核查记录，不代表现在仍适用，也不等于已经实测。</p><div class="zg-share-document">${markdownView(shared.article.markdown)}</div></article>`;}
+  function sharedPage(){const token=decode(location.hash.slice(7));if(!shared||shared.token!==token||shareLoading)return '<section class="zg-cloud"><p role="status">正在读取只读笔记…</p></section>';if(shared.error)return `<section class="zg-cloud"><h1>这份分享暂时无法打开</h1><p class="zg-error" role="alert">${safe(shared.error)}</p>${button('重试读取','share-reload')}${button('返回收藏','home','','text')}</section>`;return `<article class="zg-reader zg-shared-reader"><p class="zg-kicker">只读分享 · 来源于用户确认的笔记</p><h1>${safe(shared.article.title||'分享笔记')}</h1><p class="zg-muted">有效至 ${safe(date(shared.expiresAt))}。以下是分享时的内容与核查记录，不代表现在仍适用，也不等于已经实测。</p><div class="zg-share-document">${markdownView(shared.article.markdown)}</div></article>`;}
   async function loadShared(){if(shareLoading)return;const token=decode(location.hash.slice(7));if(!token)return;shareLoading=true;try{const result=await api('/api/share',null,null,{token});if(location.hash!=='#share='+encodeURIComponent(token)&&decode(location.hash.slice(7))!==token)return;shared={token,...result};}catch(error){shared={token,error:error.message||'分享已过期、被撤销，或网络暂时不可用。'};}finally{shareLoading=false;render();}}
   function supplementMaterial(id){const material=editor?.materials.find(m=>m.id===id);if(!material)return;openModal('补充正文，保留原链接',`<p>把缺失的正文、图表含义或代码补到下面。标题、原文链接和作者信息会保留。</p><label class="zg-field"><span>整理所需的完整文字范围</span><textarea id="zg-supplement" rows="12">${safe(material.text)}</textarea></label><p class="zg-muted">点击确认表示按此处的文字范围整理；不会把未读到的图片或动态内容标成已读取。</p>`,button('返回','modal-close')+button('确认正文范围并继续','supplement-save',dataId(id),'primary'),true);modalState={type:'supplement',materialId:id,editorId:editor.id};}
 
@@ -5255,7 +5352,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
   function serviceModal(){
     const i=ZhigengTransport.info(),st=i.status,cap=st.capabilities||{};
     const item=(on,label)=>`<div class="zg-cap ${on?'on':''}">${on?'✓':'—'} ${safe(label)}</div>`;
-    openModal('服务状态与能力',`<p>${i.online?'页面已连接知更服务器。':'当前是离线演示模式：页面直接在浏览器里运行，没有连接知更服务器。'}</p><div class="zg-cap-list">${item(i.modelReady,'AI 整理与追问（'+(i.modelReady?st.modelProvider:'未配置模型')+'）')}${item(i.zhihuReady,'知乎搜索 / 全网搜索核查依据')}${item(Boolean(i.online&&cap.zhihuHot),'知乎热榜发现问题')}${item(Boolean(i.online&&cap.zhihuSearch),'去知乎找同题回答（第 2 份来源）')}${item(Boolean(i.online&&cap.zhihuCollectionSync),'知乎收藏夹导入')}${item(Boolean(i.online&&cap.zhihuOAuth),'知乎账号授权（OAuth'+(st.zhihuAuthorized?' · 已连接':'')+'）')}${item(true,'代码实测（浏览器隔离沙箱）')}${item(Boolean(i.online&&cap.cloudSync!=='local-only'),'跨设备云空间与只读分享')}${item(true,'离线逐句定位与同源检测')}${item(true,'结论库（保存在本机）')}</div>${i.online?'<p id="zg-daily" class="zg-muted"></p>':''}${i.zhihuReady?`<div id="zg-quota"></div>${button('查询知乎开放平台剩余额度（不消耗额度）','quota-load','','text')}`:''}<details ${i.online?'':'open'}><summary>如何开启完整能力</summary><ol><li>把 <code>index.html</code> 与 <code>server.js</code> 放在同一目录（Node.js 18+，零依赖）。</li><li>设置环境变量：<code>LLM_API_KEY</code>（DeepSeek 或其他 OpenAI 兼容模型）、<code>ZHIHU_ACCESS_SECRET</code>（知乎开放平台个人中心生成）。</li><li>运行 <code>node server.js</code>，用浏览器打开 <code>http://127.0.0.1:8787</code>。</li></ol><p class="zg-muted">密钥只放在服务器。离线演示模式不会伪造检索结果、核查依据或云端记录。</p></details>`,button('关闭','modal-close'),true);
+    openModal('服务状态与能力',`<p>${i.online?'页面已连接知更服务器。':'当前是离线演示模式：页面直接在浏览器里运行，没有连接知更服务器。'}</p><div class="zg-cap-list">${item(i.modelReady,'AI 整理与追问（'+(i.modelReady?st.modelProvider:'未配置模型')+'）')}${item(i.zhihuReady,'知乎搜索 / 全网搜索核查依据')}${item(Boolean(i.online&&cap.zhihuHot),'知乎热榜发现问题')}${item(Boolean(i.online&&cap.zhihuSearch),'去知乎找同题回答（第 2 份来源）')}${item(Boolean(i.online&&cap.zhihuCollectionSync),'知乎收藏夹导入')}${item(Boolean(i.online&&cap.zhihuOAuth),'知乎账号授权（OAuth'+(st.zhihuAuthorized?' · 已连接':'')+'）')}${item(true,'代码实测（浏览器隔离沙箱）')}${item(Boolean(i.online&&cap.cloudSync!=='local-only'),'跨设备云空间与只读分享')}${item(true,'离线逐句定位与同源检测')}${item(true,'知识节点（保存在本机）')}</div>${i.online?'<p id="zg-daily" class="zg-muted"></p>':''}${i.zhihuReady?`<div id="zg-quota"></div>${button('查询知乎开放平台剩余额度（不消耗额度）','quota-load','','text')}`:''}<details ${i.online?'':'open'}><summary>如何开启完整能力</summary><ol><li>把 <code>index.html</code> 与 <code>server.js</code> 放在同一目录（Node.js 18+，零依赖）。</li><li>设置环境变量：<code>LLM_API_KEY</code>（DeepSeek 或其他 OpenAI 兼容模型）、<code>ZHIHU_ACCESS_SECRET</code>（知乎开放平台个人中心生成）。</li><li>运行 <code>node server.js</code>，用浏览器打开 <code>http://127.0.0.1:8787</code>。</li></ol><p class="zg-muted">密钥只放在服务器。离线演示模式不会伪造检索结果、核查依据或云端记录。</p></details>`,button('关闭','modal-close'),true);
     if(i.online)fillDaily();
   }
   async function fillDaily(){const box=modal.querySelector('#zg-daily');if(!box)return;try{const s=await ZhigengTransport.refreshStatus();const d=s?.budget?.daily;if(!d)return;box.textContent=`本站今日已用：模型 ${d.model.used}/${d.model.limit||'不限'} 次 · 知乎开放平台 ${d.zhihu.used}/${d.zhihu.limit||'不限'} 次（北京时间 0 点重置；用完后如实提示，不会返回替代内容）。`;}catch{/* 状态刷新失败时不显示 */}}
@@ -5464,7 +5561,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
   }
   window.ZhigengNativeFolder={open:({onImport})=>openZhihuFolders(onImport)};
 
-  function guidePage(){return `<article class="zg-guide"><p class="zg-kicker">知更使用教程</p><h1>从一篇新文章开始</h1><p class="zg-lead">正文交给模型理解，疑点对应原句，修改由你确认。</p><ol><li><h2>添加材料</h2><p>首页点“整理一篇收藏”，粘贴正文；也可以填原文链接后点“读取正文”，或批量添加链接。已经有收藏夹的，在“我的整理”里点“按收藏夹整理”。自己粘贴的正文可以直接整理；自动读取只拿到部分内容时，核对范围后勾选确认。</p></li><li><h2>选择本轮范围</h2><p>勾选要一起整理的材料。每轮最多 20 篇、单篇 60,000 字、合计 120,000 字。互不相关的文章可以一起提交，模型会分主题保留。超过范围时分批选择，原材料不会删除。</p></li><li><h2>分析、整理并核查</h2><p>有明确问题可以填“这次想了解什么”。教程可填版本、设备和权限；知识类材料无需填写。模型会生成连贯主题笔记，并为关键事实和步骤寻找外部依据。每轮深入核查有数量限制，剩余项标为“本轮未核查”。</p></li><li><h2>先看答案，再查依据</h2><p>结果按具体问题分卡。卡片顶部先用一句话说明核查结果，接着是答案和步骤，在卡内可追问这个问题。每个说法标为「有资料支持」「与资料不符」「暂无资料支持」或「本轮未核查」。卡片下方列出引用的收藏，有可识别的同源转述时会标出。教程按步骤给出操作、预期结果、适用条件与来源；每步的资料支持和实测状态分别展示。条件不明或依据不足的步骤仍需确认；缺少必要动作时会提示路径不完整。知识类外部核查暂未完成时，先展示“依据原文整理”的解释及原句出处，不把它说成外部已核实。后面的原文整理与批注区分知识核查与教程适用性。点击引用编号查看原句；打开批注依据看外部原文。「有资料支持」不代表实际运行通过，旧文章也不会仅因年份被判错。</p></li><li><h2>确认保存与补充</h2><p>检查结果后点击“确认保存笔记”。搜索候选只用于发现资料；读取原文、确认纳入后才会进入分析。替代做法通过“预览采纳”查看条件和依据，确认后保留原句并新增补充。</p></li><li><h2>继续核查与有限实测</h2><p>使用“补条件／重新核查”或“继续核查”处理剩余内容。JavaScript ES5 纯计算代码可点击“测试这段代码”，填写完整代码及预期输出，再运行。无预期只记录输出，不能判定通过；Python、设备设置、账号权限等不在自动执行范围。可以在实际操作后点“记录我的实测”，手动填写环境、操作、输入、预期、实际结果、日期及可选证据链接，再确认保存。此类内容始终标为“用户记录 · 未由系统验证”，不会改成系统实测通过或改变资料核查结论。</p></li><li><h2>管理和恢复</h2><p>主题可以重命名、拆分和合并。笔记可移动收藏夹、编辑材料和备注、导出 Markdown；更新前展示段落变化，历史版本可以恢复。删除的笔记进入“最近删除”。</p></li><li><h2>定期备份</h2><p>笔记和草稿默认保存在当前浏览器。首页点击“备份”下载 JSON，默认只含已保存笔记；可以明确选择另外包含未确认草稿。在另一浏览器点击“恢复备份”检查并确认导入。也可在“跨设备与分享”创建空云空间，保存恢复码，手动上传已确认笔记；另一设备输入恢复码后先预览合并。同编号不同内容保留副本，不覆盖。单篇只读分享 7 天到期，可从创建时的浏览器撤销。</p></li><li><h2>在「结论库」沉淀可靠结论与经验规律</h2><p>点击顶栏“结论库”，所有笔记里的问题卡会自动汇总为三层：<strong>单篇线索</strong>默认收起；<strong>草稿</strong>标出还缺哪一项（如适用条件、反例或经核查的要点）；内容齐了就进入<strong>“只差一步”</strong>，花 20 秒并排确认两处来源不是互相转载，即可升为<strong>可靠结论（最多精选 30 张）</strong>。纯软件盘点或学科目录自动收进抽屉，不充数。攒够 3 张不同问题的可靠结论后，可以按“如果 A，那么 B，因为 C”总结<strong>经验规律</strong>，并记录实战检验。专业编码（L1–L4、E0–E4）和实验台账在结论库右上角的「评测工具」里。</p></li></ol><section class="zg-alert" style="background:var(--zg-blue-bg);color:var(--zg-ink)"><h2>两种运行模式</h2><p><strong>离线演示模式</strong>（直接打开 HTML，或没有连接服务器）：按原文逐句定位、分组、检测同源转载并标出待核原句；追问只在原文里检索；不调用模型、不联网，也不会伪造检索结果。结论库、20 秒双源确认、经验规律等流程都能完整走通，结论会标为「仅原帖整理 · 未外部核实」。</p><p><strong>在线模式</strong>（由 server.js 托管并配置密钥）：模型生成主题笔记与答案；知乎开放平台的全网搜索与知乎搜索为关键论断检索依据，引文必须逐字对应检索到的资料才会标为「有资料支持」；还可以用知乎热榜发现问题、用「去知乎找同题回答」补第 2 份独立来源、导入知乎收藏夹（需按官方授权配置）。点页面底部的状态标签可查看当前能力。</p></section><section class="zg-alert"><h2>遇到这些情况怎么办</h2><p><strong>链接读取失败：</strong>保留链接，直接补正文。<strong>暂无资料支持：</strong>补充条件或查找来源，不把“没有找到”当作真或假。<strong>分析失败：</strong>输入草稿保留，修正后重试。<strong>手机退出页面：</strong>重新打开会查找上次进度和结果。过程缓存 24 小时后不可恢复，失败后可继续未完成阶段；正在运行的请求无法保证在关闭页面后继续完成。</p></section><p class="zg-muted">当前是采用刘看山助手入口设计的独立网站，可从知更收藏夹选取已保存材料。已配置知乎公开收藏夹导入的站点还可从首页选择公开收藏；其余材料可粘贴正文或回答链接。普通使用者无需填写模型 API 密钥。AI 结果可能存在错误，重要结论请回查原文与核查范围。</p>${button('添加我的第一篇文章','new','','primary')}<p>${button('打开体验测试记录表','open-test-guide','','secondary')}</p></article>`;}
+  function guidePage(){return `<article class="zg-guide"><p class="zg-kicker">知更使用教程</p><h1>从一篇新文章开始</h1><p class="zg-lead">正文交给模型理解，疑点对应原句，修改由你确认。</p><ol><li><h2>添加材料</h2><p>首页点“整理一篇收藏”，粘贴正文；也可以填原文链接后点“读取正文”，或批量添加链接。已经有收藏夹的，在“收藏”里点“按收藏夹整理”。自己粘贴的正文可以直接整理；自动读取只拿到部分内容时，核对范围后勾选确认。</p></li><li><h2>选择本轮范围</h2><p>勾选要一起整理的材料。每轮最多 20 篇、单篇 60,000 字、合计 120,000 字。互不相关的文章可以一起提交，模型会分主题保留。超过范围时分批选择，原材料不会删除。</p></li><li><h2>分析、整理并核查</h2><p>有明确问题可以填“这次想了解什么”。教程可填版本、设备和权限；知识类材料无需填写。模型会生成连贯主题笔记，并为关键事实和步骤寻找外部依据。每轮深入核查有数量限制，剩余项标为“本轮未核查”。</p></li><li><h2>先看答案，再查依据</h2><p>结果按具体问题分卡。卡片顶部先用一句话说明核查结果，接着是答案和步骤，在卡内可追问这个问题。每个说法标为「有资料支持」「与资料不符」「暂无资料支持」或「本轮未核查」。卡片下方列出引用的收藏，有可识别的同源转述时会标出。教程按步骤给出操作、预期结果、适用条件与来源；每步的资料支持和实测状态分别展示。条件不明或依据不足的步骤仍需确认；缺少必要动作时会提示路径不完整。知识类外部核查暂未完成时，先展示“依据原文整理”的解释及原句出处，不把它说成外部已核实。后面的原文整理与批注区分知识核查与教程适用性。点击引用编号查看原句；打开批注依据看外部原文。「有资料支持」不代表实际运行通过，旧文章也不会仅因年份被判错。</p></li><li><h2>确认保存与补充</h2><p>检查结果后点击“确认保存笔记”。搜索候选只用于发现资料；读取原文、确认纳入后才会进入分析。替代做法通过“预览采纳”查看条件和依据，确认后保留原句并新增补充。</p></li><li><h2>继续核查与有限实测</h2><p>使用“补条件／重新核查”或“继续核查”处理剩余内容。JavaScript ES5 纯计算代码可点击“测试这段代码”，填写完整代码及预期输出，再运行。无预期只记录输出，不能判定通过；Python、设备设置、账号权限等不在自动执行范围。可以在实际操作后点“记录我的实测”，手动填写环境、操作、输入、预期、实际结果、日期及可选证据链接，再确认保存。此类内容始终标为“用户记录 · 未由系统验证”，不会改成系统实测通过或改变资料核查结论。</p></li><li><h2>管理和恢复</h2><p>主题可以重命名、拆分和合并。笔记可移动收藏夹、编辑材料和备注、导出 Markdown；更新前展示段落变化，历史版本可以恢复。删除的笔记进入“最近删除”。</p></li><li><h2>定期备份</h2><p>笔记和草稿默认保存在当前浏览器。首页点击“备份”下载 JSON，默认只含已保存笔记；可以明确选择另外包含未确认草稿。在另一浏览器点击“恢复备份”检查并确认导入。也可在“跨设备与分享”创建空云空间，保存恢复码，手动上传已确认笔记；另一设备输入恢复码后先预览合并。同编号不同内容保留副本，不覆盖。单篇只读分享 7 天到期，可从创建时的浏览器撤销。</p></li><li><h2>在「知识节点」沉淀可靠结论与经验规律</h2><p>点击顶栏“知识节点”，所有笔记里的问题卡会自动汇总为三层：<strong>单篇线索</strong>默认收起；<strong>草稿</strong>标出还缺哪一项（如适用条件、反例或经核查的要点）；内容齐了就进入<strong>“只差一步”</strong>，花 20 秒并排确认两处来源不是互相转载，即可升为<strong>可靠结论（最多精选 30 张）</strong>。纯软件盘点或学科目录自动收进抽屉，不充数。攒够 3 张不同问题的可靠结论后，可以按“如果 A，那么 B，因为 C”总结<strong>经验规律</strong>，并记录实战检验。专业编码（L1–L4、E0–E4）和实验台账在「知识节点」右上角的「评测工具」里。</p></li></ol><section class="zg-alert" style="background:var(--zg-blue-bg);color:var(--zg-ink)"><h2>两种运行模式</h2><p><strong>离线演示模式</strong>（直接打开 HTML，或没有连接服务器）：按原文逐句定位、分组、检测同源转载并标出待核原句；追问只在原文里检索；不调用模型、不联网，也不会伪造检索结果。知识节点、20 秒双源确认、经验规律等流程都能完整走通，结论会标为「仅原帖整理 · 未外部核实」。</p><p><strong>在线模式</strong>（由 server.js 托管并配置密钥）：模型生成主题笔记与答案；知乎开放平台的全网搜索与知乎搜索为关键论断检索依据，引文必须逐字对应检索到的资料才会标为「有资料支持」；还可以用知乎热榜发现问题、用「去知乎找同题回答」补第 2 份独立来源、导入知乎收藏夹（需按官方授权配置）。点页面底部的状态标签可查看当前能力。</p></section><section class="zg-alert"><h2>遇到这些情况怎么办</h2><p><strong>链接读取失败：</strong>保留链接，直接补正文。<strong>暂无资料支持：</strong>补充条件或查找来源，不把“没有找到”当作真或假。<strong>分析失败：</strong>输入草稿保留，修正后重试。<strong>手机退出页面：</strong>重新打开会查找上次进度和结果。过程缓存 24 小时后不可恢复，失败后可继续未完成阶段；正在运行的请求无法保证在关闭页面后继续完成。</p></section><p class="zg-muted">当前是采用刘看山助手入口设计的独立网站，可从知更收藏夹选取已保存材料。已配置知乎公开收藏夹导入的站点还可从首页选择公开收藏；其余材料可粘贴正文或回答链接。普通使用者无需填写模型 API 密钥。AI 结果可能存在错误，重要结论请回查原文与核查范围。</p>${button('添加我的第一篇文章','new','','primary')}<p>${button('打开体验测试记录表','open-test-guide','','secondary')}</p></article>`;}
 
   // === Knowledge Node Library & Guided Workflow UI (v45 UX-Refined) ===
   function getDemoFixture(){
@@ -5554,7 +5651,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
     const cat=C.buildKnowledgeCatalog(state.notes,state.nodeState);
     const s=cat.summary;
     if(!s.totalQuestionNodes&&!s.indexCount)return '';
-    return `<section class="zg-node-banner" aria-label="结论库进度"><div class="zg-node-banner-copy"><strong>我的结论库</strong><p>${s.quasiL3Count?`有 ${s.quasiL3Count} 张卡只差一步：对照两处来源，确认不是互相转载，就能升为可靠结论。`:'所有笔记里的问题卡按可信程度汇总：单篇线索、草稿、可靠结论。'}</p><div class="zg-node-pills"><span class="zg-pill l3">可靠结论 · ${s.l3Count}</span>${s.quasiL3Count?`<span class="zg-pill quasi">只差一步 · ${s.quasiL3Count}</span>`:''}<span class="zg-pill l2">草稿 · ${s.l2Count}</span><span class="zg-pill l1">单篇线索 · ${s.l1Count}</span>${s.l4Count?`<span class="zg-pill l4">经验规律 · ${s.l4Count}</span>`:''}</div></div><div class="zg-actions">${button(s.quasiL3Count?'去完成升级':'打开结论库','nodes','','secondary')}</div></section>`;
+    return `<section class="zg-node-banner" aria-label="知识节点进度"><div class="zg-node-banner-copy"><strong>知识节点</strong><p>${s.quasiL3Count?`有 ${s.quasiL3Count} 张卡只差一步：对照两处来源，确认不是互相转载，就能升为可靠结论。`:'所有笔记里的问题卡按可信程度汇总：单篇线索、草稿、可靠结论。'}</p><div class="zg-node-pills"><span class="zg-pill l3">可靠结论 · ${s.l3Count}</span>${s.quasiL3Count?`<span class="zg-pill quasi">只差一步 · ${s.quasiL3Count}</span>`:''}<span class="zg-pill l2">草稿 · ${s.l2Count}</span><span class="zg-pill l1">单篇线索 · ${s.l1Count}</span>${s.l4Count?`<span class="zg-pill l4">经验规律 · ${s.l4Count}</span>`:''}</div></div><div class="zg-actions">${button(s.quasiL3Count?'去完成升级':'打开知识节点','nodes','','secondary')}</div></section>`;
   }
   function topicNodeStrip(note,topic,index){
     const isDemoRoute=location.hash.startsWith('#demo-note=');
@@ -5580,12 +5677,12 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
       ?button('补一句适用条件／反例','node-supplement-open',`data-node-key="${safe(key)}" data-demo="${isDemoRoute?'1':''}"`,'secondary')
       :'';
     const sourceBtn=!note.demo&&meta.level&&meta.objectType==='question_card'&&meta.potentialSourceCount<2?button('去知乎找同题回答','zhihu-second',`data-note-id="${safe(note.id)}" data-index="${index}"`,'text'):'';
-    return `<div class="zg-card-maturity"><div class="zg-card-maturity-info"><div class="zg-node-pills"><span class="zg-strip-label">结论库</span><span class="zg-pill ${pillClass(meta)}">${safe(friendlyLevelLabel(meta))}</span><span class="zg-pill">${safe(friendlyEvidenceLabel(meta))}</span>${meta.level?`<span class="zg-pill">完整度 ${meta.coverageCount}/8</span>`:''}</div><p>${safe(meta.nextAction)}${meta.mixedQuestion?.mixed?' · '+safe(meta.mixedQuestion.reason):''}</p></div><div class="zg-actions">${primaryBtn}${sourceBtn}${!note.demo&&meta.mixedQuestion?.mixed?button('拆分问题','topic-edit',`data-index="${index}"`,'text'):''}${button('在结论库查看','nodes-focus',`data-node-key="${safe(key)}" data-demo="${isDemoRoute?'1':''}"`,'text')}</div></div>`;
+    return `<div class="zg-card-maturity"><div class="zg-card-maturity-info"><div class="zg-node-pills"><span class="zg-strip-label">知识节点</span><span class="zg-pill ${pillClass(meta)}">${safe(friendlyLevelLabel(meta))}</span><span class="zg-pill">${safe(friendlyEvidenceLabel(meta))}</span>${meta.level?`<span class="zg-pill">完整度 ${meta.coverageCount}/8</span>`:''}</div><p>${safe(meta.nextAction)}${meta.mixedQuestion?.mixed?' · '+safe(meta.mixedQuestion.reason):''}</p></div><div class="zg-actions">${primaryBtn}${sourceBtn}${!note.demo&&meta.mixedQuestion?.mixed?button('拆分问题','topic-edit',`data-index="${index}"`,'text'):''}${button('在知识节点查看','nodes-focus',`data-node-key="${safe(key)}" data-demo="${isDemoRoute?'1':''}"`,'text')}</div></div>`;
   }
   function renderNextBestAction(cat){
     if(cat.quasiL3.length){
       const first=cat.quasiL3[0];
-      return `<div class="zg-focus-callout"><div><strong>下一步最省心的操作（预计 20 秒）：</strong><p>「${safe(first.question)}」的结论、适用条件和反例都已齐备，只差并排看一眼两处来源确认没有互相照抄，就能收入可靠结论库。</p></div><div class="zg-actions">${button('立即核对这张卡','node-check-open',`data-node-key="${safe(first.key)}"`,'primary')}</div></div>`;
+      return `<div class="zg-focus-callout"><div><strong>下一步最省心的操作（预计 20 秒）：</strong><p>「${safe(first.question)}」的结论、适用条件和反例都已齐备，只差并排看一眼两处来源确认没有互相照抄，就能收入可靠结论。</p></div><div class="zg-actions">${button('立即核对这张卡','node-check-open',`data-node-key="${safe(first.key)}"`,'primary')}</div></div>`;
     }
     const trialModel=cat.models.find(m=>m.level==='L4-T');
     if(trialModel){
@@ -5725,9 +5822,9 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
     return `<section class="zg-nodes-page">
       <div class="zg-page-heading">
         <div>
-          <button class="zg-back" data-zg="home">返回我的整理</button>
+          <button class="zg-back" data-zg="home">返回收藏</button>
           <p class="zg-kicker">跨收藏夹汇总</p>
-          <h1>我的结论库</h1>
+          <h1>知识节点</h1>
           <p>所有笔记里的问题卡自动汇总到这里，按可信程度分成：单篇线索 → 草稿 → 可靠结论。攒够 3 条可靠结论，可以总结成自己的经验规律。</p>
         </div>
         <div class="zg-actions">
@@ -5758,7 +5855,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
       </div>
 
       ${nodeTab==='v05'&&typeof ZhigengExperimentV05!=='undefined'?renderV05Ledger():emptyOwn?`<div class="zg-empty" style="background:#fff;border-radius:14px;border:1px solid var(--zg-line)">
-        <h2>结论库还是空的</h2>
+        <h2>知识节点还是空的</h2>
         <p>整理过的问题卡会自动汇总到这里。可以先整理一篇收藏，或者用示例体验一遍升级流程。</p>
         <div class="zg-actions" style="justify-content:center">${button('整理一篇收藏','new','','primary')}${button('用示例体验','toggle-node-demo','','secondary')}</div>
       </div>`:`
@@ -6123,7 +6220,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
     return `<section class="zg-node-section">
       <div class="zg-demo-bar" role="status">
         <span><strong>只读实验成果台账（v0.5 完整归档）：</strong>完整收录从 ${data.corpusCount||327} 条原始收藏中分拣出的 <strong>${all.length} 张问题卡（A01–C20）</strong>与 <strong>${data.seedCount||172} 条种子记录</strong>（另有 ${data.topicIndexCount||12} 个主题索引及 ${safe(data.toolIndexId||'A20')} 已按规则剔除）。此处仅供查阅和选题参考，不会混入你的个人笔记。种子链接来自团队此前整理的短视频（抖音）收藏；可点「去知乎找同题回答」把问题带到知乎重新取证。</span>
-        ${nodeTab==='v05'?button('返回结论库首页','node-tab','data-tab="overview"','secondary'):''}
+        ${nodeTab==='v05'?button('返回知识节点首页','node-tab','data-tab="overview"','secondary'):''}
       </div>
       <div class="zg-node-toolbar" style="flex-direction:column;align-items:stretch">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
@@ -6143,7 +6240,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
           ${lPill('SPLIT',`混杂拆分卡 (${all.filter(x=>x.splitFrom).length})`)}
         </div>
       </div>
-      <p class="zg-muted" style="margin-bottom:14px">当前显示 <strong>${filtered.length}</strong> / ${all.length} 张实验问题卡。看到感兴趣的问题可点「用此问题新建我的整理」，补充图文正文后在知更中进行逐句核查。</p>
+      <p class="zg-muted" style="margin-bottom:14px">当前显示 <strong>${filtered.length}</strong> / ${all.length} 张实验问题卡。看到感兴趣的问题可点「用此问题新建收藏」，补充图文正文后在知更中进行逐句核查。</p>
       <div class="zg-node-grid">
         ${filtered.map(item=>`<article class="zg-node-card ${item.level==='L3'?'quasi':''}" id="v05-${safe(item.id)}">
           <div class="zg-node-card-top">
@@ -6167,7 +6264,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
           </details>
           <div class="zg-actions">
             ${button('去知乎找同题回答','zhihu-search-open',`data-query="${safe(item.question)}"`,'text')}
-            ${button('用这个问题新建我的整理','v05-to-draft',`data-v05-id="${safe(item.id)}"`,'secondary')}
+            ${button('用这个问题新建收藏','v05-to-draft',`data-v05-id="${safe(item.id)}"`,'secondary')}
           </div>
         </article>`).join('')}
       </div>
@@ -6241,7 +6338,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
       if(action==='reset-node-demo'){try{localStorage.removeItem(DEMO_NODES);}catch{}demoStore=null;demoNodeMode=true;render();return notify('示例已重置。');}
       if(action==='node-tab'){nodeTab=el.dataset.tab||'overview';render();return;}
       if(action==='node-benchmark')return openBenchmarkModal();
-      if(action==='open-test-guide'){openModal('用自己的收藏参与体验测试',`<p>完整安装包内附带独立的 <code>test-guide.html</code> 体验反馈表与 <code>docs/experiment-v0.5/</code> 实验档案。在此预览中可按顺序体验：</p><ol><li>点顶栏<strong>「结论库」</strong>，在蓝色提示条点<strong>「立即核对这张卡」</strong>完成 20 秒双源确认升级。</li><li>在结论库右上角打开<strong>「评测工具 → 实验样本台账」</strong>，按 A/B/C 领域筛选浏览全部 57 张实验卡片与 172 条种子明细，并可点「用这个问题新建我的整理」。</li><li>在「我的经验规律」点<strong>「记录一次实战检验」</strong>把试用规律升为「实战已验证规律」。</li></ol>`,button('开始体验','modal-close','','primary'),true);return;}
+      if(action==='open-test-guide'){openModal('用自己的收藏参与体验测试',`<p>完整安装包内附带独立的 <code>test-guide.html</code> 体验反馈表与 <code>docs/experiment-v0.5/</code> 实验档案。在此预览中可按顺序体验：</p><ol><li>点顶栏<strong>「知识节点」</strong>，在蓝色提示条点<strong>「立即核对这张卡」</strong>完成 20 秒双源确认升级。</li><li>在知识节点右上角打开<strong>「评测工具 → 实验样本台账」</strong>，按 A/B/C 领域筛选浏览全部 57 张实验卡片与 172 条种子明细，并可点「用这个问题新建收藏」。</li><li>在「我的经验规律」点<strong>「记录一次实战检验」</strong>把试用规律升为「实战已验证规律」。</li></ol>`,button('开始体验','modal-close','','primary'),true);return;}
       if(action==='open-v05-ledger'){closeModal();nodeTab='v05';navigate('#nodes');render();return;}
       if(action==='v05-domain'){v05Domain=el.dataset.val||'ALL';render();return;}
       if(action==='v05-level'){v05Level=el.dataset.val||'ALL';render();return;}
@@ -6278,7 +6375,7 @@ try{(function(console,self,globalThis,postMessage,close){"use strict";\n`;
       if(action==='quick-fill'){const box=modal.querySelector('#'+el.dataset.target);if(box){box.value=el.dataset.val||'';box.focus?.();}return;}
       if(action==='model-fill-sample')return fillModelSample();
       if(action==='model-test-sample'){const setV=(sel,v)=>{const x=modal.querySelector(sel);if(x)x.value=v;};setV('#zg-mt-scenario','升级 pandas 2.2 后修复旧数据分析脚本 df.append 报错');setV('#zg-mt-pred','查阅 pandas 2.0 发行说明弃用章节，5 分钟内找到 pd.concat 替代写法并跑通，无需重写后续统计代码');setV('#zg-mt-actual','按发行说明改用 pd.concat([df1, df2], ignore_index=True) 后一次运行通过，结果完全一致');const oos=modal.querySelector('#zg-mt-oos');if(oos)oos.checked=true;notify('已填入新场景实战记录示例，可直接点击右下角保存体验升级！');return;}
-      if(action==='export-nodes-md'){const ctx=activeNodeContext(),cat=C.buildKnowledgeCatalog(ctx.notes,ctx.nodeState,{includeDemo:ctx.isDemo});download((ctx.isDemo?'知更示例结论库':'知更结论库')+'-'+new Date().toISOString().slice(0,10)+'.md',C.exportCatalogMarkdown(cat),'text/markdown;charset=utf-8');return notify('结论库 Markdown 已导出。');}
+      if(action==='export-nodes-md'){const ctx=activeNodeContext(),cat=C.buildKnowledgeCatalog(ctx.notes,ctx.nodeState,{includeDemo:ctx.isDemo});download((ctx.isDemo?'知更示例知识节点':'知更知识节点')+'-'+new Date().toISOString().slice(0,10)+'.md',C.exportCatalogMarkdown(cat),'text/markdown;charset=utf-8');return notify('知识节点 Markdown 已导出。');}
       if(action==='node-check-open'){if(el.dataset.demo!==undefined)demoNodeMode=el.dataset.demo==='1';return openNodeIndependenceModal(el.dataset.nodeKey,el.dataset.demo==='1');}
       if(action==='node-confirm-independent')return saveNodeIndependence(false);
       if(action==='node-mark-shared')return saveNodeIndependence(true);
