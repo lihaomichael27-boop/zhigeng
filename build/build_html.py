@@ -393,6 +393,9 @@ s = v63_mode.apply(s)
 # v64：结果页按样板 J（PDF 版）重排：步骤 → 风险提示 → 核对后需要更正 → 追问（去掉这两行即可撤回）
 import v64_resultpdf
 s = v64_resultpdf.apply(s)
+# v65：同一问题下的高赞回答（知识节点卡和结果页的知识节点条；去掉这两行即可撤回）
+import v65_hotanswers
+s = v65_hotanswers.apply(s)
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
